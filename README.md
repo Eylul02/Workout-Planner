@@ -1,7 +1,7 @@
 
 ## 1. Team
 
-| Name | Student ID |
+| Name | Email |
 |------|------------|
 | Eylül Ates | a2025114252@isec.pt |
 | Eduardo Jesus | a2023112187@isec.pt |
