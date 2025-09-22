@@ -23,9 +23,10 @@ Additionally, the application should feature informative graphs to help the user
 
 #### 2.2.1 Intended Features
 
-- **Training Routine Customization** - User should have full control of how they want to train, from scheduling to training workout design
+ **Training Routine Customization** - User should have full control of how they want to train, from scheduling to training workout design
 - **Exercise Library** - User can create their own routines using a built-in exercise library or add a new exercise to the existing exercise collection
 - **Data-driven Progress Tracking** - Monitor progress using metrics like volume, intensity and training frequency over a period of time, complete with graphs for visual representation
+- **AI-Assisted Workout Plan** - User has the option to request a personalized workout plan from an external AI bot, given their personal goals and needs
 
 #### 2.2.2 Additional Features (Out of Scope)
 
