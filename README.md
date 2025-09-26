@@ -11,30 +11,49 @@
 
 ## 2. Vision & Scope
 
-### 2.1 Vision
+### 2.1 Problem Statement
 
+### Project Background
 The goal of the application is to allow users to manage their workout routine in a convenient way, as well as keep track of training routine progress.
+
+### Stakeholders    
+    To be defined.
+### Users
+    To be defined.
+
+### 2.2 Vision & Scope of the solution
+
+### Vision Statement
 
 The user should be able to create their own workout sessions, specifying which exercises they will do for each session. The application should also incorporate the latest generative AI for personalized training routine suggestions, giving the user full control of their own training regimen.
 
 Additionally, the application should feature informative graphs to help the user keep track of their progress and adjust their routine as needed. In the future, nutritional plans and recommendations, as well as features like calorie tracking, may also be implemented.
 
-### 2.2 Scope
 
-#### 2.2.1 Intended Features
+#### List of Features
 
 - **Training Routine Customization** - User should have full control of how they want to train, from scheduling to training workout design
 - **Exercise Library** - User can create their own routines using a built-in exercise library or add a new exercise to the existing exercise collection
 - **Data-driven Progress Tracking** - Monitor progress using metrics like volume, intensity and training frequency over a period of time, complete with graphs for visual representation
 - **AI-Assisted Workout Plan** - User has the option to request a personalized workout plan from an external AI bot, given their personal goals and needs
 
-#### 2.2.2 Additional Features (Out of Scope)
+    Optional features (out of scope):
+- **Nutrition and Meal planning**
+- **Advanced analytics beyond basic progress tracking**
 
-- Nutrition and Meal planning
-- Advanced analytics beyond basic progress tracking
+### Features that will not be developed
+    To be defined.
+
+### Assumptions
+    To be defined.
 
 ## 3. Requirements
 
 ### 3.1 Use Cases
-
 ![Use Case Diagram](workoutapp_usecase.png)
+
+### 3.2 Mockups
+ To be defined.
+
+### 3.3 User Stores
+ To be defined.
