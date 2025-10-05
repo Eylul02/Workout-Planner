@@ -50,10 +50,32 @@ Additionally, the application should feature informative graphs to help the user
 ## 3. Requirements
 
 ### 3.1 Use Cases
-![Use Case Diagram](workoutapp_usecase.png)
+![Use Case Diagram](usecase.jpg)
 
 ### 3.2 Mockups
- To be defined.
+ To be found on the .pptx presentation.
 
-### 3.3 User Stores
- To be defined.
+## 5. Architecture and Design
+
+### 5.1 Domain Model
+
+### 5.2 Class Diagram (Prototype)
+
+The following is a prototype for a object-oriented data model of the itnended app and should not yet be considered final
+
+![Sample Class Diagram](classDiagram.png)
+
+### 5.2 Sequence Diagram
+
+An example sequence diagram for one of the use cases mentioned in the use case diagram.
+
+![Create Workout](sequenceDiagram.jpg)
+
+# 7. Pre-Game
+### Sprint 0 Plan
+    **Goal**: Setup the project foundation to start delivering value from Sprint 1
+    **Dates**: from 07/Oct to XX/Oct, 2 weeks
+    **Sprint 0 Backlog**:
+        - Task1 - Define SCRUM roles for sprint 0/1
+        - Task2 - Consolidate Architecture and Design
+        - Task3 - Write a couple of working prototypes for the intended app
