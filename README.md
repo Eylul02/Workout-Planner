@@ -80,3 +80,5 @@ An example sequence diagram for one of the use cases mentioned in the use case d
         - Task1 - Define SCRUM roles for sprint 0/1
         - Task2 - Consolidate Architecture and Design
         - Task3 - Write a couple of working prototypes for the intended app
+        - Task4 - Write User Stories
+        - Task5 - Write DoD
