@@ -50,31 +50,31 @@ Additionally, the application should feature informative graphs to help the user
 ## 3. Requirements
 
 ### 3.1 Use Cases
-![Use Case Diagram](usecase.jpg)
+![Use Case Diagram](img/usecase.jpg)
 
 ### 3.2 Mockups
-    ![Mockup 1](mockup.jpeg)
-    ![Mockup 2](mockup1.jpeg)
-    ![Mockup 3](mockup2.jpeg)
-    ![Mockup 4](mockup3.jpeg)
-    ![Mockup 5](mockup4.jpeg)
+    ![Mockup 1](img/mockup.jpeg)
+    ![Mockup 2](img/mockup1.jpeg)
+    ![Mockup 3](img/mockup2.jpeg)
+    ![Mockup 4](img/mockup3.jpeg)
+    ![Mockup 5](img/mockup4.jpeg)
 
 ## 5. Architecture and Design
 
 ### 5.1 Domain Model
-![Domain Model](domainDiagram.jpg)
+![Domain Model](img/domainDiagram.jpg)
 
 ### 5.2 Class Diagram (Prototype)
 
 The following is a prototype for a object-oriented data model of the itnended app and should not yet be considered final
 
-![Sample Class Diagram](classDiagram.png)
+![Sample Class Diagram](img/classDiagram.png)
 
 ### 5.2 Sequence Diagram
 
 An example sequence diagram for one of the use cases mentioned in the use case diagram.
 
-![Create Workout](sequenceDiagram.png)
+![Create Workout](img/sequenceDiagram.png)
 
 # 7. Pre-Game
 ## Sprint 0 Plan
@@ -86,3 +86,4 @@ An example sequence diagram for one of the use cases mentioned in the use case d
         - Task3 - Write a couple of working prototypes for the intended app
         - Task4 - Write User Stories
         - Task5 - Write DoD
+        - Task6 - Plan Sprint 1
