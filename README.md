@@ -64,12 +64,6 @@ Additionally, the application should feature informative graphs to help the user
 ### 5.1 Domain Model
 ![Domain Model](img/domainDiagram.jpg)
 
-### 5.2 Class Diagram (Prototype)
-
-The following is a prototype for a object-oriented data model of the itnended app and should not yet be considered final
-
-![Sample Class Diagram](img/classDiagram.png)
-
 ### 5.2 Sequence Diagram
 
 An example sequence diagram for one of the use cases mentioned in the use case diagram.
