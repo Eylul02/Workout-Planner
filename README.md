@@ -70,7 +70,7 @@ The following is a prototype for a object-oriented data model of the itnended ap
 
 An example sequence diagram for one of the use cases mentioned in the use case diagram.
 
-![Create Workout](sequenceDiagram.jpg)
+![Create Workout](sequenceDiagram.png)
 
 # 7. Pre-Game
 ## Sprint 0 Plan
