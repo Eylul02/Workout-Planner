@@ -53,7 +53,11 @@ Additionally, the application should feature informative graphs to help the user
 ![Use Case Diagram](usecase.jpg)
 
 ### 3.2 Mockups
- To be found on the .pptx presentation.
+    ![Mockup 1](mockup.jpeg)
+    ![Mockup 2](mockup1.jpeg)
+    ![Mockup 3](mockup2.jpeg)
+    ![Mockup 4](mockup3.jpeg)
+    ![Mockup 5](mockup4.jpeg)
 
 ## 5. Architecture and Design
 
