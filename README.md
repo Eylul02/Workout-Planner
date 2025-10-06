@@ -58,6 +58,7 @@ Additionally, the application should feature informative graphs to help the user
 ## 5. Architecture and Design
 
 ### 5.1 Domain Model
+![Domain Model](domainDiagram.jpg)
 
 ### 5.2 Class Diagram (Prototype)
 
@@ -72,9 +73,9 @@ An example sequence diagram for one of the use cases mentioned in the use case d
 ![Create Workout](sequenceDiagram.jpg)
 
 # 7. Pre-Game
-### Sprint 0 Plan
+## Sprint 0 Plan
     **Goal**: Setup the project foundation to start delivering value from Sprint 1
-    **Dates**: from 07/Oct to XX/Oct, 2 weeks
+    **Dates**: from 07/Oct to 22/Oct, 2 weeks
     **Sprint 0 Backlog**:
         - Task1 - Define SCRUM roles for sprint 0/1
         - Task2 - Consolidate Architecture and Design
