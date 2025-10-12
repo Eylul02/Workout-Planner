@@ -1,0 +1,8 @@
+
+(XLL - the entire project worth) As an athlete, I want an app that helps me organize my training and achieve my goals.
+(L) As a user, I want to be able to request a costumized training plan from an LLM.
+(M) As a user, I want to be able to add a new workout to my workout calendar.
+(M) As a user, I want to be able to view my progress through some statistics.
+(S) As a user, I want to be able to add an exercise to the exercise library.
+(S) As a user, I want to be able to cancel a workout.
+(S) AS a user, I want to be able to mark a workout as complete.
