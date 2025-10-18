@@ -91,12 +91,32 @@ An example sequence diagram for one of the use cases mentioned in the use case d
 
 # 7. Pre-Game
 ## Sprint 0 Plan
-    **Goal**: Setup the project foundation to start delivering value from Sprint 1
-    **Dates**: from 07/Oct to 22/Oct, 2 weeks
-    **Sprint 0 Backlog**:
-        - Task1 - Define SCRUM roles for sprint 0/1
-        - Task2 - Consolidate Architecture and Design
-        - Task3 - Write a couple of working prototypes for the intended app
-        - Task4 - Write User Stories
-        - Task5 - Write DoD
-        - Task6 - Plan Sprint 1
+**Goal**: Setup the project foundation to start delivering value from Sprint 1
+**Dates**: from 07/Oct to 22/Oct, 2 weeks
+**Sprint 0 Backlog**:
+    - Task1 - Define SCRUM roles for sprint 0/1
+    - Task2 - Consolidate Architecture and Design
+    - Task3 - Write a couple of working prototypes for the intended app
+    - Task4 - Write User Stories
+    - Task5 - Write DoD
+    - Task6 - Plan Sprint 1
+
+
+# 9. Increments
+## 9.1 Sprint 1
+**Sprint Plan**
+    - **Goal**: Write and test data model
+    - **Dates**: from 20/Oct to 03/Nov, 2 weeks
+    - **Team capacity**: 40h
+    - **Roles**:
+        - Product Owner: José Toco
+        - Scrum Master: Eduardo Jesus
+        - QA Engineer: Eylul Ates
+        - Developers: David Santos, Duarte Góis
+    - **To do**:
+        - Task7 - Finalize class diagram
+        - Task8 - Implement data model
+        - Task9 - Implement LLM Training Plan Request
+        - Task10 - Test data model
+        - Task11 - Plan Sprint 1
+    - **Story Points**: No User Stories will be finalized
