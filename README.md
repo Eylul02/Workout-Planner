@@ -72,12 +72,10 @@ Additionally, the application should feature informative graphs to help the user
 
 ## 4. Definition of done
 The following are a list of criteria to consider a User Story as 'done':
-**1.** All tasks done:
  - All subtasks must be completed and tested
-**2.** Approved by team:
  - Merge request to QA - ready for acceptance test
-**3.** Accepted by the QA
-**4.** Code merged to main
+ - Accepted by the QA
+ - Code merged to main
 
 
 ## 5. Architecture and Design
