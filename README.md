@@ -114,9 +114,9 @@ An example sequence diagram for one of the use cases mentioned in the use case d
         - QA Engineer: Eylul Ates
         - Developers: David Santos, Duarte Góis
     - **To do**:
-        - Task7 - Finalize class diagram
+        - Task2 - Consolidate Architecture and Design
         - Task8 - Implement data model
         - Task9 - Implement LLM Training Plan Request
         - Task10 - Test data model
-        - Task11 - Plan Sprint 1
+        - Task11 - Plan Sprint 2
     - **Story Points**: No User Stories will be finalized

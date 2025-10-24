@@ -1,0 +1,7 @@
+workout_data/Exercise.class
+workout_data/Jsonable.class
+workout_data/ExerciseLibrary.class
+workout_data/MuscleGroup.class
+com/gps/app/App.class
+workout_data/JacksonSingleton.class
+workout_data/ExerciseCategory.class

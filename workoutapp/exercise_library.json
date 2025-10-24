@@ -1,0 +1,19 @@
+[ {
+  "id" : "69",
+  "name" : "Pullup",
+  "description" : "sum pushup",
+  "category" : null,
+  "targetMuscles" : null,
+  "equipment" : null,
+  "imagePath" : null,
+  "createdAt" : "2025-10-24T13:50:16.112936798"
+}, {
+  "id" : "f26aeeb6-e6ea-42ec-9a16-19249ac1786f",
+  "name" : "Pushup",
+  "description" : "sum pushup",
+  "category" : null,
+  "targetMuscles" : null,
+  "equipment" : null,
+  "imagePath" : null,
+  "createdAt" : "2025-10-24T13:50:16.112936798"
+} ]
