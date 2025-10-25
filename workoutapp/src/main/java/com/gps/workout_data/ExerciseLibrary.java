@@ -1,4 +1,5 @@
 package workout_data;
+
 import com.fasterxml.jackson.databind.JsonNode;
 import workout_data.JacksonSingleton;
 import workout_data.Exercise;

@@ -3,8 +3,9 @@ package workout_data;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
+import workout_data.*;
 
-public class Workout {
+public class Workout extends Jsonable {
     private String id;
     private String name;
     private String description;
@@ -56,6 +57,7 @@ public class Workout {
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
     public List<WorkoutExercise> getExercises() { return exercises; }
+    public void setExercises(List<WorkoutExercise> exercises) { this.exercises = exercises; }
     public LocalDate getScheduledDate() { return scheduledDate; }
     public void setScheduledDate(LocalDate scheduledDate) { this.scheduledDate = scheduledDate; }
     public WorkoutStatus getStatus() { return status; }
