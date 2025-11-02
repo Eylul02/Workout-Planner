@@ -1,10 +1,28 @@
 [ {
-  "id" : "43df8131-96ff-4489-b61e-953e87b16471",
-  "name" : "Pushup",
-  "description" : "Fundamental horizontal pushing movement.",
+  "id" : "4397353b-29e3-4f75-af43-d7edea5dbee7",
+  "name" : "Push up",
+  "description" : "Fundamental horizontal pushing movement",
   "category" : "STRENGTH",
   "targetMuscles" : [ "CHEST", "SHOULDERS", "TRICEPS" ],
   "equipment" : null,
-  "imagePath" : null,
-  "createdAt" : "2025-11-02T11:19:12.012417685"
+  "imagePath" : "/home/isiki/Documents/isec/ano3/gps/gps-2526-assignment/workoutapp/data/pushup.jpg",
+  "createdAt" : "2025-11-02T20:55:39.887463222"
+}, {
+  "id" : "bbbd409d-fef0-42f9-8be6-5d0503fc54a2",
+  "name" : "Pull up",
+  "description" : "Fundamental vertical pulling movement",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BACK", "BICEPS" ],
+  "equipment" : null,
+  "imagePath" : "/home/isiki/Documents/isec/ano3/gps/gps-2526-assignment/workoutapp/data/pullup.jpg",
+  "createdAt" : "2025-11-02T20:56:12.390470569"
+}, {
+  "id" : "d294a497-5d0f-4d31-a9a9-a75edbea3d68",
+  "name" : "Air squat",
+  "description" : "Fundamental lower body pushing movement",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "QUADS", "GLUTES" ],
+  "equipment" : null,
+  "imagePath" : "/home/isiki/Documents/isec/ano3/gps/gps-2526-assignment/workoutapp/data/air-squat.png",
+  "createdAt" : "2025-11-02T21:34:40.180521941"
 } ]

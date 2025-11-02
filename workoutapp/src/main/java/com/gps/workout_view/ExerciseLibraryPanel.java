@@ -184,7 +184,7 @@ public class ExerciseLibraryPanel {
         
         exerciseListView = new ListView<>();
         exerciseListView.setCellFactory(lv -> new ExerciseCell());
-        exerciseListView.setStyle("-fx-background-color: white; -fx-border-color: " + SECONDARY_COLOR + 
+        exerciseListView.setStyle("-fx-background-color: transparent; -fx-border-color: " + SECONDARY_COLOR + 
                                  "; -fx-border-width: 2; -fx-border-radius: 5; -fx-background-radius: 5;");
         exerciseListView.getSelectionModel().selectedItemProperty().addListener(
             (obs, oldVal, newVal) -> displayExerciseDetails(newVal)
@@ -719,6 +719,11 @@ public class ExerciseLibraryPanel {
     
     // Custom cell for exercise list
     private class ExerciseCell extends ListCell<ExerciseDisplayData> {
+          private static final String NORMAL_STYLE =
+          "-fx-background-color: transparent; -fx-border-color: transparent;";
+          private static final String SELECTED_STYLE =
+          "-fx-background-color: transparent; -fx-border-color: #2196f3; -fx-border-width: 2; -fx-border-radius: 5;";
+
         @Override
         protected void updateItem(ExerciseDisplayData data, boolean empty) {
             super.updateItem(data, empty);
@@ -751,12 +756,11 @@ public class ExerciseLibraryPanel {
                 });
                 
                 // Selection effect
-                if (isSelected()) {
-                    setStyle("-fx-background-color: " + SECONDARY_COLOR + ";" +
-                           "-fx-text-fill: white;");
-                    nameLabel.setTextFill(Color.WHITE);
-                    categoryLabel.setTextFill(Color.WHITE);
-                }
+               if (isSelected()) {
+                    setStyle(SELECTED_STYLE);
+               } else {
+                    setStyle(NORMAL_STYLE);
+               }
             }
         }
     }
