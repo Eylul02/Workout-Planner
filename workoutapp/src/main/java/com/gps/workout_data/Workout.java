@@ -1,12 +1,11 @@
-package workout_data;
+package com.gps.workout_data;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
-import workout_data.*;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
-public class Workout extends Jsonable {
+public class Workout {
     private String id;
     private String name;
     private String description;

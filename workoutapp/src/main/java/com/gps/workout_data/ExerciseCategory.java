@@ -1,4 +1,4 @@
-package workout_data;
+package com.gps.workout_data;
 
 public enum ExerciseCategory {
     STRENGTH,

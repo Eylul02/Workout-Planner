@@ -1,10 +1,9 @@
-package workout_data;
+package com.gps.workout_data;
 
 import java.time.LocalDateTime;
 import java.util.*;
-import workout_data.Jsonable;
 
-public class Exercise extends Jsonable {
+public class Exercise {
     private String id;
     private String name;
     private String description;
@@ -15,11 +14,6 @@ public class Exercise extends Jsonable {
     private LocalDateTime createdAt;
 
     public Exercise() {}
-
-    public Exercise(String json) {
-        // Initialize from json
-        super(json);
-    }
 
     public Exercise(String name, String description, ExerciseCategory category) {
         this.id = UUID.randomUUID().toString();
@@ -56,8 +50,8 @@ public class Exercise extends Jsonable {
     public void setCategory(ExerciseCategory category) { this.category = category; }
     public List<MuscleGroup> getTargetMuscles() { return targetMuscles; }
     public void addTargetMuscle(MuscleGroup muscle) {
-	    if(this.targetMuscles == null) {
-		this.targetMuscles = new ArrayList<>();
+      if(this.targetMuscles == null) {
+        this.targetMuscles = new ArrayList<>();
 	    }
 	    this.targetMuscles.add(muscle);
     }

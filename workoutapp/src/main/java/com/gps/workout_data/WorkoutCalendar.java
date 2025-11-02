@@ -1,11 +1,10 @@
-package workout_data;
+package com.gps.workout_data;
 
 import java.time.LocalDate;
 import java.util.*;
 import java.io.*;
-import workout_data.Workout;
-import workout_data.JacksonSingleton;
 import com.fasterxml.jackson.core.type.TypeReference;
+
 
 public class WorkoutCalendar {
     private Map<LocalDate, List<Workout>> workoutsByDate;
@@ -63,6 +62,12 @@ public class WorkoutCalendar {
     public List<Workout> getScheduledWorkouts() {
         return getAllWorkouts().stream()
                 .filter(w -> w.getStatus() == WorkoutStatus.SCHEDULED)
+                .collect(java.util.stream.Collectors.toList());
+    }
+    
+    public List<Workout> getCancelledWorkouts() {
+        return getAllWorkouts().stream()
+                .filter(w -> w.getStatus() == WorkoutStatus.CANCELLED)
                 .collect(java.util.stream.Collectors.toList());
     }
     

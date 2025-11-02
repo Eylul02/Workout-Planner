@@ -1,11 +1,14 @@
-package workout_data;
+package com.gps.workout_data;
 
 public enum MuscleGroup {
     CHEST,
     BACK,
     SHOULDERS,
-    ARMS,
-    LEGS,
+    BICEPS,
+    TRICEPS,
+    QUADS,
+    GLUTES,
+    CALVES,
     CORE,
     FULL_BODY
 }

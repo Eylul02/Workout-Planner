@@ -1,10 +1,9 @@
-package workout_data;
+package com.gps.workout_data;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import workout_data.JacksonSingleton;
-import workout_data.Exercise;
 import java.util.*;
 import java.io.*;
+
 
 public class ExerciseLibrary {
     private HashMap<String, Exercise> exercises;
@@ -41,7 +40,15 @@ public class ExerciseLibrary {
     public Exercise getExerciseById(String id) {
         return exercises.get(id);
     }
-    
+
+    public Exercise getExerciseByName(String name) {
+        return exercises.values()
+                .stream()
+                .filter(e -> e.getName().equalsIgnoreCase(name))
+                .findFirst()
+                .orElse(null);
+    }
+
     public List<Exercise> getExercisesByCategory(ExerciseCategory category) {
         return exercises.values()
 		        .stream()
@@ -92,11 +99,12 @@ public class ExerciseLibrary {
         try {
             // Parse JSON tree
             JsonNode root = JacksonSingleton.INSTANCE.readTree(file);
+
             // Iterate over array elements and deserialize one by one
             if (root.isArray()) {
                 for (JsonNode node : root) {
                     String json = node.toString();      // individual JSON string
-                    Exercise exercise = new Exercise(json);  // deserialize using constructor
+                    Exercise exercise = JacksonSingleton.INSTANCE.readValue(json, Exercise.class);  // deserialize
                     this.addExercise(exercise);     // add exercise to map
                 }
             }

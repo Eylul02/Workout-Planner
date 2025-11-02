@@ -1,8 +1,8 @@
-package workout_data;
+package com.gps.workout_data;
 
 import java.time.LocalDateTime;
 
-public class SetCompletion extends Jsonable {
+public class SetCompletion {
     private int setNumber;
     private int repsCompleted;
     private double weightUsed;

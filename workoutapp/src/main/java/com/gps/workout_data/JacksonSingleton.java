@@ -1,4 +1,4 @@
-package workout_data;
+package com.gps.workout_data;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.Module;
 import com.fasterxml.jackson.databind.ObjectMapper;

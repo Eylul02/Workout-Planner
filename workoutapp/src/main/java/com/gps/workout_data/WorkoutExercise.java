@@ -1,9 +1,10 @@
-package workout_data;
+package com.gps.workout_data;
 
 import java.util.*;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
-public class WorkoutExercise extends Jsonable {
+
+public class WorkoutExercise {
     private String id;
     private String exerciseId;
     private int sets;
