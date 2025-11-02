@@ -1,5 +1,29 @@
 
-## 1. Team
+# FitTrack
+
+## Contents
+
+- [Team](#team)
+- [Vision and Scope](#vision-and-scope)
+    - [Problem Statement](#problem-statement)
+        - [Project Background](#project-background)
+        - [Stakeholders](#stakeholders)
+        - [Users](#users)
+    - [Vision and Scope of the solution](#vision-and-scope-of-the-solution)
+        - [Vision Statement](#vision-statement)
+        - [List of Features](#list-of-features)
+        - [Features that will not be developed](#features-that-will-not-be-developed)
+        - [Assumptions](#assumptions)
+- [Requirements](#requirements)
+    - [Use Cases](#use-cases)
+    - [Mockups](#mockups)
+- [Architecture and Design](#architecture-and-design)
+    - [Domain Model](#domain-model)
+    - [Sequence Diagram](#sequence-diagram)
+- [Pre-Game](#pre-game)
+    - [Sprint 0](#sprint-0)
+
+## Team
 
 | Name | Email |
 |------|------------|
@@ -9,28 +33,28 @@
 | David Santos | a2022135712@isec.pt |
 | Duarte Góis | a2022136610@isec.pt |
 
-## 2. Vision & Scope
+## Vision and Scope
 
-### 2.1 Problem Statement
+### Problem Statement
 
-### Project Background
+#### Project Background
 The goal of the application is to allow users to manage their workout routine in a convenient way, as well as keep track of training routine progress.
 
-### Stakeholders    
+#### Stakeholders    
 Product Owner: Responsible for defining product vision and prioritizing features based on user needs
 Development Team: Five computer science students from ISEC responsible for designing, developing, and testing the application
 End Users: Fitness enthusiasts ranging from beginners to advanced athletes who want to track and optimize their training
 Fitness Professionals: Potential future stakeholders who may use the platform to create and share workout programs
 
-### Users
+#### Users
 Beginner Athletes: New to fitness who need guidance and structured workout plans with detailed exercise instructions
 Intermediate Athletes: Regular gym-goers who want to track their progress and ensure consistent improvement
 Advanced Athletes: Experienced fitness enthusiasts who require detailed metrics, custom workout designs, and performance analytics
 Casual Users: Individuals looking to maintain general fitness with simple workout logging and basic progress tracking
 
-### 2.2 Vision & Scope of the solution
+### Vision and Scope of the solution
 
-### Vision Statement
+#### Vision Statement
 
 The user should be able to create their own workout sessions, specifying which exercises they will do for each session. The application should also incorporate the latest generative AI for personalized training routine suggestions, giving the user full control of their own training regimen.
 
@@ -44,13 +68,13 @@ Additionally, the application should feature informative graphs to help the user
 - **Data-driven Progress Tracking** - Monitor progress using metrics like volume, intensity and training frequency over a period of time, complete with graphs for visual representation
 - **AI-Assisted Workout Plan** - User has the option to request a personalized workout plan from an external AI bot, given their personal goals and needs
 
-### Features that will not be developed
+#### Features that will not be developed
  - **Nutrition & Meal Planning** – personalized diet recommendations and calorie tracking
  - **Wearable Integration** – sync data from smartwatches or fitness trackers
  - **Personal Trainer Interaction** – direct communication or plan sharing with PTs
  - **Nutritionist Interaction** – consultations and nutrition feedback through the app
 
-### Assumptions
+#### Assumptions
  - Users have basic smartphone or computer literacy
  - Users have access to a stable internet connection for AI features and data synchronization
  - Users are physically capable of performing exercises (no medical restrictions)
@@ -58,31 +82,32 @@ Additionally, the application should feature informative graphs to help the user
  - Users are motivated to track their workouts consistently
  - Users will provide accurate personal information for personalized recommendations
 
-## 3. Requirements
+## Requirements
 
-### 3.1 Use Cases
+### Use Cases
 ![Use Case Diagram](img/usecase.jpg)
 
-### 3.2 Mockups
+### Mockups
 ![Mockup 1](img/mockup.jpeg)
 ![Mockup 2](img/mockup1.jpeg)
 ![Mockup 3](img/mockup2.jpeg)
 ![Mockup 4](img/mockup3.jpeg)
 ![Mockup 5](img/mockup4.jpeg)
 
-## 5. Architecture and Design
+## Architecture and Design
 
-### 5.1 Domain Model
+### Domain Model
 ![Domain Model](img/domainDiagram.jpg)
 
-### 5.2 Sequence Diagram
+### Sequence Diagram
 
 An example sequence diagram for one of the use cases mentioned in the use case diagram.
 
 ![Create Workout](img/sequenceDiagram.png)
 
-# 7. Pre-Game
-## Sprint 0 Plan
+## Pre-Game
+
+### Sprint 0
     **Goal**: Setup the project foundation to start delivering value from Sprint 1
     **Dates**: from 07/Oct to 22/Oct, 2 weeks
     **Sprint 0 Backlog**:
