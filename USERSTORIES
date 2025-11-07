@@ -1,0 +1,28 @@
+Must (XLL) Completed App
+As an athlete, I want an app that helps me organize my training and achieve my goals.
+Should (L) LLM API Request
+As a user, I want to be able to request a customized training plan from an LLM.
+Must (M) Add new workout 
+As a user, I want to be able to add a new workout to my workout calendar.
+Must (M) View progress
+As a user, I want to be able to view my progress through some statistics.
+Should (S) Edit previously logged workout
+As a user, I want to be able to edit or delete a previously logged workout.
+Could (M) Notifications of upcoming workouts 
+As a user, I want to receive reminders and notifications for upcoming workouts.
+Should (M) Set goals
+As a user, I want to set short-term and long-term fitness goals and track my progress toward them.
+Must (S) Add exercise to library
+As a user, I want to be able to add an exercise to the exercise library.
+Should (S) Cancel a workout
+As a user, I want to be able to cancel a workout.
+Must (S) Mark workout as complete
+As a user, I want to be able to mark a workout as complete.
+Must (S) Browse Exercise Library
+As a user, I want to search and filter exercises in the exercise library.
+Could (S) Mark exercises as favorite
+As a user, I want to mark favorite exercises for quick access.
+Could (S) Add notes to completed workout
+As a user, I want to add notes or comments to a completed workout.
+Must (S) View workout history/calendar
+As a user, I want to view my workout history in a list or calendar format.
