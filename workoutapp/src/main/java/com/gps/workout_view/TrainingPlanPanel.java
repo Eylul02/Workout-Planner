@@ -1,5 +1,6 @@
 package com.gps.workout_view;
 
+import com.gps.workout_data.WorkoutParameters;
 import com.gps.workout_controller.TrainingPlanController;
 import com.gps.workout_data.MuscleGroup;
 import javafx.geometry.Insets;
@@ -15,6 +16,9 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+
+
+import java.util.stream.Collectors;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -242,69 +246,115 @@ public class TrainingPlanPanel {
         );
         generateButton.setOnAction(e -> {
             // --- Validation ---
-            if (fitnessCombo.getValue() == null) {
-                errorLabel.setText("Fitness Level is required");
-                errorLabel.setVisible(true);
-                return;
-            }
-            if (goalCombo.getValue() == null) {
-                errorLabel.setText("Primary Goal is required");
-                errorLabel.setVisible(true);
-                return;
-            }
-            if (startDatePicker.getValue() == null) {
-                errorLabel.setText("Start Date is required");
+            if (fitnessCombo.getValue() == null || goalCombo.getValue() == null || startDatePicker.getValue() == null) {
+                errorLabel.setText("Por favor, preencha todos os campos obrigatórios (*)");
                 errorLabel.setVisible(true);
                 return;
             }
 
-            // --- Collect Data (as requested, not sending to LLM yet) ---
-            String fitnessLevel = fitnessCombo.getValue();
-            String goal = goalCombo.getValue();
-            int planDurationWeeks = weeksSpinner.getValue();
-            int weeklyFrequency = freqSpinner.getValue();
-            int sessionDuration = sessionSpinner.getValue();
-            LocalDate startDate = startDatePicker.getValue();
+            // Esconde o erro se a validação passar
+            errorLabel.setVisible(false);
 
-            List<String> targetMuscles = new ArrayList<>();
-            for (CheckBox cb : muscleCheckBoxes) {
-                if (cb.isSelected()) {
-                    targetMuscles.add(cb.getText());
-                }
-            }
+            // --- PASSO 1: CONSTRUIR O OBJETO WorkoutParameters ---
 
-            List<String> equipment = Arrays.asList(equipField.getText().trim().split("\\s*,\\s*"));
-            String notes = notesArea.getText().trim();
+            // Recolhe os grupos musculares selecionados
+// Recolhe os grupos musculares selecionados (como STRINGS)
+            List<String> targetMuscles = muscleCheckBoxes.stream()
+                    .filter(CheckBox::isSelected)
+                    .map(cb -> ((MuscleGroup) cb.getUserData()).name()) // <-- MUDANÇA AQUI
+                    .collect(Collectors.toList());
 
-            // For now, just print to console
-            System.out.println("--- Plan Generation Request (UI Only) ---");
-            System.out.println("Fitness Level: " + fitnessLevel);
-            System.out.println("Goal: " + goal);
-            System.out.println("Duration: " + planDurationWeeks + " weeks");
-            System.out.println("Frequency: " + weeklyFrequency + "x/week");
-            System.out.println("Session Length: " + sessionDuration + " mins");
-            System.out.println("Start Date: " + startDate);
-            System.out.println("Muscles: " + targetMuscles);
-            System.out.println("Equipment: " + equipment);
-            System.out.println("Notes: " + notes);
+            // Recolhe o equipamento
+            List<String> equipment = Arrays.asList(equipField.getText().trim().split("\\s*,\\s*"))
+                    .stream()
+                    .filter(s -> !s.isEmpty()) // Remove strings vazias
+                    .collect(Collectors.toList());
+
+            // Usa o Builder da tua classe WorkoutParameters (que já existe!)
+// Usa o Builder da tua classe WorkoutParameters (que já existe!)
+            WorkoutParameters params = new WorkoutParameters.Builder()
+                    .fitnessLevel(fitnessCombo.getValue()) // Corrigido
+                    .goal(goalCombo.getValue()) // Corrigido
+                    .planDurationWeeks(weeksSpinner.getValue()) // Corrigido
+                    .weeklyFrequency(freqSpinner.getValue()) // Corrigido
+                    .sessionDurationMinutes(sessionSpinner.getValue()) // Corrigido
+                    .startDate(startDatePicker.getValue()) // Corrigido
+                    .targetMuscleGroups(targetMuscles) // Corrigido
+                    .availableEquipment(equipment) // Corrigido
+                    .additionalNotes(notesArea.getText().trim()) // Corrigido
+                    .build();
+
+            // --- PASSO 2: ENVIAR O OBJETO PARA O CONTROLADOR ---
+            controller.generatePlan(params);
 
             // Close dialog on success
-            controller.generateAndSavePlan(startDate);
             dialog.close();
-
-            // In the future, this would call:
-            // controller.generatePlan(parameters);
-
-            // Show a temporary success message
-//            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-//            alert.setTitle("Success (UI Test)");
-//            alert.setHeaderText(null);
-//            alert.setContentText("Plan parameters collected! (Check console for output)");
-//            alert.showAndWait();
-
-
-
         });
+//        generateButton.setOnAction(e -> {
+//            // --- Validation ---
+//            if (fitnessCombo.getValue() == null) {
+//                errorLabel.setText("Fitness Level is required");
+//                errorLabel.setVisible(true);
+//                return;
+//            }
+//            if (goalCombo.getValue() == null) {
+//                errorLabel.setText("Primary Goal is required");
+//                errorLabel.setVisible(true);
+//                return;
+//            }
+//            if (startDatePicker.getValue() == null) {
+//                errorLabel.setText("Start Date is required");
+//                errorLabel.setVisible(true);
+//                return;
+//            }
+//
+//            // --- Collect Data (as requested, not sending to LLM yet) ---
+//            String fitnessLevel = fitnessCombo.getValue();
+//            String goal = goalCombo.getValue();
+//            int planDurationWeeks = weeksSpinner.getValue();
+//            int weeklyFrequency = freqSpinner.getValue();
+//            int sessionDuration = sessionSpinner.getValue();
+//            LocalDate startDate = startDatePicker.getValue();
+//
+//            List<String> targetMuscles = new ArrayList<>();
+//            for (CheckBox cb : muscleCheckBoxes) {
+//                if (cb.isSelected()) {
+//                    targetMuscles.add(cb.getText());
+//                }
+//            }
+//
+//            List<String> equipment = Arrays.asList(equipField.getText().trim().split("\\s*,\\s*"));
+//            String notes = notesArea.getText().trim();
+//
+//            // For now, just print to console
+//            System.out.println("--- Plan Generation Request (UI Only) ---");
+//            System.out.println("Fitness Level: " + fitnessLevel);
+//            System.out.println("Goal: " + goal);
+//            System.out.println("Duration: " + planDurationWeeks + " weeks");
+//            System.out.println("Frequency: " + weeklyFrequency + "x/week");
+//            System.out.println("Session Length: " + sessionDuration + " mins");
+//            System.out.println("Start Date: " + startDate);
+//            System.out.println("Muscles: " + targetMuscles);
+//            System.out.println("Equipment: " + equipment);
+//            System.out.println("Notes: " + notes);
+//
+//            // Close dialog on success
+//            controller.generateAndSavePlan(startDate);
+//            dialog.close();
+//
+//            // In the future, this would call:
+//            // controller.generatePlan(parameters);
+//
+//            // Show a temporary success message
+////            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+////            alert.setTitle("Success (UI Test)");
+////            alert.setHeaderText(null);
+////            alert.setContentText("Plan parameters collected! (Check console for output)");
+////            alert.showAndWait();
+//
+//
+//
+//        });
 
         buttonBox.getChildren().addAll(cancelButton, generateButton);
 

@@ -174,8 +174,12 @@ public class WorkoutApp extends Application {
         VBox.setVgrow(generatorView, Priority.NEVER);
 
         // --- 2. O NOSSO CALENDÁRIO (O HORÁRIO) ---
+//        WorkoutCalendarController wcController = App.getWorkoutCalendarController();
+//        WorkoutCalendarPanel wcPanel = new WorkoutCalendarPanel(wcController);
+        // --- 2. O NOSSO CALENDÁRIO (O HORÁRIO) ---
         WorkoutCalendarController wcController = App.getWorkoutCalendarController();
-        WorkoutCalendarPanel wcPanel = new WorkoutCalendarPanel(wcController);
+        ExerciseLibraryController elController = App.getExerciseLibraryController(); // <-- ADICIONA ISTO
+        WorkoutCalendarPanel wcPanel = new WorkoutCalendarPanel(wcController, elController); // <-- PASSA O NOVO CONTROLADOR
 
         // Metemos o calendário num ScrollPane para o caso de ser grande
         ScrollPane calendarScrollPane = new ScrollPane(wcPanel.getView());

@@ -11,7 +11,7 @@ import java.util.stream.Collectors;
 public class ExerciseLibraryController {
     
     private final ExerciseLibrary exerciseLibrary;
-    
+
     public ExerciseLibraryController() {
         this.exerciseLibrary = new ExerciseLibrary();
     }
@@ -26,7 +26,12 @@ public class ExerciseLibraryController {
     public List<Exercise> getAllExercises() {
         return exerciseLibrary.getAllExercises();
     }
-    
+
+
+    public ExerciseLibrary getExerciseLibrary() {
+        return this.exerciseLibrary;
+    }
+
     /**
      * Get total count of exercises
      */

@@ -1,206 +1,241 @@
 package com.gps.workout_view;
 
+import com.gps.workout_controller.WorkoutCalendarController;
+import com.gps.workout_data.Workout;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
-import com.gps.workout_controller.WorkoutCalendarController;
-import com.gps.workout_data.Workout;
-import com.gps.workout_view.WorkoutCalendarPanel;
-import java.util.ArrayList;
-import javafx.scene.Node;
 import java.time.LocalDate;
 import java.time.format.TextStyle;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import javafx.scene.layout.Region;
+
+import com.gps.workout_controller.ExerciseLibraryController;
+import com.gps.workout_data.Exercise;
+import com.gps.workout_data.ExerciseLibrary;
+import com.gps.workout_data.WorkoutExercise;
 
 public class WorkoutCalendarPanel {
-    private static final String[] DAYS = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
-    private static final int START_HOUR = 6; // Começar às 6:00
-    private static final int END_HOUR = 23; // Terminar às 23:00
 
+    // Dias da semana (Segunda a Domingo)
+    private static final java.time.DayOfWeek[] DAYS_OF_WEEK = java.time.DayOfWeek.values();
 
+    private final ExerciseLibraryController exerciseLibraryController;
 
     private final WorkoutCalendarController workoutCalendarController;
-    private GridPane gridPane;
     private LocalDate currentWeek; // Para saber que semana estamos a ver
 
+    private HBox daysContainer; // O novo container (HBox)
+    private Map<java.time.DayOfWeek, VBox> dayColumns; // Mapa para encontrar a VBox de cada dia
 
-
-
-    public WorkoutCalendarPanel(WorkoutCalendarController workoutCalendarController) {
+    public WorkoutCalendarPanel(WorkoutCalendarController workoutCalendarController, ExerciseLibraryController exerciseLibraryController) {
         this.workoutCalendarController = workoutCalendarController;
-        this.currentWeek = LocalDate.now(); // Começa na semana atual
-        this.gridPane = createWeeklyView();
+        this.exerciseLibraryController = exerciseLibraryController; // <-- AGORA RECEBE O PARÂMETRO
+        this.currentWeek = LocalDate.now();
+        this.dayColumns = new HashMap<>(); // Inicializa o mapa
 
-        // Avisa o controlador que esta view existe
+        // Regista-se no controlador para "refresh" automático
         this.workoutCalendarController.setView(this);
-
-        // Carrega os treinos (só uma vez)
-        loadWorkoutsForWeek(currentWeek);
     }
 
     /**
-     * Retorna o nó principal da UI (o GridPane) para ser adicionado à cena.
+     * Retorna o nó principal da UI (agora um VBox) para ser adicionado à cena.
      */
     public VBox getView() {
         VBox container = new VBox(10);
         container.setPadding(new Insets(20));
-        container.setStyle("-fx-background-color: #FAFAFA;"); // Cor de fundo
+        container.setStyle("-fx-background-color: #FAFAFA;");
 
         // Título (ex: "Semana de 4 a 10 de Novembro")
         Label title = createTitle();
         // TODO: Adicionar botões < > para mudar de semana e atualizar o título
 
-        container.getChildren().addAll(title, gridPane);
+        // O nosso novo HBox (que contém as 7 colunas VBox)
+        this.daysContainer = createWeeklyView();
+
+        // Carrega os treinos na nova vista
+        loadWorkoutsForWeek(currentWeek);
+
+        container.getChildren().addAll(title, daysContainer);
+        VBox.setVgrow(daysContainer, Priority.ALWAYS); // Faz as colunas crescerem
+
         return container;
     }
 
-
     private Label createTitle() {
-        // Lógica simples para o título
-        Label title = new Label("Horário Semanal");
+        Label title = new Label("Weekly Schedule (List View)");
         title.setFont(Font.font("System", FontWeight.BOLD, 18));
         return title;
     }
 
-    private void clearWorkoutBlocks(){
+    /**
+     * Cria a nova vista: um HBox com 7 VBox (uma para cada dia).
+     */
+    private HBox createWeeklyView() {
+        HBox hbox = new HBox(10); // 10px de espaçamento entre as colunas
+        hbox.setPadding(new Insets(10));
+        hbox.setStyle("-fx-background-color: #E0E0E0; -fx-border-radius: 5; -fx-background-radius: 5;");
 
-        for (Node node : new ArrayList<>(gridPane.getChildren())) {
-            if (node instanceof StackPane){
-                StackPane cell = (StackPane) node;
+        // Começa em Segunda (índice 0) e acaba em Domingo (índice 6)
+        for (int i = 0; i < 7; i++) {
+            java.time.DayOfWeek day = DAYS_OF_WEEK[i];
 
-                cell.getChildren().removeIf(child -> child instanceof VBox);
-            }
+            // 1. Cria a coluna vertical para o dia
+            VBox dayColumn = new VBox(10); // 10px de espaçamento entre treinos
+            dayColumn.setPadding(new Insets(10));
+            dayColumn.setStyle("-fx-background-color: #FFFFFF; -fx-border-radius: 5; -fx-background-radius: 5;");
+            dayColumn.setPrefWidth(150); // Largura fixa para cada coluna
+            dayColumn.setPrefHeight(400); // Altura mínima
+
+            // 2. Cria o cabeçalho do dia
+            Label dayLabel = new Label(day.getDisplayName(TextStyle.SHORT, Locale.getDefault()));
+            dayLabel.setFont(Font.font("System", FontWeight.BOLD, 14));
+            dayLabel.setMaxWidth(Double.MAX_VALUE);
+            dayLabel.setAlignment(Pos.CENTER);
+            dayLabel.setStyle("-fx-border-color: #BDBDBD; -fx-border-width: 0 0 1 0; -fx-padding: 5;");
+
+            // 3. Adiciona o cabeçalho à coluna
+            dayColumn.getChildren().add(dayLabel);
+
+            // 4. Adiciona a coluna ao HBox principal
+            hbox.getChildren().add(dayColumn);
+            HBox.setHgrow(dayColumn, Priority.ALWAYS); // Faz a coluna crescer
+
+            // 5. Guarda a VBox no mapa para a encontrarmos facilmente
+            dayColumns.put(day, dayColumn);
         }
+
+        return hbox;
     }
 
+    /**
+     * Limpa e recarrega a vista do calendário.
+     * Chamado pelo controlador quando os dados mudam.
+     */
     public void refreshView() {
-        System.out.println(">>> WorkoutCalendarPanel: Refreshing view...");
+        System.out.println(">>> WorkoutCalendarPanel: Refreshing view (List Style)...");
         clearWorkoutBlocks();
         loadWorkoutsForWeek(currentWeek);
     }
 
-    private GridPane createWeeklyView() {
-        GridPane grid = new GridPane();
-        grid.setGridLinesVisible(true); // Útil para debug
-        grid.setHgap(1);
-        grid.setVgap(1);
-
-        // --- Criar Cabeçalho dos Dias (Colunas) ---
-        grid.add(createHeaderCell("Hora"), 0, 0); // Canto superior esquerdo
-        for (int i = 0; i < DAYS.length; i++) {
-            grid.add(createHeaderCell(DAYS[i]), i + 1, 0);
-        }
-
-        // --- Criar Cabeçalho das Horas (Linhas) ---
-        for (int hour = START_HOUR; hour <= END_HOUR; hour++) {
-            int rowIndex = hour - START_HOUR + 1;
-            String time = String.format("%02d:00", hour);
-            grid.add(createHeaderCell(time), 0, rowIndex);
-        }
-
-        // --- Criar Células de Conteúdo ---
-        for (int day = 0; day < DAYS.length; day++) {
-            for (int hour = START_HOUR; hour <= END_HOUR; hour++) {
-                int colIndex = day + 1;
-                int rowIndex = hour - START_HOUR + 1;
-
-                StackPane cellPane = createEmptyCell();
-                grid.add(cellPane, colIndex, rowIndex);
+    /**
+     * Limpa todos os blocos de workout da grelha.
+     */
+    private void clearWorkoutBlocks() {
+        for (VBox dayColumn : dayColumns.values()) {
+            // Remove todos os filhos da coluna, exceto o primeiro (o Label do dia)
+            if (dayColumn.getChildren().size() > 1) {
+                dayColumn.getChildren().remove(1, dayColumn.getChildren().size());
             }
         }
-
-        return grid;
     }
 
-    // Carrega os treinos e preenche a grelha
-    // Carrega os treinos e preenche a grelha
+    /**
+     * Carrega os treinos e preenche as colunas VBox.
+     */
     public void loadWorkoutsForWeek(LocalDate dateInWeek) {
         this.currentWeek = dateInWeek;
-        // TODO: Limpar workouts antigos da grelha
 
         List<Workout> workouts = workoutCalendarController.getWorkoutsForWeek(dateInWeek);
 
         for (Workout workout : workouts) {
+            // Encontra a VBox correta (Seg, Ter, etc.)
+            java.time.DayOfWeek day = workout.getScheduledDate().getDayOfWeek();
+            VBox dayColumn = dayColumns.get(day);
 
-            // SÓ DESENHA NO HORÁRIO SE TIVER HORA MARCADA
-            if (workout.getScheduledTime() != null) {
-
-                // Encontrar a célula correta
-                int dayIndex = workout.getScheduledDate().getDayOfWeek().getValue() - 1; // 0=Seg, 6=Dom
-
-                // --- 1ª CORREÇÃO ---
-                // Usar o novo método getScheduledTime()
-                int hour = workout.getScheduledTime().getHour();
-
-                if (hour >= START_HOUR && hour <= END_HOUR) {
-                    int colIndex = dayIndex + 1;
-                    int rowIndex = hour - START_HOUR + 1;
-
-                    // Apanha o StackPane que está nessa célula
-                    StackPane cell = (StackPane) getNodeByRowColumnIndex(rowIndex, colIndex, gridPane);
-
-                    if (cell != null) {
-                        // Adiciona um "bloco" de workout
-                        VBox workoutBlock = new VBox();
-                        workoutBlock.setStyle("-fx-background-color: #2196F3; -fx-padding: 5;");
-
-                        // --- 2ª CORREÇÃO ---
-                        // Usar getName() em vez de getWorkoutName()
-                        Label workoutLabel = new Label(workout.getName());
-
-                        workoutLabel.setTextFill(Color.WHITE);
-                        workoutLabel.setFont(Font.font("System", FontWeight.BOLD, 10));
-                        workoutBlock.getChildren().add(workoutLabel);
-                        cell.getChildren().add(workoutBlock); // Adiciona o bloco à célula
-                    }
-                }
+            if (dayColumn != null) {
+                // Cria o bloco de workout clicável
+                VBox workoutBlock = createWorkoutBlock(workout);
+                dayColumn.getChildren().add(workoutBlock); // Adiciona à VBox
             }
         }
     }
 
-    // Célula de cabeçalho (Dias/Horas)
-    private StackPane createHeaderCell(String text) {
-        StackPane pane = new StackPane();
-        pane.setPadding(new Insets(8));
-        pane.setStyle("-fx-background-color: #E0E0E0; -fx-border-color: #BDBDBD; -fx-border-width: 0.5;");
-        pane.setAlignment(Pos.CENTER);
+    /**
+     * Cria um "bloco" de VBox para um treino.
+     * Isto já inclui o pedido do teu líder (o pop-up).
+     */
+    private VBox createWorkoutBlock(Workout workout) {
+        VBox block = new VBox(5);
+        block.setPadding(new Insets(8));
+        block.setStyle("-fx-background-color: #2196F3; -fx-background-radius: 5; -fx-cursor: hand;");
 
-        Label label = new Label(text);
-        label.setFont(Font.font("System", FontWeight.BOLD, 12));
-        pane.getChildren().add(label);
-        return pane;
+        Label nameLabel = new Label(workout.getName());
+        nameLabel.setTextFill(Color.WHITE);
+        nameLabel.setFont(Font.font("System", FontWeight.BOLD, 12));
+
+        // Mostra a hora (se existir)
+        if (workout.getScheduledTime() != null) {
+            Label timeLabel = new Label(workout.getScheduledTime().toString());
+            timeLabel.setTextFill(Color.WHITE);
+            timeLabel.setFont(Font.font("System", 10));
+            block.getChildren().addAll(nameLabel, timeLabel);
+        } else {
+            block.getChildren().add(nameLabel);
+        }
+
+        // ***** PASSO 2 DO TEU LÍDER: ADICIONAR O POP-UP *****
+        block.setOnMouseClicked(event -> {
+            showWorkoutDetailsPopup(workout);
+        });
+
+        return block;
     }
 
-    // Célula vazia do horário
-    private StackPane createEmptyCell() {
-        StackPane pane = new StackPane();
-        pane.setPadding(new Insets(2));
-        pane.setStyle("-fx-background-color: #FFFFFF; -fx-border-color: #EEEEEE; -fx-border-width: 0.5;");
-        pane.setMinSize(120, 60); // Define um tamanho mínimo
-        return pane;
-    }
+    /**
+     * Mostra um pop-up com os detalhes do treino.
+     */
+    /**
+     * Mostra um pop-up com os detalhes do treino,
+     * incluindo a lista de exercícios.
+     */
+    private void showWorkoutDetailsPopup(Workout workout) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Workout Details");
+        alert.setHeaderText(workout.getName());
 
-// Helper para encontrar um Nó (Node) no GridPane
-    private javafx.scene.Node getNodeByRowColumnIndex(final int row, final int column, GridPane gridPane) {
-        for (javafx.scene.Node node : gridPane.getChildren()) {
+        // Constrói o texto do conteúdo
+        StringBuilder content = new StringBuilder();
+        content.append("Date: ").append(workout.getScheduledDate()).append("\n");
+        if (workout.getScheduledTime() != null) {
+            content.append("Time: ").append(workout.getScheduledTime()).append("\n");
+        }
+        content.append("Status: ").append(workout.getStatus()).append("\n\n");
 
-            // Obter os índices como Objetos Integer (que podem ser null)
-            Integer nodeRow = GridPane.getRowIndex(node);
-            Integer nodeCol = GridPane.getColumnIndex(node);
+        // --- AQUI ESTÁ A LÓGICA DOS EXERCÍCIOS ---
+        content.append("Exercises:\n");
 
-            // CORREÇÃO:
-            // Verificar se os índices não são nulos ANTES de tentar compará-los.
-            if (nodeRow != null && nodeCol != null) {
-                if (nodeRow == row && nodeCol == column) {
-                    return node;
-                }
+        // Vai buscar a "Library" ao controlador
+        ExerciseLibrary lib = exerciseLibraryController.getExerciseLibrary();
+        List<WorkoutExercise> exercises = workout.getExercises();
+
+        if (exercises.isEmpty()) {
+            content.append(" - No exercises added.");
+        } else {
+            for (WorkoutExercise we : exercises) {
+                // Usa o ID do exercício para ir buscar o objeto "Exercise"
+                Exercise exercise = lib.getExerciseById(we.getExerciseId());
+                String exName = (exercise != null) ? exercise.getName() : "Unknown Exercise";
+
+                // Formata (ex: - Pushup: 3 sets x 10 reps)
+                content.append(String.format(" - %s: %d sets x %d reps\n",
+                        exName, we.getSets(), we.getReps()));
             }
         }
-        return null;
+        // --- FIM DA LÓGICA ---
+
+        alert.setContentText(content.toString());
+        alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE); // Faz o pop-up ajustar-se
+        alert.showAndWait();
     }
 }

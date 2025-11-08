@@ -5,6 +5,8 @@ import com.gps.workout_controller.WorkoutCalendarController;
 import com.gps.workout_controller.TrainingPlanController;
 import com.gps.workout_view.WorkoutApp;
 import javafx.application.Application;
+import com.gps.workout_data.AITrainingPlan;
+import com.gps.workout_data.ExerciseLibrary;
 
 /**
  * Main application entry point
@@ -16,6 +18,7 @@ public class App {
     private static ExerciseLibraryController exerciseLibraryController;
     private static WorkoutCalendarController workoutCalendarController;
     private static TrainingPlanController trainingPlanController;
+    private static AITrainingPlan aiTrainingPlan;
     // Add more controllers as needed:
     // private static WorkoutController workoutController;
     // private static TrainingPlanController trainingPlanController;
@@ -36,14 +39,28 @@ public class App {
     private static void initializeControllers() {
         System.out.println("Initializing controllers...");
 
-        // Initialize Exercise Library Controller
+        // 1. O ExerciseLibrary é necessário para a IA
         exerciseLibraryController = new ExerciseLibraryController();
+        ExerciseLibrary exerciseLibrary = exerciseLibraryController.getExerciseLibrary();
 
+        // 2. O Calendário
         workoutCalendarController = new WorkoutCalendarController("defaultUser");
-        trainingPlanController = new TrainingPlanController(workoutCalendarController);
-        // Initialize other controllers as you add them:
-        // trainingPlanController = new TrainingPlanController(exerciseLibraryController);
-        // progressController = new ProgressController();
+
+        // 3. O Gerador de IA (requer a API Key e a library)
+        try {
+            // A API key é lida das variáveis de ambiente pela própria classe
+            aiTrainingPlan = new AITrainingPlan(null, exerciseLibrary);
+        } catch (IllegalStateException e) {
+            System.err.println("FATAL ERROR: " + e.getMessage());
+            System.err.println("Certifica-te que a GOOGLE_API_KEY está definida nas tuas variáveis de ambiente.");
+            // (Numa app real, mostrávamos um pop-up de erro aqui)
+        }
+
+        // 4. O Controlador do Plano (agora recebe os outros controladores)
+        trainingPlanController = new TrainingPlanController(
+                workoutCalendarController,
+                aiTrainingPlan
+        );
 
         System.out.println("Controllers initialized successfully.");
     }
