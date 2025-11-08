@@ -9,7 +9,9 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import com.gps.workout_controller.WorkoutCalendarController;
 import com.gps.workout_data.Workout;
-
+import com.gps.workout_view.WorkoutCalendarPanel;
+import java.util.ArrayList;
+import javafx.scene.Node;
 import java.time.LocalDate;
 import java.time.format.TextStyle;
 import java.util.List;
@@ -20,14 +22,24 @@ public class WorkoutCalendarPanel {
     private static final int START_HOUR = 6; // Começar às 6:00
     private static final int END_HOUR = 23; // Terminar às 23:00
 
+
+
     private final WorkoutCalendarController workoutCalendarController;
     private GridPane gridPane;
     private LocalDate currentWeek; // Para saber que semana estamos a ver
+
+
+
 
     public WorkoutCalendarPanel(WorkoutCalendarController workoutCalendarController) {
         this.workoutCalendarController = workoutCalendarController;
         this.currentWeek = LocalDate.now(); // Começa na semana atual
         this.gridPane = createWeeklyView();
+
+        // Avisa o controlador que esta view existe
+        this.workoutCalendarController.setView(this);
+
+        // Carrega os treinos (só uma vez)
         loadWorkoutsForWeek(currentWeek);
     }
 
@@ -47,11 +59,29 @@ public class WorkoutCalendarPanel {
         return container;
     }
 
+
     private Label createTitle() {
         // Lógica simples para o título
         Label title = new Label("Horário Semanal");
         title.setFont(Font.font("System", FontWeight.BOLD, 18));
         return title;
+    }
+
+    private void clearWorkoutBlocks(){
+
+        for (Node node : new ArrayList<>(gridPane.getChildren())) {
+            if (node instanceof StackPane){
+                StackPane cell = (StackPane) node;
+
+                cell.getChildren().removeIf(child -> child instanceof VBox);
+            }
+        }
+    }
+
+    public void refreshView() {
+        System.out.println(">>> WorkoutCalendarPanel: Refreshing view...");
+        clearWorkoutBlocks();
+        loadWorkoutsForWeek(currentWeek);
     }
 
     private GridPane createWeeklyView() {

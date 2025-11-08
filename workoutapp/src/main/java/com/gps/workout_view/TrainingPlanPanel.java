@@ -229,6 +229,8 @@ public class TrainingPlanPanel {
                         "-fx-padding: 8 20;" +
                         "-fx-cursor: hand;"
         );
+
+
         cancelButton.setOnAction(e -> dialog.close());
 
         Button generateButton = new Button("Generate");
@@ -287,17 +289,21 @@ public class TrainingPlanPanel {
             System.out.println("Notes: " + notes);
 
             // Close dialog on success
+            controller.generateAndSavePlan(startDate);
             dialog.close();
 
             // In the future, this would call:
             // controller.generatePlan(parameters);
 
             // Show a temporary success message
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Success (UI Test)");
-            alert.setHeaderText(null);
-            alert.setContentText("Plan parameters collected! (Check console for output)");
-            alert.showAndWait();
+//            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+//            alert.setTitle("Success (UI Test)");
+//            alert.setHeaderText(null);
+//            alert.setContentText("Plan parameters collected! (Check console for output)");
+//            alert.showAndWait();
+
+
+
         });
 
         buttonBox.getChildren().addAll(cancelButton, generateButton);

@@ -6,11 +6,13 @@ import java.time.LocalDate;
 import java.time.temporal.TemporalAdjusters;
 import java.util.List;
 import java.time.DayOfWeek;
+import com.gps.workout_view.WorkoutCalendarPanel;
 import java.time.LocalTime; // <-- ADICIONA ESTA LINHA
 
 
 public class WorkoutCalendarController {
     private final WorkoutCalendar workoutCalendar;
+    private WorkoutCalendarPanel view; // Referência à View
 
     public WorkoutCalendarController(String userId) {
         workoutCalendar = new WorkoutCalendar(userId);
@@ -42,6 +44,26 @@ public class WorkoutCalendarController {
         LocalDate endOfWeek = dateInWeek.with(TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY));
 
         return workoutCalendar.getWorkoutsInRange(startOfWeek, endOfWeek);
+    }
+
+//    public void addWorkout(Workout workout) {
+//        workoutCalendar.addWorkout(workout);
+//    }
+
+    public void addWorkout(Workout workout) {
+        // 1. Salva o workout no modelo
+        workoutCalendar.addWorkout(workout);
+
+        // 2. Notifica a View para se atualizar
+        if (view != null) {
+            view.refreshView();
+        } else {
+            System.err.println("Controller: View não está definida, não é possível atualizar.");
+        }
+    }
+
+    public void setView(WorkoutCalendarPanel view) {
+        this.view = view;
     }
 
     // Podes adicionar mais métodos conforme necessário

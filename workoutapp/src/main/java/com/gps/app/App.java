@@ -40,7 +40,7 @@ public class App {
         exerciseLibraryController = new ExerciseLibraryController();
 
         workoutCalendarController = new WorkoutCalendarController("defaultUser");
-        trainingPlanController = new TrainingPlanController();
+        trainingPlanController = new TrainingPlanController(workoutCalendarController);
         // Initialize other controllers as you add them:
         // trainingPlanController = new TrainingPlanController(exerciseLibraryController);
         // progressController = new ProgressController();
