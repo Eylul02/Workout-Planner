@@ -2,6 +2,7 @@ package com.gps.workout_view;
 
 import com.gps.app.App;
 import com.gps.workout_controller.ExerciseLibraryController;
+import com.gps.workout_controller.WorkoutCalendarController;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -12,6 +13,10 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
+import com.gps.workout_controller.TrainingPlanController; // <-- IMPORTAR
+import com.gps.workout_view.TrainingPlanPanel; //
+import javafx.scene.control.ScrollPane;
+
 
 public class WorkoutApp extends Application {
     
@@ -148,12 +153,42 @@ public class WorkoutApp extends Application {
         contentArea.getChildren().add(placeholder);
     }
     
+//    private void showTrainingPlan() {
+//        contentArea.getChildren().clear();
+//        // Future: TrainingPlanController controller = App.getTrainingPlanController();
+//        // Future: TrainingPlanPanel panel = new TrainingPlanPanel(controller);
+//        Label placeholder = createPlaceholder("Training Plan Generator");
+//        contentArea.getChildren().add(placeholder);
+//    }
+
     private void showTrainingPlan() {
         contentArea.getChildren().clear();
-        // Future: TrainingPlanController controller = App.getTrainingPlanController();
-        // Future: TrainingPlanPanel panel = new TrainingPlanPanel(controller);
-        Label placeholder = createPlaceholder("Training Plan Generator");
-        contentArea.getChildren().add(placeholder);
+
+        // --- 1. O TEU PAINEL (COM O BOTÃO "GENERATE") ---
+        TrainingPlanController tpController = App.getTrainingPlanController();
+        TrainingPlanPanel tpPanel = new TrainingPlanPanel(tpController);
+
+        // Pega na vista do teu painel (que é um BorderPane)
+        BorderPane generatorView = tpPanel.getView();
+        // Não o deixamos crescer verticalmente, fica só no topo
+        VBox.setVgrow(generatorView, Priority.NEVER);
+
+        // --- 2. O NOSSO CALENDÁRIO (O HORÁRIO) ---
+//        WorkoutCalendarController wcController = App.getWorkoutCalendarController();
+//        WorkoutCalendarPanel wcPanel = new WorkoutCalendarPanel(wcController);
+        // --- 2. O NOSSO CALENDÁRIO (O HORÁRIO) ---
+        WorkoutCalendarController wcController = App.getWorkoutCalendarController();
+        ExerciseLibraryController elController = App.getExerciseLibraryController(); // <-- ADICIONA ISTO
+        WorkoutCalendarPanel wcPanel = new WorkoutCalendarPanel(wcController, elController); // <-- PASSA O NOVO CONTROLADOR
+
+        // Metemos o calendário num ScrollPane para o caso de ser grande
+        ScrollPane calendarScrollPane = new ScrollPane(wcPanel.getView());
+        calendarScrollPane.setFitToWidth(true);
+        // Deixamos o calendário ocupar o resto do espaço
+        VBox.setVgrow(calendarScrollPane, Priority.ALWAYS);
+
+        // Adiciona AMBOS à área de conteúdo
+        contentArea.getChildren().addAll(generatorView, calendarScrollPane);
     }
     
     private void showProgress() {

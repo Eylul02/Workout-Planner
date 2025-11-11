@@ -12,17 +12,16 @@ import java.util.*;
 public class AITrainingPlan {
     // Default Gemini model
     static final String geminiModel = "gemini-2.5-flash";
-
     private final Client client;
     private final ObjectMapper objectMapper;
     private final ExerciseLibrary exerciseLibrary;
     private final String modelName;
 
-    public AITrainingPlan(String apiKey, ExerciseLibrary exerciseLibrary) {
-        this(apiKey, exerciseLibrary, geminiModel);
+    public AITrainingPlan(ExerciseLibrary exerciseLibrary) {
+        this(exerciseLibrary, geminiModel);
     }
 
-    public AITrainingPlan(String apiKey, ExerciseLibrary exerciseLibrary, String modelName) {
+    public AITrainingPlan(ExerciseLibrary exerciseLibrary, String modelName) {
         // Validate that GOOGLE_API_KEY is set in environment
         String envApiKey = System.getenv("GOOGLE_API_KEY");
         if (envApiKey == null || envApiKey.isEmpty()) {
@@ -231,7 +230,7 @@ public class AITrainingPlan {
         
         // Check if exercise already exists in library by name
         Exercise exercise = exerciseLibrary.getExerciseByName(exerciseName);
-        
+
         if (exercise == null) {
             // Exercise doesn't exist, create new one
             exercise = new Exercise(exerciseName, exerciseDescription, category);
