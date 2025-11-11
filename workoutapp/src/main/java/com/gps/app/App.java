@@ -18,7 +18,6 @@ public class App {
     private static ExerciseLibraryController exerciseLibraryController;
     private static WorkoutCalendarController workoutCalendarController;
     private static TrainingPlanController trainingPlanController;
-    private static AITrainingPlan aiTrainingPlan;
     // Add more controllers as needed:
     // private static WorkoutController workoutController;
     // private static TrainingPlanController trainingPlanController;
@@ -40,27 +39,18 @@ public class App {
         System.out.println("Initializing controllers...");
 
         // 1. O ExerciseLibrary é necessário para a IA
-        exerciseLibraryController = new ExerciseLibraryController();
-        ExerciseLibrary exerciseLibrary = exerciseLibraryController.getExerciseLibrary();
+        ExerciseLibrary exerciseLibrary = new ExerciseLibrary(); 
+        exerciseLibraryController = new ExerciseLibraryController(exerciseLibrary);
 
         // 2. O Calendário
         workoutCalendarController = new WorkoutCalendarController("defaultUser");
 
-        // 3. O Gerador de IA (requer a API Key e a library)
-        try {
-            // A API key é lida das variáveis de ambiente pela própria classe
-            aiTrainingPlan = new AITrainingPlan(null, exerciseLibrary);
-        } catch (IllegalStateException e) {
-            System.err.println("FATAL ERROR: " + e.getMessage());
-            System.err.println("Certifica-te que a GOOGLE_API_KEY está definida nas tuas variáveis de ambiente.");
-            // (Numa app real, mostrávamos um pop-up de erro aqui)
-        }
-
-        // 4. O Controlador do Plano (agora recebe os outros controladores)
         trainingPlanController = new TrainingPlanController(
-                workoutCalendarController,
-                aiTrainingPlan
+                  workoutCalendarController,
+                  new AITrainingPlan(exerciseLibrary)
         );
+
+        // TODO: add other controllers
 
         System.out.println("Controllers initialized successfully.");
     }

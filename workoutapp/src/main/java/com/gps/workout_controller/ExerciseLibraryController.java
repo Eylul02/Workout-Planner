@@ -12,14 +12,10 @@ public class ExerciseLibraryController {
     
     private final ExerciseLibrary exerciseLibrary;
 
-    public ExerciseLibraryController() {
-        this.exerciseLibrary = new ExerciseLibrary();
+    public ExerciseLibraryController(ExerciseLibrary exerciseLibrary) {
+        this.exerciseLibrary = exerciseLibrary;
     }
-    
-    public ExerciseLibraryController(String customFilePath) {
-        this.exerciseLibrary = new ExerciseLibrary(customFilePath);
-    }
-    
+       
     /**
      * Get all exercises from the library
      */
@@ -28,9 +24,10 @@ public class ExerciseLibraryController {
     }
 
 
-    public ExerciseLibrary getExerciseLibrary() {
-        return this.exerciseLibrary;
-    }
+//    public ExerciseLibrary getExerciseLibrary() {
+//        return this.exerciseLibrary;
+//    }
+//    This breaks encapsulation!
 
     /**
      * Get total count of exercises

@@ -1,0 +1,26 @@
+
+
+-- APP LAYER -- 
+App.java
+  class App
+    void initializeControllers
+      - modify ExerciseLibraryController initialization
+      - replace AITrainingPlan initialization block with single AiTrainingPlanController initialization call
+
+-- VIEW LAYER --
+WorkoutCalendarPanel
+  void showWorkoutDetailsPopUp
+    - use ExerciseLibraryController for access to exerciseLibrary
+
+-- CONTROLLER LAYER --
+ExerciseLibraryController.java
+   class ExerciseLibraryController
+    - remove getExerciseLibrary method
+     Constructor
+      - remove ExerciseLibrary initialization, Controller receives exerciseLibrary as a parameter
+
+-- DATA LAYER --
+AITrainingPlan.java
+  class AITrainingPlan
+    Constructor
+      - Removed apiKey parameter

@@ -215,25 +215,20 @@ public class WorkoutCalendarPanel {
         // --- AQUI ESTÁ A LÓGICA DOS EXERCÍCIOS ---
         content.append("Exercises:\n");
 
-        // Vai buscar a "Library" ao controlador
-        ExerciseLibrary lib = exerciseLibraryController.getExerciseLibrary();
         List<WorkoutExercise> exercises = workout.getExercises();
-
         if (exercises.isEmpty()) {
-            content.append(" - No exercises added.");
+              content.append(" - No exercises added.");
         } else {
-            for (WorkoutExercise we : exercises) {
-                // Usa o ID do exercício para ir buscar o objeto "Exercise"
-                Exercise exercise = lib.getExerciseById(we.getExerciseId());
-                String exName = (exercise != null) ? exercise.getName() : "Unknown Exercise";
+              for (WorkoutExercise we : exercises) {
+                  Exercise exercise = exerciseLibraryController.getExerciseById(we.getExerciseId());
+                  String exName = (exercise != null) ? exercise.getName() : "Unknown Exercise";
 
-                // Formata (ex: - Pushup: 3 sets x 10 reps)
-                content.append(String.format(" - %s: %d sets x %d reps\n",
-                        exName, we.getSets(), we.getReps()));
-            }
+                  // Formata (ex: - Pushup: 3 sets x 10 reps)
+                  content.append(String.format(" - %s: %d sets x %d reps\n",
+                          exName, we.getSets(), we.getReps()));
+              }
         }
-        // --- FIM DA LÓGICA ---
-
+        
         alert.setContentText(content.toString());
         alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE); // Faz o pop-up ajustar-se
         alert.showAndWait();

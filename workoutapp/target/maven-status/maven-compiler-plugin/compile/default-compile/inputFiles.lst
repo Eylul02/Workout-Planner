@@ -1,5 +1,6 @@
 /home/isiki/Documents/isec/ano3/gps/gps-2526-assignment/workoutapp/src/main/java/com/gps/app/App.java
 /home/isiki/Documents/isec/ano3/gps/gps-2526-assignment/workoutapp/src/main/java/com/gps/workout_controller/ExerciseLibraryController.java
+/home/isiki/Documents/isec/ano3/gps/gps-2526-assignment/workoutapp/src/main/java/com/gps/workout_controller/TrainingPlanController.java
 /home/isiki/Documents/isec/ano3/gps/gps-2526-assignment/workoutapp/src/main/java/com/gps/workout_controller/WorkoutCalendarController.java
 /home/isiki/Documents/isec/ano3/gps/gps-2526-assignment/workoutapp/src/main/java/com/gps/workout_data/AITrainingPlan.java
 /home/isiki/Documents/isec/ano3/gps/gps-2526-assignment/workoutapp/src/main/java/com/gps/workout_data/Exercise.java
@@ -16,5 +17,6 @@
 /home/isiki/Documents/isec/ano3/gps/gps-2526-assignment/workoutapp/src/main/java/com/gps/workout_data/WorkoutParameters.java
 /home/isiki/Documents/isec/ano3/gps/gps-2526-assignment/workoutapp/src/main/java/com/gps/workout_data/WorkoutStatus.java
 /home/isiki/Documents/isec/ano3/gps/gps-2526-assignment/workoutapp/src/main/java/com/gps/workout_view/ExerciseLibraryPanel.java
+/home/isiki/Documents/isec/ano3/gps/gps-2526-assignment/workoutapp/src/main/java/com/gps/workout_view/TrainingPlanPanel.java
 /home/isiki/Documents/isec/ano3/gps/gps-2526-assignment/workoutapp/src/main/java/com/gps/workout_view/WorkoutApp.java
 /home/isiki/Documents/isec/ano3/gps/gps-2526-assignment/workoutapp/src/main/java/com/gps/workout_view/WorkoutCalendarPanel.java

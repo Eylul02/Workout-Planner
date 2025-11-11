@@ -4,6 +4,7 @@ import com.gps.workout_data.AITrainingPlan;
 import com.gps.workout_data.MuscleGroup;
 import com.gps.workout_data.Workout;
 import com.gps.workout_data.WorkoutParameters;
+import com.gps.workout_data.AITrainingPlan;
 import javafx.concurrent.Task;
 import javafx.scene.control.Alert;
 import javafx.application.Platform; // <-- IMPORTANTE para os pop-ups
@@ -11,13 +12,12 @@ import java.time.LocalDate; // <-- Adicionar este
 import java.util.List;
 
 public class TrainingPlanController {
-
     private final WorkoutCalendarController workoutCalendarController;
     private final AITrainingPlan aiTrainingPlan;
 
-    public TrainingPlanController(WorkoutCalendarController wcController, AITrainingPlan aiPlan) {
+    public TrainingPlanController(WorkoutCalendarController wcController, AITrainingPlan aiTrainingPlan) {
         this.workoutCalendarController = wcController;
-        this.aiTrainingPlan = aiPlan;
+        this.aiTrainingPlan = aiTrainingPlan;
     }
 
     /**
