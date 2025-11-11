@@ -94,19 +94,6 @@ public class UserStatisticsController {
     }
 
     /**
-     * Updates the completion rate based on planned vs completed workouts.
-     * 
-     * @param planned Number of planned workouts
-     * @param completed Number of completed workouts
-     */
-    public void updateCompletionRate(int planned, int completed) {
-        if (planned > 0) {
-            double rate = (completed * 100.0) / planned;
-            userStatistics.setCompletionRate(rate);
-        }
-    }
-
-    /**
      * Resets all statistics to zero.
      * Use with caution - this is irreversible without backup.
      */
@@ -175,50 +162,5 @@ public class UserStatisticsController {
         return getTotalWorkoutsCompleted() > 0 || 
                !getWorkoutsByCategory().isEmpty() ||
                !getWorkoutsByDate().isEmpty();
-    }
-
-    // ==================== MOCK DATA (TEMPORARY) ====================
-
-    /**
-     * Creates mock statistics data for development and testing.
-     * This method simulates realistic workout data spanning multiple weeks.
-     * 
-     * TODO: Remove this method once real data persistence is implemented
-     * 
-     * @return UserStatistics object populated with mock data
-     */
-    private UserStatistics createMockStatistics() {
-        UserStatistics mockStats = new UserStatistics();
-        
-        // Basic metrics
-        mockStats.setTotalMinutesExercised(1250);
-        mockStats.setTotalWeightLifted(15750.0); // Example: 15,750 kg total
-        
-        // Category distribution for pie chart
-        mockStats.getWorkoutsByCategory().put(ExerciseCategory.STRENGTH, 12);
-        mockStats.getWorkoutsByCategory().put(ExerciseCategory.CARDIO, 8);
-        mockStats.getWorkoutsByCategory().put(ExerciseCategory.FLEXIBILITY, 5);
-        
-        // Weekly workout data for bar chart
-        // Current week (Week 45 of 2025)
-        mockStats.getWorkoutsByDate().put(LocalDate.now().minusDays(1), 2);
-        mockStats.getWorkoutsByDate().put(LocalDate.now().minusDays(2), 1);
-        mockStats.getWorkoutsByDate().put(LocalDate.now().minusDays(4), 2);
-        
-        // Previous week (Week 44)
-        mockStats.getWorkoutsByDate().put(LocalDate.now().minusDays(7), 1);
-        mockStats.getWorkoutsByDate().put(LocalDate.now().minusDays(9), 2);
-        mockStats.getWorkoutsByDate().put(LocalDate.now().minusDays(10), 1);
-        
-        // Two weeks ago (Week 43)
-        mockStats.getWorkoutsByDate().put(LocalDate.now().minusDays(14), 3);
-        mockStats.getWorkoutsByDate().put(LocalDate.now().minusDays(16), 1);
-        
-        // Three weeks ago (Week 42)
-        mockStats.getWorkoutsByDate().put(LocalDate.now().minusDays(21), 2);
-        mockStats.getWorkoutsByDate().put(LocalDate.now().minusDays(23), 2);
-        mockStats.getWorkoutsByDate().put(LocalDate.now().minusDays(24), 1);
-        
-        return mockStats;
     }
 }

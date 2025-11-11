@@ -63,7 +63,7 @@ public class UserStatistics {
         int total = totalWorkoutsCompleted + totalWorkoutsCancelled;
         return total == 0 ? 0 : (double) totalWorkoutsCompleted / total * 100;
     }
-    
+
     // Getters
     public int getTotalWorkoutsCompleted() { return totalWorkoutsCompleted; }
     public int getTotalWorkoutsCancelled() { return totalWorkoutsCancelled; }
