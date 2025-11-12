@@ -1,8 +1,6 @@
 package com.gps.workout_view;
 
 import com.gps.app.App;
-import com.gps.workout_controller.ExerciseLibraryController;
-import com.gps.workout_controller.WorkoutCalendarController;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -13,10 +11,12 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
-import com.gps.workout_controller.TrainingPlanController; // <-- IMPORTAR
-import com.gps.workout_controller.UserStatisticsController;
-import com.gps.workout_view.TrainingPlanPanel; //
 import javafx.scene.control.ScrollPane;
+import com.gps.workout_controller.ExerciseLibraryController;
+import com.gps.workout_controller.WorkoutCalendarController;
+import com.gps.workout_controller.WorkoutTemplateLibraryController;
+import com.gps.workout_controller.TrainingPlanController;
+import com.gps.workout_controller.UserStatisticsController;
 
 
 public class WorkoutApp extends Application {
@@ -148,19 +148,17 @@ public class WorkoutApp extends Application {
     
     private void showWorkoutPlans() {
         contentArea.getChildren().clear();
-        // Future: WorkoutController controller = App.getWorkoutController();
-        // Future: WorkoutPlansPanel panel = new WorkoutPlansPanel(controller);
-        Label placeholder = createPlaceholder("Workout Plans");
-        contentArea.getChildren().add(placeholder);
+        
+        WorkoutTemplateLibraryController controller = 
+          App.getWorkoutTemplateLibraryController();
+        
+        WorkoutTemplateLibraryPanel panel =
+          new WorkoutTemplateLibraryPanel(controller, 
+              App.getExerciseLibraryController());
+        
+        contentArea.getChildren().add(panel.getView());
+        VBox.setVgrow(panel.getView(), Priority.ALWAYS);
     }
-   
-//    private void showTrainingPlan() {
-//        contentArea.getChildren().clear();
-//        // Future: TrainingPlanController controller = App.getTrainingPlanController();
-//        // Future: TrainingPlanPanel panel = new TrainingPlanPanel(controller);
-//        Label placeholder = createPlaceholder("Training Plan Generator");
-//        contentArea.getChildren().add(placeholder);
-//    }
 
     private void showTrainingPlan() {
         contentArea.getChildren().clear();
