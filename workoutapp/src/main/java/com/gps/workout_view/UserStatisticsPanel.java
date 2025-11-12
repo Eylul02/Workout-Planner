@@ -134,25 +134,25 @@ public class UserStatisticsPanel {
         VBox workoutsCard = createStatCard(
             "Workouts Completed", 
             String.valueOf(controller.getTotalWorkoutsCompleted()),
-            "🏋️"
+            ""
         );
         
         VBox weightCard = createStatCard(
             "Total Weight Lifted",
             String.format("%.0f kg", controller.getTotalWeightLifted()),
-            "💪"
+            ""
         );
         
         VBox timeCard = createStatCard(
             "Time Exercised",
             String.format("%d min", controller.getTotalMinutesExercised()),
-            "⏱️"
+            ""
         );
         
         VBox completionCard = createStatCard(
             "Completion Rate",
             String.format("%.1f%%", controller.getCompletionRate()),
-            "✅"
+            ""
         );
         
         kpiPanel.getChildren().addAll(

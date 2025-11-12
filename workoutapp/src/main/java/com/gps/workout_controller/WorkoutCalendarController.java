@@ -14,8 +14,8 @@ public class WorkoutCalendarController {
     private final WorkoutCalendar workoutCalendar;
     private WorkoutCalendarPanel view; // Referência à View
 
-    public WorkoutCalendarController(String userId) {
-        workoutCalendar = new WorkoutCalendar(userId);
+    public WorkoutCalendarController(WorkoutCalendar workoutCalendar) {
+        this.workoutCalendar = workoutCalendar;
 
         // --- CÓDIGO DE TESTE TEMPORÁRIO (AGORA CORRETO) ---
 

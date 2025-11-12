@@ -14,6 +14,7 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 import com.gps.workout_controller.TrainingPlanController; // <-- IMPORTAR
+import com.gps.workout_controller.UserStatisticsController;
 import com.gps.workout_view.TrainingPlanPanel; //
 import javafx.scene.control.ScrollPane;
 
@@ -152,7 +153,7 @@ public class WorkoutApp extends Application {
         Label placeholder = createPlaceholder("Workout Plans");
         contentArea.getChildren().add(placeholder);
     }
-    
+   
 //    private void showTrainingPlan() {
 //        contentArea.getChildren().clear();
 //        // Future: TrainingPlanController controller = App.getTrainingPlanController();
@@ -173,10 +174,6 @@ public class WorkoutApp extends Application {
         // Não o deixamos crescer verticalmente, fica só no topo
         VBox.setVgrow(generatorView, Priority.NEVER);
 
-        // --- 2. O NOSSO CALENDÁRIO (O HORÁRIO) ---
-//        WorkoutCalendarController wcController = App.getWorkoutCalendarController();
-//        WorkoutCalendarPanel wcPanel = new WorkoutCalendarPanel(wcController);
-        // --- 2. O NOSSO CALENDÁRIO (O HORÁRIO) ---
         WorkoutCalendarController wcController = App.getWorkoutCalendarController();
         ExerciseLibraryController elController = App.getExerciseLibraryController(); // <-- ADICIONA ISTO
         WorkoutCalendarPanel wcPanel = new WorkoutCalendarPanel(wcController, elController); // <-- PASSA O NOVO CONTROLADOR
@@ -193,12 +190,17 @@ public class WorkoutApp extends Application {
     
     private void showProgress() {
         contentArea.getChildren().clear();
-        // Future: ProgressController controller = App.getProgressController();
-        // Future: ProgressPanel panel = new ProgressPanel(controller);
-        Label placeholder = createPlaceholder("Progress Tracking");
-        contentArea.getChildren().add(placeholder);
+        
+        UserStatisticsController userStatisticsController =
+          App.getUserStatisticsController();
+        
+        UserStatisticsPanel panel =
+          new UserStatisticsPanel(userStatisticsController);
+
+        contentArea.getChildren().add(panel.getView());
+        VBox.setVgrow(panel.getView(), Priority.ALWAYS);
     }
-    
+
     private void showSettings() {
         contentArea.getChildren().clear();
         // Future: SettingsPanel panel = new SettingsPanel();
