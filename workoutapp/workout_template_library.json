@@ -1,0 +1,30 @@
+[ {
+  "name" : "TestTemplate",
+  "description" : "test",
+  "exercises" : [ {
+    "id" : "2d703f03-f411-4675-bd20-3adad0c632e6",
+    "exerciseId" : "094436d3-6d7a-448d-bc21-c70152208257",
+    "sets" : 3,
+    "reps" : 10,
+    "weight" : 0.0,
+    "durationSeconds" : 0,
+    "restSeconds" : 0,
+    "notes" : null,
+    "orderIndex" : 0,
+    "completedSets" : [ ]
+  }, {
+    "id" : "29ba4ddd-e83e-4262-91fa-529d87037fb6",
+    "exerciseId" : "f2d305a3-48dc-43ff-8573-4a6f19ba9045",
+    "sets" : 3,
+    "reps" : 10,
+    "weight" : 0.0,
+    "durationSeconds" : 0,
+    "restSeconds" : 0,
+    "notes" : null,
+    "orderIndex" : 1,
+    "completedSets" : [ ]
+  } ],
+  "estimatedDurationMinutes" : 45,
+  "notes" : "",
+  "createdAt" : "2025-11-15T15:36:02.419619379"
+} ]
