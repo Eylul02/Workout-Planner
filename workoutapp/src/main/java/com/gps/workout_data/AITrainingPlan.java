@@ -131,7 +131,7 @@ public class AITrainingPlan {
         prompt.append("        {\n");
         prompt.append("          \"exerciseName\": \"Name of exercise\",\n");
         prompt.append("          \"exerciseDescription\": \"Brief description or form cues\",\n");
-        prompt.append("          \"exerciseCategory\": \"STRENGTH or CARDIO or FLEXIBILITY or PLYOMETRIC or OLYMPIC_LIFTING\",\n");
+        prompt.append("          \"exerciseCategory\": \"STRENGTH or CARDIO or FLEXIBILITY or BALANCE or SPORTS\",\n");
         prompt.append("          \"targetMuscles\": [\"CHEST\", \"TRICEPS\", \"BICEPS\", \"BACK\", \"CALVES\", \"SHOULDERS\", \"GLUTES\", \"QUADS\", \"CORE\", \"FULL_BODY\"],\n");
         prompt.append("          \"equipment\": \"Equipment needed\",\n");
         prompt.append("          \"sets\": 3,\n");
