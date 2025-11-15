@@ -3,6 +3,7 @@ package com.gps.workout_view;
 import com.gps.workout_data.*;
 import com.gps.workout_controller.WorkoutTemplateLibraryController;
 import com.gps.workout_controller.ExerciseLibraryController;
+import com.gps.workout_controller.WorkoutCalendarController;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
@@ -15,6 +16,9 @@ import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 import javafx.scene.Scene;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
+
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.ArrayList;
@@ -24,6 +28,7 @@ public class WorkoutTemplateLibraryPanel {
     private BorderPane view;
     private WorkoutTemplateLibraryController controller;
     private ExerciseLibraryController exerciseLibraryController;
+    private WorkoutCalendarController workoutCalendarController;
     private ListView<TemplateDisplayData> templateListView;
     private VBox detailsContainer;
     private TextField searchField;
@@ -42,10 +47,12 @@ public class WorkoutTemplateLibraryPanel {
         calls initializeComponents
     
      */
-    public WorkoutTemplateLibraryPanel(WorkoutTemplateLibraryController controller, 
+    public WorkoutTemplateLibraryPanel(WorkoutTemplateLibraryController controller,
+                                       WorkoutCalendarController workoutCalendarController,
                                        ExerciseLibraryController exerciseLibraryController) {
         this.controller = controller;
         this.exerciseLibraryController = exerciseLibraryController;
+        this.workoutCalendarController = workoutCalendarController;
         view = new BorderPane();
         view.setStyle("-fx-background-color: " + PRIMARY_COLOR + ";");
         
@@ -355,7 +362,20 @@ public class WorkoutTemplateLibraryPanel {
         HBox buttonBox = new HBox(10);
         buttonBox.setAlignment(Pos.CENTER_LEFT);
         buttonBox.setPadding(new Insets(10, 0, 0, 0));
-        
+
+        if (workoutCalendarController != null) {
+           Button createWorkoutButton = new Button("Create Workout");
+            createWorkoutButton.setStyle(
+                "-fx-background-color: " + SECONDARY_COLOR + ";" +
+                "-fx-text-fill: white;" +
+                "-fx-padding: 8 20;" +
+                "-fx-background-radius: 5;" +
+                "-fx-cursor: hand;"
+            );
+            createWorkoutButton.setOnAction(e -> showCreateWorkoutDialog(data));
+            buttonBox.getChildren().add(createWorkoutButton);
+        }
+
         Button deleteButton = new Button("Delete Template");
         deleteButton.setStyle(
             "-fx-background-color: #F44336;" +
@@ -750,5 +770,125 @@ public class WorkoutTemplateLibraryPanel {
                 }
             }
         }
+    }
+
+    /**
+     * Shows dialog to create a workout from template
+     */
+    private void showCreateWorkoutDialog(TemplateDisplayData data) {
+        Stage dialog = new Stage();
+        dialog.setTitle("Create Workout from Template");
+        dialog.initModality(javafx.stage.Modality.APPLICATION_MODAL);
+        
+        VBox dialogContent = new VBox(15);
+        dialogContent.setPadding(new Insets(20));
+        dialogContent.setStyle("-fx-background-color: white;");
+        
+        Label titleLabel = new Label("Schedule Workout");
+        titleLabel.setFont(Font.font("System", FontWeight.BOLD, 20));
+        titleLabel.setTextFill(Color.web(TEXT_COLOR));
+        
+        Label infoLabel = new Label("Creating workout from: " + data.name);
+        infoLabel.setFont(Font.font("System", 14));
+        infoLabel.setTextFill(Color.GRAY);
+        infoLabel.setWrapText(true);
+        
+        // Date picker
+        Label dateLabel = new Label("Workout Date *");
+        dateLabel.setFont(Font.font("System", FontWeight.BOLD, 12));
+        DatePicker datePicker = new DatePicker(LocalDate.now());
+        datePicker.setMaxWidth(Double.MAX_VALUE);
+        datePicker.setStyle("-fx-border-color: " + SECONDARY_COLOR + ";");
+        
+        // Time picker (using spinners for hours and minutes)
+        Label timeLabel = new Label("Workout Time (Optional)");
+        timeLabel.setFont(Font.font("System", FontWeight.BOLD, 12));
+        
+        HBox timeBox = new HBox(10);
+        Spinner<Integer> hourSpinner = new Spinner<>(0, 23, 9);
+        hourSpinner.setEditable(true);
+        hourSpinner.setPrefWidth(70);
+        
+        Label colonLabel = new Label(":");
+        colonLabel.setFont(Font.font("System", FontWeight.BOLD, 16));
+        
+        Spinner<Integer> minuteSpinner = new Spinner<>(0, 59, 0);
+        minuteSpinner.setEditable(true);
+        minuteSpinner.setPrefWidth(70);
+        
+        CheckBox includeTimeCheckBox = new CheckBox("Include time");
+        includeTimeCheckBox.setSelected(true);
+        
+        timeBox.getChildren().addAll(hourSpinner, colonLabel, minuteSpinner, includeTimeCheckBox);
+        timeBox.setAlignment(Pos.CENTER_LEFT);
+        
+        // Error label
+        Label errorLabel = new Label();
+        errorLabel.setTextFill(Color.RED);
+        errorLabel.setVisible(false);
+        
+        // Buttons
+        HBox buttonBox = new HBox(10);
+        buttonBox.setAlignment(Pos.CENTER_RIGHT);
+        
+        Button cancelButton = new Button("Cancel");
+        cancelButton.setStyle(
+            "-fx-background-color: " + LIGHT_GRAY + ";" +
+            "-fx-text-fill: " + TEXT_COLOR + ";" +
+            "-fx-padding: 8 20;" +
+            "-fx-cursor: hand;"
+        );
+        cancelButton.setOnAction(e -> dialog.close());
+        
+        Button createButton = new Button("Create");
+        createButton.setStyle(
+            "-fx-background-color: " + SECONDARY_COLOR + ";" +
+            "-fx-text-fill: white;" +
+            "-fx-padding: 8 20;" +
+            "-fx-cursor: hand;"
+        );
+        createButton.setOnAction(e -> {
+            try {
+                LocalDate selectedDate = datePicker.getValue();
+                if (selectedDate == null) {
+                    errorLabel.setText("Please select a date");
+                    errorLabel.setVisible(true);
+                    return;
+                }
+                
+                // Create workout using controller
+                Workout workout = controller.instantiateTemplate(data.name, selectedDate);
+                
+                // Set time if checkbox is selected
+                if (includeTimeCheckBox.isSelected()) {
+                    LocalTime workoutTime = LocalTime.of(
+                        hourSpinner.getValue(),
+                        minuteSpinner.getValue()
+                    );
+                    workout.setScheduledTime(workoutTime);
+                }
+                
+                // Add to calendar via controller
+                workoutCalendarController.addWorkout(workout);
+                
+                dialog.close();
+                showSuccessMessage("Workout created and added to calendar!");
+                
+            } catch (Exception ex) {
+                errorLabel.setText("Error creating workout: " + ex.getMessage());
+                errorLabel.setVisible(true);
+            }
+        });
+        
+        buttonBox.getChildren().addAll(cancelButton, createButton);
+        
+        dialogContent.getChildren().addAll(
+            titleLabel, infoLabel, dateLabel, datePicker, 
+            timeLabel, timeBox, errorLabel, buttonBox
+        );
+        
+        Scene dialogScene = new Scene(dialogContent, 400, 350);
+        dialog.setScene(dialogScene);
+        dialog.show();
     }
 }

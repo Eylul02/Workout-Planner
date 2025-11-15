@@ -153,7 +153,8 @@ public class WorkoutApp extends Application {
           App.getWorkoutTemplateLibraryController();
         
         WorkoutTemplateLibraryPanel panel =
-          new WorkoutTemplateLibraryPanel(controller, 
+          new WorkoutTemplateLibraryPanel(controller,
+              App.getWorkoutCalendarController(),
               App.getExerciseLibraryController());
         
         contentArea.getChildren().add(panel.getView());

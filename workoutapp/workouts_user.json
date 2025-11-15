@@ -1,0 +1,38 @@
+{
+  "2025-11-15" : [ {
+    "id" : "484f8ad6-5e8a-4c11-8cb4-955f7f61e80a",
+    "name" : "TestTemplate",
+    "description" : "test",
+    "exercises" : [ {
+      "id" : "32656547-e264-4da7-aee3-3d6edf56300a",
+      "exerciseId" : "094436d3-6d7a-448d-bc21-c70152208257",
+      "sets" : 3,
+      "reps" : 10,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 0,
+      "notes" : null,
+      "orderIndex" : 0,
+      "completedSets" : [ ]
+    }, {
+      "id" : "b0ae41c4-d70b-46b9-82d9-6a4d67c6f488",
+      "exerciseId" : "f2d305a3-48dc-43ff-8573-4a6f19ba9045",
+      "sets" : 3,
+      "reps" : 10,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 0,
+      "notes" : null,
+      "orderIndex" : 1,
+      "completedSets" : [ ]
+    } ],
+    "scheduledDate" : "2025-11-15",
+    "scheduledTime" : "09:00:00",
+    "status" : "SCHEDULED",
+    "completedAt" : null,
+    "cancelledAt" : null,
+    "estimatedDurationMinutes" : 45,
+    "notes" : "",
+    "createdAt" : "2025-11-15T15:36:08.890385793"
+  } ]
+}
