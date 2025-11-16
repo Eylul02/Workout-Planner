@@ -143,7 +143,7 @@ public class WorkoutCalendarPanel {
         LocalDate endOfWeek = this.currentWeek.plusDays(6); // Domingo
 
         // Formata o título
-        String title = String.format("Semana de %s a %s",
+        String title = String.format("Week from %s to %s",
                 startOfWeek.format(DATE_FORMATTER),
                 endOfWeek.format(DATE_FORMATTER)
         );
