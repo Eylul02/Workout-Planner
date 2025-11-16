@@ -256,32 +256,26 @@ public class TrainingPlanPanel {
             errorLabel.setVisible(false);
 
             // --- PASSO 1: CONSTRUIR O OBJETO WorkoutParameters ---
-
-            // Recolhe os grupos musculares selecionados
-// Recolhe os grupos musculares selecionados (como STRINGS)
             List<String> targetMuscles = muscleCheckBoxes.stream()
                     .filter(CheckBox::isSelected)
-                    .map(cb -> ((MuscleGroup) cb.getUserData()).name()) // <-- MUDANÇA AQUI
+                    .map(cb -> ((MuscleGroup) cb.getUserData()).name())
                     .collect(Collectors.toList());
 
-            // Recolhe o equipamento
             List<String> equipment = Arrays.asList(equipField.getText().trim().split("\\s*,\\s*"))
                     .stream()
-                    .filter(s -> !s.isEmpty()) // Remove strings vazias
+                    .filter(s -> !s.isEmpty())
                     .collect(Collectors.toList());
 
-            // Usa o Builder da tua classe WorkoutParameters (que já existe!)
-// Usa o Builder da tua classe WorkoutParameters (que já existe!)
             WorkoutParameters params = new WorkoutParameters.Builder()
-                    .fitnessLevel(fitnessCombo.getValue()) // Corrigido
-                    .goal(goalCombo.getValue()) // Corrigido
-                    .planDurationWeeks(weeksSpinner.getValue()) // Corrigido
-                    .weeklyFrequency(freqSpinner.getValue()) // Corrigido
-                    .sessionDurationMinutes(sessionSpinner.getValue()) // Corrigido
-                    .startDate(startDatePicker.getValue()) // Corrigido
-                    .targetMuscleGroups(targetMuscles) // Corrigido
-                    .availableEquipment(equipment) // Corrigido
-                    .additionalNotes(notesArea.getText().trim()) // Corrigido
+                    .fitnessLevel(fitnessCombo.getValue())
+                    .goal(goalCombo.getValue())
+                    .planDurationWeeks(weeksSpinner.getValue())
+                    .weeklyFrequency(freqSpinner.getValue())
+                    .sessionDurationMinutes(sessionSpinner.getValue())
+                    .startDate(startDatePicker.getValue())
+                    .targetMuscleGroups(targetMuscles)
+                    .availableEquipment(equipment)
+                    .additionalNotes(notesArea.getText().trim())
                     .build();
 
             // --- PASSO 2: ENVIAR O OBJETO PARA O CONTROLADOR ---
@@ -290,71 +284,6 @@ public class TrainingPlanPanel {
             // Close dialog on success
             dialog.close();
         });
-//        generateButton.setOnAction(e -> {
-//            // --- Validation ---
-//            if (fitnessCombo.getValue() == null) {
-//                errorLabel.setText("Fitness Level is required");
-//                errorLabel.setVisible(true);
-//                return;
-//            }
-//            if (goalCombo.getValue() == null) {
-//                errorLabel.setText("Primary Goal is required");
-//                errorLabel.setVisible(true);
-//                return;
-//            }
-//            if (startDatePicker.getValue() == null) {
-//                errorLabel.setText("Start Date is required");
-//                errorLabel.setVisible(true);
-//                return;
-//            }
-//
-//            // --- Collect Data (as requested, not sending to LLM yet) ---
-//            String fitnessLevel = fitnessCombo.getValue();
-//            String goal = goalCombo.getValue();
-//            int planDurationWeeks = weeksSpinner.getValue();
-//            int weeklyFrequency = freqSpinner.getValue();
-//            int sessionDuration = sessionSpinner.getValue();
-//            LocalDate startDate = startDatePicker.getValue();
-//
-//            List<String> targetMuscles = new ArrayList<>();
-//            for (CheckBox cb : muscleCheckBoxes) {
-//                if (cb.isSelected()) {
-//                    targetMuscles.add(cb.getText());
-//                }
-//            }
-//
-//            List<String> equipment = Arrays.asList(equipField.getText().trim().split("\\s*,\\s*"));
-//            String notes = notesArea.getText().trim();
-//
-//            // For now, just print to console
-//            System.out.println("--- Plan Generation Request (UI Only) ---");
-//            System.out.println("Fitness Level: " + fitnessLevel);
-//            System.out.println("Goal: " + goal);
-//            System.out.println("Duration: " + planDurationWeeks + " weeks");
-//            System.out.println("Frequency: " + weeklyFrequency + "x/week");
-//            System.out.println("Session Length: " + sessionDuration + " mins");
-//            System.out.println("Start Date: " + startDate);
-//            System.out.println("Muscles: " + targetMuscles);
-//            System.out.println("Equipment: " + equipment);
-//            System.out.println("Notes: " + notes);
-//
-//            // Close dialog on success
-//            controller.generateAndSavePlan(startDate);
-//            dialog.close();
-//
-//            // In the future, this would call:
-//            // controller.generatePlan(parameters);
-//
-//            // Show a temporary success message
-////            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-////            alert.setTitle("Success (UI Test)");
-////            alert.setHeaderText(null);
-////            alert.setContentText("Plan parameters collected! (Check console for output)");
-////            alert.showAndWait();
-//
-//
-//
-//        });
 
         buttonBox.getChildren().addAll(cancelButton, generateButton);
 
@@ -387,3 +316,7 @@ public class TrainingPlanPanel {
         return view;
     }
 }
+// (DOCUMENTAÇÃO) Havia uma chaveta '}' a mais aqui.
+// Foi removida para corrigir o erro de compilação
+// "java: class WorkoutCalendarPanel is public, should be declared in a file named WorkoutCalendarPanel.java"
+// que era causado por este ficheiro.
