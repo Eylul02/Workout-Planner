@@ -30,6 +30,14 @@ import com.gps.workout_controller.ExerciseLibraryController;
 import com.gps.workout_data.Exercise;
 import com.gps.workout_data.ExerciseLibrary;
 import com.gps.workout_data.WorkoutExercise;
+import com.gps.workout_data.WorkoutStatus;
+import com.gps.workout_data.SetCompletion;
+
+import javafx.scene.control.Dialog;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.control.Spinner;
+import java.util.ArrayList;
 
 public class WorkoutCalendarPanel {
 
@@ -268,6 +276,9 @@ public class WorkoutCalendarPanel {
      * Mostra um pop-up com os detalhes do treino,
      * incluindo a lista de exercícios.
      */
+
+    /// Workout Details Popup - original
+    /*
     private void showWorkoutDetailsPopup(Workout workout) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Workout Details");
@@ -313,5 +324,192 @@ public class WorkoutCalendarPanel {
         alert.setContentText(content.toString());
         alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);
         alert.showAndWait();
+    }
+    */
+    /// Workout Details Popup - com "Complete Workout"
+
+    private void showWorkoutDetailsPopup(Workout workout) {
+        // Use a Dialog instead of Alert for custom buttons
+        Dialog<ButtonType> dialog = new Dialog<>();
+        dialog.setTitle("Workout Details");
+        dialog.setHeaderText(workout.getName());
+
+        // --- Set up content ---
+        VBox contentVBox = new VBox(10);
+        contentVBox.setPadding(new Insets(10));
+
+        StringBuilder content = new StringBuilder();
+        content.append("Date: ").append(workout.getScheduledDate()).append("\n");
+        if (workout.getScheduledTime() != null) {
+            content.append("Time: ").append(workout.getScheduledTime()).append("\n");
+        }
+        content.append("Status: ").append(workout.getStatus()).append("\n\n");
+        content.append("Exercises:\n");
+
+        List<WorkoutExercise> exercises = workout.getExercises();
+        if (exercises.isEmpty()) {
+            content.append(" - No exercises added.");
+        } else {
+            for (WorkoutExercise we : exercises) {
+                Exercise exercise = exerciseLibraryController.getExerciseById(we.getExerciseId());
+                String exName = (exercise != null) ? exercise.getName() : "Unknown Exercise";
+                content.append(String.format(" • %s\n", exName));
+
+                // --- THIS IS THE NEW LOGIC ---
+                // Check if completion data exists
+                if (we.getCompletedSets() == null || we.getCompletedSets().isEmpty()) {
+                    // Show PLANNED sets/reps
+                    content.append(String.format("   (Planned: %d sets x %d reps)\n",
+                            we.getSets(), we.getReps()));
+                } else {
+                    // Show COMPLETED sets/reps
+                    for (com.gps.workout_data.SetCompletion set : we.getCompletedSets()) {
+                        content.append(String.format("   - Set %d: %d reps - %.1f kg\n",
+                                set.getSetNumber(), set.getRepsCompleted(), set.getWeightUsed()));
+                    }
+                }
+            }
+        }
+
+        Label contentLabel = new Label(content.toString());
+        contentLabel.setWrapText(true);
+        contentVBox.getChildren().add(contentLabel);
+
+        ScrollPane scrollPane = new ScrollPane(contentVBox);
+        scrollPane.setFitToWidth(true);
+        scrollPane.setPrefHeight(300);
+        scrollPane.setPrefWidth(400);
+
+        dialog.getDialogPane().setContent(scrollPane);
+
+        // --- Add Buttons ---
+        dialog.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
+
+        // Only show "Complete" button if the workout is not already completed
+        if (workout.getStatus() == com.gps.workout_data.WorkoutStatus.SCHEDULED) {
+            ButtonType completeButtonType = new ButtonType("Complete Workout", ButtonBar.ButtonData.OK_DONE);
+            dialog.getDialogPane().getButtonTypes().add(completeButtonType);
+        }
+
+        // Show a "Re-log Workout" button if it IS completed
+        if (workout.getStatus() == com.gps.workout_data.WorkoutStatus.COMPLETED) {
+            ButtonType relogButtonType = new ButtonType("Re-log Workout", ButtonBar.ButtonData.OK_DONE);
+            dialog.getDialogPane().getButtonTypes().add(relogButtonType);
+        }
+
+        // --- Handle Button Clicks ---
+        dialog.setResultConverter(buttonType -> buttonType);
+
+        java.util.Optional<ButtonType> result = dialog.showAndWait();
+
+        if (result.isPresent()) {
+            if (result.get().getButtonData() == ButtonBar.ButtonData.OK_DONE) {
+                // This was the "Complete" or "Re-log" button
+                showLogCompletionDialog(workout);
+            }
+        }
+    }
+
+    /**
+     * Shows a dialog to log the sets/reps/weight for each exercise in a workout.
+     */
+    private void showLogCompletionDialog(Workout workout) {
+        Dialog<ButtonType> dialog = new Dialog<>();
+        dialog.setTitle("Log Workout Completion");
+        dialog.setHeaderText("Log results for: " + workout.getName());
+
+        // This map will hold all the spinners to read their values on save
+        Map<WorkoutExercise, List<Spinners>> exerciseSpinners = new HashMap<>();
+
+        VBox content = new VBox(15);
+        content.setPadding(new Insets(10));
+
+        // If re-logging, clear old data first
+        if (workout.getStatus() == com.gps.workout_data.WorkoutStatus.COMPLETED) {
+            workout.clearCompletion();
+        }
+
+        for (WorkoutExercise we : workout.getExercises()) {
+            Exercise exercise = exerciseLibraryController.getExerciseById(we.getExerciseId());
+            String exName = (exercise != null) ? exercise.getName() : "Unknown Exercise";
+
+            Label exLabel = new Label(exName);
+            exLabel.setFont(Font.font("System", FontWeight.BOLD, 14));
+
+            VBox setsBox = new VBox(5);
+            setsBox.setPadding(new Insets(0, 0, 0, 10)); // Indent sets
+
+            List<Spinners> setSpinners = new ArrayList<>();
+            exerciseSpinners.put(we, setSpinners);
+
+            for (int i = 1; i <= we.getSets(); i++) {
+                Label setLabel = new Label("Set " + i);
+
+                Spinner<Integer> repsSpinner = new Spinner<>(0, 100, we.getReps());
+                repsSpinner.setPrefWidth(70);
+
+                Spinner<Double> weightSpinner = new Spinner<>(0.0, 500.0, we.getWeight(), 0.5);
+                weightSpinner.setEditable(true);
+                weightSpinner.setPrefWidth(80);
+
+                HBox row = new HBox(10, setLabel, new Label("Reps:"), repsSpinner, new Label("Weight:"), weightSpinner);
+                row.setAlignment(Pos.CENTER_LEFT);
+
+                setsBox.getChildren().add(row);
+                setSpinners.add(new Spinners(repsSpinner, weightSpinner));
+            }
+            content.getChildren().addAll(exLabel, setsBox);
+        }
+
+        ScrollPane scrollPane = new ScrollPane(content);
+        scrollPane.setFitToWidth(true);
+        scrollPane.setPrefWidth(450);
+        scrollPane.setPrefHeight(400);
+
+        dialog.getDialogPane().setContent(scrollPane);
+        dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+
+        // --- Handle Save (OK button) ---
+        dialog.setResultConverter(buttonType -> {
+            if (buttonType == ButtonType.OK) {
+                // Save the data
+                for (Map.Entry<WorkoutExercise, List<Spinners>> entry : exerciseSpinners.entrySet()) {
+                    WorkoutExercise we = entry.getKey();
+                    List<Spinners> spinners = entry.getValue();
+
+                    int setNumber = 1;
+                    for (Spinners s : spinners) {
+                        int reps = s.repsSpinner.getValue();
+                        double weight = s.weightSpinner.getValue();
+
+                        // Use the data model method to record the set
+                        we.recordSetCompletion(setNumber, reps, weight);
+                        setNumber++;
+                    }
+                }
+
+                // Mark the whole workout as complete
+                workout.markAsComplete();
+
+                // Notify the controller to save and refresh
+                workoutCalendarController.notifyUpdate();
+            }
+            return buttonType;
+        });
+
+        dialog.showAndWait();
+    }
+
+    /**
+     * Helper inner class to hold a pair of spinners for the log dialog.
+     */
+    private static class Spinners {
+        final Spinner<Integer> repsSpinner;
+        final Spinner<Double> weightSpinner;
+
+        Spinners(Spinner<Integer> repsSpinner, Spinner<Double> weightSpinner) {
+            this.repsSpinner = repsSpinner;
+            this.weightSpinner = weightSpinner;
+        }
     }
 }

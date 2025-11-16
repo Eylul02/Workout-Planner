@@ -47,27 +47,25 @@ public class App {
         WorkoutCalendar workoutCalendar = new WorkoutCalendar("user"); // TODO: subs for user ID
         ExerciseLibrary exerciseLibrary = new ExerciseLibrary();       // TODO: subs for proper path
         UserStatistics userStatistics = new UserStatistics(exerciseLibrary, workoutCalendar);
+
+
+
         AITrainingPlan aiTrainingPlan = new AITrainingPlan(exerciseLibrary);
 
         // exerciseLibraryController
-        exerciseLibraryController = 
-          new ExerciseLibraryController(exerciseLibrary);
+        exerciseLibraryController = new ExerciseLibraryController(exerciseLibrary);
         
         // userStatisticsController
-        userStatisticsController = 
-          new UserStatisticsController(userStatistics); 
+        userStatisticsController = new UserStatisticsController(userStatistics, exerciseLibrary, workoutCalendar);
 
         // workoutCalendarController
-        workoutCalendarController =
-          new WorkoutCalendarController(workoutCalendar);
+        workoutCalendarController = new WorkoutCalendarController(workoutCalendar);
 
         // trainingPlanController
-        trainingPlanController =
-          new TrainingPlanController(workoutCalendarController, aiTrainingPlan);
+        trainingPlanController = new TrainingPlanController(workoutCalendarController, aiTrainingPlan);
 
         // workoutTemplateLibraryController
-        workoutTemplateLibraryController =
-          new WorkoutTemplateLibraryController(exerciseLibraryController);
+        workoutTemplateLibraryController = new WorkoutTemplateLibraryController(exerciseLibraryController);
 
         System.out.println("Controllers initialized successfully.");
     }

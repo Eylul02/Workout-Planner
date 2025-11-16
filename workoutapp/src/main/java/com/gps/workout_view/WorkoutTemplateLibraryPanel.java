@@ -24,7 +24,7 @@ import java.util.stream.Collectors;
 import java.util.ArrayList;
 
 public class WorkoutTemplateLibraryPanel {
-    
+
     private BorderPane view;
     private WorkoutTemplateLibraryController controller;
     private ExerciseLibraryController exerciseLibraryController;
@@ -364,7 +364,7 @@ public class WorkoutTemplateLibraryPanel {
         buttonBox.setPadding(new Insets(10, 0, 0, 0));
 
         if (workoutCalendarController != null) {
-           Button createWorkoutButton = new Button("Create Workout");
+           Button createWorkoutButton = new Button("Schedule Workout");
             createWorkoutButton.setStyle(
                 "-fx-background-color: " + SECONDARY_COLOR + ";" +
                 "-fx-text-fill: white;" +
