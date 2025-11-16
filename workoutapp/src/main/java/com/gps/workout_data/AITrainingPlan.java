@@ -213,7 +213,7 @@ public class AITrainingPlan {
      * Calculates the scheduled date for a workout based on week number and day of week
      */
     private LocalDate calculateScheduledDate(LocalDate startDate, int weekNumber, String dayOfWeekStr) {
-        DayOfWeek targetDay = DayOfWeek.valueOf(dayOfWeekStr.toUpperCase());
+        DayOfWeek targetDay = DayOfWeek.valueOf(dayOfWeekStr.trim().toUpperCase());
         
         // Start of the target week (week 1 = first week, week 2 = second week, etc.)
         LocalDate weekStart = startDate.plusWeeks(weekNumber - 1);
