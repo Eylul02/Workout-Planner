@@ -20,6 +20,12 @@ import java.util.Locale;
 import java.util.Map;
 import javafx.scene.layout.Region;
 
+// Imports Adicionados (DOCUMENTAÇÃO)
+import javafx.scene.control.Button; // Necessário para os botões < e >
+import java.time.format.DateTimeFormatter; // Para formatar a data no título (ex: "11 Nov")
+import java.time.DayOfWeek; // Para garantir que a semana começa na Segunda-feira
+
+
 import com.gps.workout_controller.ExerciseLibraryController;
 import com.gps.workout_data.Exercise;
 import com.gps.workout_data.ExerciseLibrary;
@@ -30,6 +36,9 @@ public class WorkoutCalendarPanel {
     // Dias da semana (Segunda a Domingo)
     private static final java.time.DayOfWeek[] DAYS_OF_WEEK = java.time.DayOfWeek.values();
 
+    // (DOCUMENTAÇÃO) Formato para o título da semana (ex: 11 Nov)
+    private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("d MMM", Locale.getDefault());
+
     private final ExerciseLibraryController exerciseLibraryController;
 
     private final WorkoutCalendarController workoutCalendarController;
@@ -38,13 +47,19 @@ public class WorkoutCalendarPanel {
     private HBox daysContainer; // O novo container (HBox)
     private Map<java.time.DayOfWeek, VBox> dayColumns; // Mapa para encontrar a VBox de cada dia
 
+    // (DOCUMENTAÇÃO) Label do título (agora uma variável de instância)
+    // Isto permite-nos alterar o texto do título quando navegamos nas semanas.
+    private Label weekTitleLabel;
+
     public WorkoutCalendarPanel(WorkoutCalendarController workoutCalendarController, ExerciseLibraryController exerciseLibraryController) {
         this.workoutCalendarController = workoutCalendarController;
-        this.exerciseLibraryController = exerciseLibraryController; // <-- AGORA RECEBE O PARÂMETRO
-        this.currentWeek = LocalDate.now();
-        this.dayColumns = new HashMap<>(); // Inicializa o mapa
+        this.exerciseLibraryController = exerciseLibraryController;
 
-        // Regista-se no controlador para "refresh" automático
+        // (DOCUMENTAÇÃO) Garantimos que a 'currentWeek' começa sempre na Segunda-feira
+        // da semana atual. Isto torna a lógica de 'plusWeeks' mais simples.
+        this.currentWeek = LocalDate.now().with(DayOfWeek.MONDAY);
+        this.dayColumns = new HashMap<>();
+
         this.workoutCalendarController.setView(this);
     }
 
@@ -56,27 +71,88 @@ public class WorkoutCalendarPanel {
         container.setPadding(new Insets(20));
         container.setStyle("-fx-background-color: #FAFAFA;");
 
-        // Título (ex: "Semana de 4 a 10 de Novembro")
-        Label title = createTitle();
-        // TODO: Adicionar botões < > para mudar de semana e atualizar o título
+        // (DOCUMENTAÇÃO) Em vez de um título estático, criamos o cabeçalho de navegação
+        // que contém os botões < e > e o título dinâmico.
+        HBox navigationHeader = createNavigationHeader();
 
-        // O nosso novo HBox (que contém as 7 colunas VBox)
         this.daysContainer = createWeeklyView();
 
         // Carrega os treinos na nova vista
         loadWorkoutsForWeek(currentWeek);
 
-        container.getChildren().addAll(title, daysContainer);
-        VBox.setVgrow(daysContainer, Priority.ALWAYS); // Faz as colunas crescerem
+        // (DOCUMENTAÇÃO) Adicionamos o novo cabeçalho de navegação
+        container.getChildren().addAll(navigationHeader, daysContainer);
+        VBox.setVgrow(daysContainer, Priority.ALWAYS);
 
         return container;
     }
 
-    private Label createTitle() {
-        Label title = new Label("Weekly Schedule (List View)");
-        title.setFont(Font.font("System", FontWeight.BOLD, 18));
-        return title;
+    /**
+     * (DOCUMENTAÇÃO) NOVO MÉTODO
+     * Cria o cabeçalho de navegação com os botões < e > e o título da semana.
+     * Este HBox substitui o antigo Label de título estático.
+     */
+    private HBox createNavigationHeader() {
+        HBox navigationBox = new HBox(10);
+        navigationBox.setAlignment(Pos.CENTER);
+
+        // Botão Semana Anterior
+        Button prevButton = new Button("<");
+        prevButton.setFont(Font.font("System", FontWeight.BOLD, 18));
+        prevButton.setStyle("-fx-cursor: hand; -fx-background-color: transparent; -fx-padding: 0 10;");
+        // (DOCUMENTAÇÃO) Define a ação para subtrair uma semana e recarregar
+        prevButton.setOnAction(e -> changeWeek(-1));
+
+        // Título da Semana (agora é o weekTitleLabel)
+        weekTitleLabel = new Label(); // O Label agora é uma variável de instância
+        weekTitleLabel.setFont(Font.font("System", FontWeight.BOLD, 18));
+        weekTitleLabel.setAlignment(Pos.CENTER);
+        weekTitleLabel.setMaxWidth(Double.MAX_VALUE);
+        HBox.setHgrow(weekTitleLabel, Priority.ALWAYS); // Faz o título ocupar o espaço
+
+        // Botão Próxima Semana
+        Button nextButton = new Button(">");
+        nextButton.setFont(Font.font("System", FontWeight.BOLD, 18));
+        nextButton.setStyle("-fx-cursor: hand; -fx-background-color: transparent; -fx-padding: 0 10;");
+        // (DOCUMENTAÇÃO) Define a ação para adicionar uma semana e recarregar
+        nextButton.setOnAction(e -> changeWeek(1));
+
+        navigationBox.getChildren().addAll(prevButton, weekTitleLabel, nextButton);
+        return navigationBox;
     }
+
+    /**
+     * (DOCUMENTAÇÃO) NOVO MÉTODO
+     * Atualiza a data da semana atual (currentWeek) e recarrega a vista.
+     * @param weeksToAdd -1 para semana anterior, 1 para semana seguinte.
+     */
+    private void changeWeek(int weeksToAdd) {
+        this.currentWeek = this.currentWeek.plusWeeks(weeksToAdd);
+        // (DOCUMENTAÇÃO) Apenas recarregamos a vista. O loadWorkouts irá chamar o updateTitleLabel.
+        refreshView();
+    }
+
+    /**
+     * (DOCUMENTAÇÃO) NOVO MÉTODO
+     * Atualiza o texto do Label do título com a semana atual.
+     * (Ex: "Semana de 11 Nov a 17 Nov")
+     */
+    private void updateTitleLabel() {
+        // A currentWeek é sempre segunda-feira (garantido no construtor e em loadWorkouts)
+        LocalDate startOfWeek = this.currentWeek;
+        LocalDate endOfWeek = this.currentWeek.plusDays(6); // Domingo
+
+        // Formata o título
+        String title = String.format("Semana de %s a %s",
+                startOfWeek.format(DATE_FORMATTER),
+                endOfWeek.format(DATE_FORMATTER)
+        );
+
+        if(weekTitleLabel != null) {
+            weekTitleLabel.setText(title);
+        }
+    }
+
 
     /**
      * Cria a nova vista: um HBox com 7 VBox (uma para cada dia).
@@ -86,32 +162,26 @@ public class WorkoutCalendarPanel {
         hbox.setPadding(new Insets(10));
         hbox.setStyle("-fx-background-color: #E0E0E0; -fx-border-radius: 5; -fx-background-radius: 5;");
 
-        // Começa em Segunda (índice 0) e acaba em Domingo (índice 6)
         for (int i = 0; i < 7; i++) {
             java.time.DayOfWeek day = DAYS_OF_WEEK[i];
 
-            // 1. Cria a coluna vertical para o dia
-            VBox dayColumn = new VBox(10); // 10px de espaçamento entre treinos
+            VBox dayColumn = new VBox(10);
             dayColumn.setPadding(new Insets(10));
             dayColumn.setStyle("-fx-background-color: #FFFFFF; -fx-border-radius: 5; -fx-background-radius: 5;");
-            dayColumn.setPrefWidth(150); // Largura fixa para cada coluna
-            dayColumn.setPrefHeight(400); // Altura mínima
+            dayColumn.setMinWidth(140);
+            dayColumn.setPrefHeight(400);
 
-            // 2. Cria o cabeçalho do dia
             Label dayLabel = new Label(day.getDisplayName(TextStyle.SHORT, Locale.getDefault()));
             dayLabel.setFont(Font.font("System", FontWeight.BOLD, 14));
             dayLabel.setMaxWidth(Double.MAX_VALUE);
             dayLabel.setAlignment(Pos.CENTER);
             dayLabel.setStyle("-fx-border-color: #BDBDBD; -fx-border-width: 0 0 1 0; -fx-padding: 5;");
 
-            // 3. Adiciona o cabeçalho à coluna
             dayColumn.getChildren().add(dayLabel);
 
-            // 4. Adiciona a coluna ao HBox principal
             hbox.getChildren().add(dayColumn);
-            HBox.setHgrow(dayColumn, Priority.ALWAYS); // Faz a coluna crescer
+            HBox.setHgrow(dayColumn, Priority.ALWAYS);
 
-            // 5. Guarda a VBox no mapa para a encontrarmos facilmente
             dayColumns.put(day, dayColumn);
         }
 
@@ -120,7 +190,7 @@ public class WorkoutCalendarPanel {
 
     /**
      * Limpa e recarrega a vista do calendário.
-     * Chamado pelo controlador quando os dados mudam.
+     * Chamado pelo controlador quando os dados mudam ou quando navegamos na semana.
      */
     public void refreshView() {
         System.out.println(">>> WorkoutCalendarPanel: Refreshing view (List Style)...");
@@ -133,7 +203,6 @@ public class WorkoutCalendarPanel {
      */
     private void clearWorkoutBlocks() {
         for (VBox dayColumn : dayColumns.values()) {
-            // Remove todos os filhos da coluna, exceto o primeiro (o Label do dia)
             if (dayColumn.getChildren().size() > 1) {
                 dayColumn.getChildren().remove(1, dayColumn.getChildren().size());
             }
@@ -144,26 +213,27 @@ public class WorkoutCalendarPanel {
      * Carrega os treinos e preenche as colunas VBox.
      */
     public void loadWorkoutsForWeek(LocalDate dateInWeek) {
-        this.currentWeek = dateInWeek;
+        // (DOCUMENTAÇÃO) Garante que a data é sempre a segunda-feira dessa semana
+        this.currentWeek = dateInWeek.with(DayOfWeek.MONDAY);
 
-        List<Workout> workouts = workoutCalendarController.getWorkoutsForWeek(dateInWeek);
+        // (DOCUMENTAÇÃO) Atualiza o título (ex: "Semana de 11 Nov...")
+        updateTitleLabel();
+
+        List<Workout> workouts = workoutCalendarController.getWorkoutsForWeek(this.currentWeek);
 
         for (Workout workout : workouts) {
-            // Encontra a VBox correta (Seg, Ter, etc.)
             java.time.DayOfWeek day = workout.getScheduledDate().getDayOfWeek();
             VBox dayColumn = dayColumns.get(day);
 
             if (dayColumn != null) {
-                // Cria o bloco de workout clicável
                 VBox workoutBlock = createWorkoutBlock(workout);
-                dayColumn.getChildren().add(workoutBlock); // Adiciona à VBox
+                dayColumn.getChildren().add(workoutBlock);
             }
         }
     }
 
     /**
      * Cria um "bloco" de VBox para um treino.
-     * Isto já inclui o pedido do teu líder (o pop-up).
      */
     private VBox createWorkoutBlock(Workout workout) {
         VBox block = new VBox(5);
@@ -174,7 +244,6 @@ public class WorkoutCalendarPanel {
         nameLabel.setTextFill(Color.WHITE);
         nameLabel.setFont(Font.font("System", FontWeight.BOLD, 12));
 
-        // Mostra a hora (se existir)
         if (workout.getScheduledTime() != null) {
             Label timeLabel = new Label(workout.getScheduledTime().toString());
             timeLabel.setTextFill(Color.WHITE);
@@ -184,7 +253,6 @@ public class WorkoutCalendarPanel {
             block.getChildren().add(nameLabel);
         }
 
-        // ***** PASSO 2 DO TEU LÍDER: ADICIONAR O POP-UP *****
         block.setOnMouseClicked(event -> {
             showWorkoutDetailsPopup(workout);
         });
@@ -192,9 +260,6 @@ public class WorkoutCalendarPanel {
         return block;
     }
 
-    /**
-     * Mostra um pop-up com os detalhes do treino.
-     */
     /**
      * Mostra um pop-up com os detalhes do treino,
      * incluindo a lista de exercícios.
@@ -208,7 +273,6 @@ public class WorkoutCalendarPanel {
         alert.setTitle("Workout Details");
         alert.setHeaderText(workout.getName());
 
-        // Constrói o texto do conteúdo
         StringBuilder content = new StringBuilder();
         content.append("Date: ").append(workout.getScheduledDate()).append("\n");
         if (workout.getScheduledTime() != null) {
@@ -216,7 +280,6 @@ public class WorkoutCalendarPanel {
         }
         content.append("Status: ").append(workout.getStatus()).append("\n\n");
 
-        // --- AQUI ESTÁ A LÓGICA DOS EXERCÍCIOS ---
         content.append("Exercises:\n");
 
         List<WorkoutExercise> exercises = workout.getExercises();
@@ -248,7 +311,7 @@ public class WorkoutCalendarPanel {
         }
 
         alert.setContentText(content.toString());
-        alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE); // Faz o pop-up ajustar-se
+        alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);
         alert.showAndWait();
     }
 }
