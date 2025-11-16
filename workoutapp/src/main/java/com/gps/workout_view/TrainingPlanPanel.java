@@ -49,14 +49,6 @@ public class TrainingPlanPanel {
         // Top: Header
         VBox header = createHeader();
         view.setTop(header);
-
-        // Center: Placeholder
-        Label placeholder = new Label("Generated training plan will appear here.");
-        placeholder.setFont(Font.font("System", 18));
-        placeholder.setTextFill(Color.web(TEXT_COLOR));
-        placeholder.setStyle("-fx-opacity: 0.6;");
-        BorderPane.setAlignment(placeholder, Pos.CENTER);
-        view.setCenter(placeholder);
     }
 
     private VBox createHeader() {

@@ -58,7 +58,7 @@ public class WorkoutCalendarController {
         if (view != null) {
             view.refreshView();
         } else {
-            System.err.println("Controller: View não está definida, não é possível atualizar.");
+            System.err.println("Controller: View not defined, cannot update.");
         }
     }
 
@@ -66,6 +66,18 @@ public class WorkoutCalendarController {
         this.view = view;
     }
 
+    public void notifyUpdate() {
+        // 1. Save the updated calendar state
+        // (Assumes the Workout object was modified by reference)
+        workoutCalendar.saveToFile();
+
+        // 2. Notifica a View para se atualizar
+        if (view != null) {
+            view.refreshView();
+        } else {
+            System.err.println("Controller: View not defined, cannot update.");
+        }
+    }
     // Podes adicionar mais métodos conforme necessário
     // public void addWorkoutToCalendar(Workout workout) {
     //    workoutCalendar.addWorkout(workout);

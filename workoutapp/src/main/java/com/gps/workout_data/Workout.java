@@ -54,6 +54,16 @@ public class Workout {
         this.cancelledAt = LocalDateTime.now();
     }
 
+    public void clearCompletion() {
+        this.status = WorkoutStatus.SCHEDULED;
+        this.completedAt = null;
+        for (WorkoutExercise we : exercises) {
+            if (we.getCompletedSets() != null) {
+                we.getCompletedSets().clear();
+            }
+        }
+    }
+
     @JsonIgnore
     public boolean isCompleted() {
         return status == WorkoutStatus.COMPLETED;

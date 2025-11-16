@@ -55,6 +55,7 @@ public class UserStatisticsPanel {
      */
     public UserStatisticsPanel(UserStatisticsController controller) {
         this.controller = controller;
+        controller.recalculateStatistics();
         view = new BorderPane();
         view.setStyle("-fx-background-color: " + LIGHT_GRAY + ";");
         
@@ -343,7 +344,7 @@ public class UserStatisticsPanel {
      * Call this method when underlying data changes.
      */
     public void refreshStatistics() {
-        // Re-initialize components to reflect updated data
+        controller.recalculateStatistics();
         initializeComponents();
     }
 }

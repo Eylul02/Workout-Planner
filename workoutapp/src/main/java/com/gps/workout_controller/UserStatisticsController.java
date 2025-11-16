@@ -2,15 +2,21 @@ package com.gps.workout_controller;
 
 import com.gps.workout_data.ExerciseCategory;
 import com.gps.workout_data.UserStatistics;
+import com.gps.workout_data.ExerciseLibrary;
+import com.gps.workout_data.WorkoutCalendar;
 
 import java.time.LocalDate;
 import java.util.Map;
 
 public class UserStatisticsController {
    private UserStatistics userStatistics;
+   private ExerciseLibrary exerciseLibrary;
+   private WorkoutCalendar workoutCalendar;
   
-   public UserStatisticsController(UserStatistics userStatistics) {
-        this.userStatistics = userStatistics;
+   public UserStatisticsController(UserStatistics userStatistics, ExerciseLibrary exerciseLibrary, WorkoutCalendar workoutCalendar) {
+       this.userStatistics = userStatistics;
+       this.exerciseLibrary = exerciseLibrary;
+       this.workoutCalendar = workoutCalendar;
     }
     /**
      * Gets the total number of workouts completed by the user.
@@ -107,10 +113,9 @@ public class UserStatisticsController {
      * Recalculates all statistics from raw workout data.
      * Call this after workouts are added/modified.
      */
+
     public void recalculateStatistics() {
-        // TODO: Implement recalculation logic
-        // This would aggregate data from individual workouts
-        throw new UnsupportedOperationException("Persistence not yet implemented");
+        userStatistics.recalculate(exerciseLibrary, workoutCalendar);
     }
 
     /**
