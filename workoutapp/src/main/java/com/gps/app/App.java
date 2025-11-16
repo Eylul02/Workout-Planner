@@ -4,6 +4,7 @@ import com.gps.workout_controller.ExerciseLibraryController;
 import com.gps.workout_controller.WorkoutCalendarController;
 import com.gps.workout_controller.TrainingPlanController;
 import com.gps.workout_controller.UserStatisticsController;
+import com.gps.workout_controller.WorkoutTemplateLibraryController;
 import com.gps.workout_view.WorkoutApp;
 import com.gps.workout_view.WorkoutCalendarPanel;
 
@@ -23,13 +24,9 @@ public class App {
     private static ExerciseLibraryController exerciseLibraryController;
     private static WorkoutCalendarController workoutCalendarController;
     private static TrainingPlanController trainingPlanController;
-    private static UserStatisticsController userStatisticsController; 
+    private static UserStatisticsController userStatisticsController;
+    private static WorkoutTemplateLibraryController workoutTemplateLibraryController;
     
-    // Add more controllers as needed:
-    // private static WorkoutController workoutController;
-    // private static TrainingPlanController trainingPlanController;
-    // private static ProgressController progressController;
-
     public static void main(String[] args) {
         // Initialize all controllers before launching UI
         initializeControllers();
@@ -45,18 +42,6 @@ public class App {
     private static void initializeControllers() {
         System.out.println("Initializing controllers...");
 
-//        // 1. O ExerciseLibrary é necessário para a IA
-//        ExerciseLibrary exerciseLibrary = new ExerciseLibrary(); 
-//        exerciseLibraryController = new ExerciseLibraryController(exerciseLibrary);
-//
-//        // 2. O Calendário
-//        workoutCalendarController = new WorkoutCalendarController("defaultUser");
-//
-//        trainingPlanController = new TrainingPlanController(
-//                  workoutCalendarController,
-//                  new AITrainingPlan(exerciseLibrary)
-//        );
-        
         // Initialize relevant data model components
         // For dependency injection
         WorkoutCalendar workoutCalendar = new WorkoutCalendar("user"); // TODO: subs for user ID
@@ -78,7 +63,11 @@ public class App {
 
         // trainingPlanController
         trainingPlanController =
-          new TrainingPlanController(workoutCalendarController, aiTrainingPlan);  
+          new TrainingPlanController(workoutCalendarController, aiTrainingPlan);
+
+        // workoutTemplateLibraryController
+        workoutTemplateLibraryController =
+          new WorkoutTemplateLibraryController(exerciseLibraryController);
 
         System.out.println("Controllers initialized successfully.");
     }
@@ -112,28 +101,10 @@ public class App {
         return userStatisticsController;
     }
 
-
-    // Add getters for other controllers as you create them:
-    /*
-    public static WorkoutController getWorkoutController() {
-        if (workoutController == null) {
+    public static WorkoutTemplateLibraryController getWorkoutTemplateLibraryController() {
+        if (workoutTemplateLibraryController == null) {
             throw new IllegalStateException("Controllers not initialized.");
         }
-        return workoutController;
+        return workoutTemplateLibraryController;
     }
-
-    public static TrainingPlanController getTrainingPlanController() {
-        if (trainingPlanController == null) {
-            throw new IllegalStateException("Controllers not initialized.");
-        }
-        return trainingPlanController;
-    }
-
-    public static ProgressController getProgressController() {
-        if (progressController == null) {
-            throw new IllegalStateException("Controllers not initialized.");
-        }
-        return progressController;
-    }
-    */
 }
