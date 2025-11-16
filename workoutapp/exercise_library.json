@@ -8,86 +8,86 @@
   "imagePath" : null,
   "createdAt" : "2025-11-08T16:39:47.5174592"
 }, {
-  "id" : "44a62c04-16d1-419d-b688-ce108c406af6",
-  "name" : "Alternating Lunges",
-  "description" : "Step forward with one leg, lowering hips until both knees are bent at approximately 90-degree angles. Push off to return to start and alternate legs.",
-  "category" : "STRENGTH",
-  "targetMuscles" : [ "QUADS", "GLUTES" ],
-  "equipment" : "bodyweight",
+  "id" : "576547e7-036e-4bde-8890-918d97558703",
+  "name" : "Dynamic Warm-up & Light Cardio",
+  "description" : "Perform 5 minutes of light cardio (jogging, cycling) followed by 5 minutes of dynamic stretches (arm circles, leg swings, torso twists).",
+  "category" : "CARDIO",
+  "targetMuscles" : [ "FULL_BODY" ],
+  "equipment" : "None (or Cardio Machine)",
   "imagePath" : null,
-  "createdAt" : "2025-11-15T16:00:45.8765388"
+  "createdAt" : "2025-11-16T02:12:48.5962372"
 }, {
-  "id" : "8994e492-1dd2-4d63-8cda-f81f42444795",
-  "name" : "Single-Arm Dumbbell Row",
-  "description" : "Place one hand and knee on a bench for support. Pull a dumbbell up towards your hip, squeezing your back.",
+  "id" : "d657224b-42c5-405a-a9f0-53cc3b50b09f",
+  "name" : "Single Arm Dumbbell Row",
+  "description" : "Place one knee and hand on a bench, back straight. Pull a dumbbell up towards your hip, squeezing your shoulder blade.",
   "category" : "STRENGTH",
   "targetMuscles" : [ "BACK", "BICEPS" ],
-  "equipment" : "Dumbbells, Bench",
+  "equipment" : "Dumbbell, flat bench",
   "imagePath" : null,
-  "createdAt" : "2025-11-08T16:39:47.4944089"
+  "createdAt" : "2025-11-16T02:03:18.8664528"
 }, {
-  "id" : "099ad918-ef89-411b-b0ed-e61d003fb76b",
-  "name" : "Bent-Over Reverse Fly (Bodyweight)",
-  "description" : "Bend at hips with a straight back, arms hanging. Lift arms out to the sides, squeezing shoulder blades, mimicking a 'reverse fly' motion.",
+  "id" : "bc37237b-c410-4772-a4a1-b9eb412be3d0",
+  "name" : "Upright Row (Dumbbell or Cable)",
+  "description" : "Hold dumbbells (or cable bar) in front of thighs. Pull weights up towards your chin, leading with elbows.",
   "category" : "STRENGTH",
-  "targetMuscles" : [ "BACK" ],
-  "equipment" : "bodyweight",
+  "targetMuscles" : [ "SHOULDERS", "BACK" ],
+  "equipment" : "Dumbbells or cable machine",
   "imagePath" : null,
-  "createdAt" : "2025-11-15T16:00:45.93476808"
+  "createdAt" : "2025-11-16T02:03:18.9031953"
 }, {
-  "id" : "1e61d76a-22a3-4c85-af50-2d0eb7d5558a",
-  "name" : "Chair Dips (Feet Elevated)",
-  "description" : "Perform chair dips with feet elevated on another chair or stable surface to increase resistance.",
+  "id" : "60fd61cd-87c2-48b5-977d-d14c23b37687",
+  "name" : "Rope Triceps Pushdowns",
+  "description" : "Stand facing cable machine, hold rope attachment with neutral grip, elbows tucked. Press rope down by extending forearms until arms are straight. Squeeze triceps. Control return.",
   "category" : "STRENGTH",
-  "targetMuscles" : [ "TRICEPS", "SHOULDERS", "CHEST" ],
-  "equipment" : "two sturdy chairs",
+  "targetMuscles" : [ "TRICEPS" ],
+  "equipment" : "Cable Machine, Rope Attachment",
   "imagePath" : null,
-  "createdAt" : "2025-11-15T16:00:45.932175934"
+  "createdAt" : "2025-11-16T02:12:48.5861626"
 }, {
-  "id" : "60284ac6-a59c-4b82-a975-02701c4897e9",
-  "name" : "Knee Push-ups (or Standard Push-ups)",
-  "description" : "If comfortable, attempt standard push-ups. Otherwise, continue with knee push-ups with increased reps.",
-  "category" : "STRENGTH",
-  "targetMuscles" : [ "CHEST", "TRICEPS", "SHOULDERS" ],
-  "equipment" : "bodyweight",
-  "imagePath" : null,
-  "createdAt" : "2025-11-15T16:00:45.902695867"
-}, {
-  "id" : "d4262bbe-2c4b-436d-b04e-9af1bfedc280",
-  "name" : "Dumbbell Romanian Deadlift (RDL)",
-  "description" : "Hold dumbbells in front of you. Hinge at hips, keeping a slight bend in knees, lower dumbbells towards the floor, feeling a stretch in hamstrings.",
-  "category" : "STRENGTH",
-  "targetMuscles" : [ "GLUTES" ],
-  "equipment" : "Dumbbells",
-  "imagePath" : null,
-  "createdAt" : "2025-11-08T16:39:47.4888891"
-}, {
-  "id" : "90376962-d879-46d5-b04f-ce12867f97b8",
-  "name" : "Side Lunges",
-  "description" : "Step out to the side with one leg, keeping the other leg straight. Lower hips into a lunge, pushing back to start.",
+  "id" : "bdb43878-b184-407d-a710-c97d3df72e2d",
+  "name" : "Dumbbell Step-Ups (on bench)",
+  "description" : "Hold dumbbells at sides. Step onto bench with one leg, driving up. Step down, alternating lead leg.",
   "category" : "STRENGTH",
   "targetMuscles" : [ "QUADS", "GLUTES" ],
-  "equipment" : "bodyweight",
+  "equipment" : "Dumbbells, Bench",
   "imagePath" : null,
-  "createdAt" : "2025-11-15T16:00:45.929600003"
+  "createdAt" : "2025-11-16T02:10:37.2308646"
 }, {
-  "id" : "1051c660-3a7d-4419-b76c-28115317389d",
-  "name" : "Dumbbell Renegade Row",
-  "description" : "Start in a push-up position with hands on dumbbells. Keep core tight and pull one dumbbell towards your hip, then lower. Alternate arms.",
+  "id" : "1ad2606d-5630-43de-946e-7ec68d99b864",
+  "name" : "Resistance Band Concentration Curls",
+  "description" : "Sit on bench, loop band under foot. Place elbow on inner thigh, curl band up towards shoulder.",
   "category" : "STRENGTH",
-  "targetMuscles" : [ "BACK", "BICEPS", "CORE" ],
+  "targetMuscles" : [ "BICEPS" ],
+  "equipment" : "Resistance Bands, Bench",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:10:37.229359"
+}, {
+  "id" : "dc6ab295-25e7-4a77-a050-7897260b2e55",
+  "name" : "Dumbbell Bent-Over Row (Superset with Resistance Band Pull-Aparts)",
+  "description" : "Perform bent-over rows, then immediately transition to band pull-aparts without rest.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BACK", "BICEPS", "SHOULDERS" ],
+  "equipment" : "Dumbbells, Resistance Bands",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:10:37.2479284"
+}, {
+  "id" : "c9d3c107-4b23-42af-b17e-c3bd49fa593d",
+  "name" : "Bird-Dog",
+  "description" : "Start on hands and knees. Extend one arm forward and the opposite leg straight back, keeping your core stable and hips level. Return to start and alternate.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "CORE", "GLUTES" ],
+  "equipment" : "None",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T01:47:03.0507271"
+}, {
+  "id" : "d97a8441-6950-4873-8241-6846ba07cec4",
+  "name" : "Overhead Dumbbell Tricep Extension",
+  "description" : "Stand or sit. Hold one dumbbell with both hands, extending it overhead. Lower the dumbbell behind your head by bending elbows. Extend arms back up, squeezing triceps.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "TRICEPS" ],
   "equipment" : "Dumbbells",
   "imagePath" : null,
-  "createdAt" : "2025-11-08T16:39:47.5515797"
-}, {
-  "id" : "ce8fc9f3-7d42-4a31-8894-1fe9ac53ddb9",
-  "name" : "Russian Twists (feet elevated)",
-  "description" : "Sit with knees bent, feet off the floor (if possible). Lean back slightly, twist torso side to side, tapping hands on the floor.",
-  "category" : "STRENGTH",
-  "targetMuscles" : [ "CORE" ],
-  "equipment" : "bodyweight",
-  "imagePath" : null,
-  "createdAt" : "2025-11-15T16:00:45.926683924"
+  "createdAt" : "2025-11-16T01:47:03.0547261"
 }, {
   "id" : "12f2eb7b-71a2-4738-ba84-78ba1e130123",
   "name" : "Weighted Push-ups OR Push-ups to Failure",
@@ -107,14 +107,14 @@
   "imagePath" : null,
   "createdAt" : "2025-11-08T16:39:47.6162886"
 }, {
-  "id" : "a45ef532-da90-4341-9828-64e27124f243",
-  "name" : "Resistance Band Rows",
-  "description" : "Sit on the floor with legs extended, loop a resistance band around your feet. Pull the band towards your torso, squeezing shoulder blades.",
+  "id" : "3b235f21-e56f-4b58-8690-251c8837f5ef",
+  "name" : "Decline Push-ups (elevated feet)",
+  "description" : "Place your feet on an elevated surface (bench/box) and perform push-ups. This increases resistance and targets the upper chest.",
   "category" : "STRENGTH",
-  "targetMuscles" : [ "BACK", "BICEPS" ],
-  "equipment" : "Resistance Bands",
+  "targetMuscles" : [ "CHEST", "TRICEPS", "SHOULDERS" ],
+  "equipment" : "Bench or box, bodyweight",
   "imagePath" : null,
-  "createdAt" : "2025-11-08T16:39:47.5410387"
+  "createdAt" : "2025-11-16T02:03:18.8779655"
 }, {
   "id" : "c67260b0-49ba-4ab4-815e-e3f845bb598e",
   "name" : "Side Plank with Hip Dips",
@@ -143,14 +143,959 @@
   "imagePath" : null,
   "createdAt" : "2025-11-08T16:39:47.5932324"
 }, {
-  "id" : "16c08d25-5aeb-4773-8591-2426c50a0c73",
-  "name" : "Knee Push-ups",
-  "description" : "Start on hands and knees, hands slightly wider than shoulders. Lower chest towards the floor, keeping body in a straight line from head to knees.",
+  "id" : "9031a3f4-81f8-48f6-9f84-5b03ece137e7",
+  "name" : "Dumbbell Step-Up with Knee Drive",
+  "description" : "Hold dumbbells at your sides. Step up onto a box with one foot, driving the opposite knee up towards your chest.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "QUADS", "GLUTES" ],
+  "equipment" : "Dumbbells, Box/Step",
+  "imagePath" : null,
+  "createdAt" : "2025-11-08T16:39:47.5541097"
+}, {
+  "id" : "beb04d71-3365-4d4b-9ad8-3d0e5d0c1def",
+  "name" : "Dumbbell Goblet Squat (Slower Eccentric)",
+  "description" : "Hold one dumbbell vertically against your chest. Squat down slowly (3-4 seconds descent), then explode up.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "QUADS", "GLUTES", "CORE" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-08T16:39:47.5666582"
+}, {
+  "id" : "d77c403f-87e2-4883-8fa9-cbd382926da8",
+  "name" : "Seated Dumbbell Shoulder Press",
+  "description" : "Sit on a box or bench with dumbbells at shoulder height, palms forward. Press dumbbells overhead until arms are straight, then lower with control.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "SHOULDERS", "TRICEPS" ],
+  "equipment" : "Dumbbells, Box",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T01:47:03.0436697"
+}, {
+  "id" : "ffb47db0-4f74-4d31-bfaa-ae0c1114e306",
+  "name" : "Lying Leg Raises",
+  "description" : "Lie on back, hands under glutes. Raise legs towards ceiling, then lower slowly, stopping before touching floor.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "CORE" ],
+  "equipment" : "None",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:10:37.2419251"
+}, {
+  "id" : "981d97e6-4491-4848-bd37-068cd844c7ec",
+  "name" : "Dumbbell Farmer's Carry",
+  "description" : "Hold a heavy dumbbell in each hand. Walk for a specified duration or distance, maintaining upright posture.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "FULL_BODY", "CORE", "BACK", "SHOULDERS" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:10:37.2348711"
+}, {
+  "id" : "047d3bc8-6b2c-49e5-9677-8b1ec6c81f19",
+  "name" : "Dumbbell Bent-Over Row (Chest Supported on Bench)",
+  "description" : "Lie chest-down on an incline bench. Row dumbbells towards your chest, squeezing shoulder blades. This reduces lower back strain.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BACK", "BICEPS" ],
+  "equipment" : "Dumbbells, Bench",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:10:37.2368715"
+}, {
+  "id" : "04110ca3-725f-4e41-b0da-9055478b80fa",
+  "name" : "Step-ups (on bench)",
+  "description" : "Place one foot on a sturdy bench. Step up, driving through the heel, then step back down. Alternate legs.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "QUADS", "GLUTES" ],
+  "equipment" : "Bench (optional dumbbells)",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:03:18.9001812"
+}, {
+  "id" : "dd43fe52-7602-4dfb-b303-3375e0b361ed",
+  "name" : "Russian Twists (with Dumbbell)",
+  "description" : "Sit with knees bent, feet elevated (optional), and lean back slightly. Hold dumbbell with both hands and twist torso side to side.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "CORE" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:10:37.2223613"
+}, {
+  "id" : "d6720191-eebc-4f74-9e6a-b3b5a749b9ce",
+  "name" : "Dumbbell Bicep Curls (Superset with Band Pull-Aparts)",
+  "description" : "Perform bicep curls, then immediately transition to band pull-aparts without rest.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BICEPS", "BACK", "SHOULDERS" ],
+  "equipment" : "Dumbbells, Resistance Bands",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:10:37.2388732"
+}, {
+  "id" : "3b6d84b5-e73e-40d6-9dc9-06400056ce44",
+  "name" : "Leg Extensions",
+  "description" : "Sit in machine, position shin pad above ankles. Extend legs by contracting quads until straight. Squeeze at the top, lower slowly.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "QUADS" ],
+  "equipment" : "Leg Extension Machine",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:12:48.5941674"
+}, {
+  "id" : "bf948eb3-7a3a-4879-827f-a66bc8503e9b",
+  "name" : "Glute Ham Raise (Bodyweight) or Hyperextension",
+  "description" : "If no GHR machine, perform back extensions focusing on glutes/hams, or use a Stability Ball Hamstring Curl. Focus on engaging the posterior chain.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "GLUTES", "BACK" ],
+  "equipment" : "Glute-ham raise machine or hyperextension bench",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:03:18.8769633"
+}, {
+  "id" : "49656ef8-76d4-48f0-a7f6-ceac2c52c561",
+  "name" : "Dynamic Warm-up",
+  "description" : "Arm circles, leg swings, torso twists, light cardio in place.",
+  "category" : "FLEXIBILITY",
+  "targetMuscles" : [ "FULL_BODY" ],
+  "equipment" : "None",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:10:37.2178468"
+}, {
+  "id" : "140b2e84-1a61-4c43-b57f-1af1504db122",
+  "name" : "Push-ups (standard or elevated)",
+  "description" : "Perform push-ups, aiming for strict form. Elevate hands if needed for full range of motion.",
   "category" : "STRENGTH",
   "targetMuscles" : [ "CHEST", "TRICEPS", "SHOULDERS" ],
-  "equipment" : "bodyweight",
+  "equipment" : "Bodyweight",
   "imagePath" : null,
-  "createdAt" : "2025-11-15T16:00:45.862285203"
+  "createdAt" : "2025-11-16T02:03:18.9011901"
+}, {
+  "id" : "0e8675a3-db2a-4252-911c-5c2a96923b3f",
+  "name" : "Pallof Press (Half-Kneeling)",
+  "description" : "Half-kneel perpendicular to a cable machine (or band anchored at chest height). Grip handle with both hands at chest. Press cable straight out, resisting rotation. Return slowly. Repeat, then switch sides.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "CORE" ],
+  "equipment" : "Cable Machine or Resistance Band",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:12:48.5962372"
+}, {
+  "id" : "9fca829d-7b37-422d-b8c2-744832bdaac7",
+  "name" : "Russian Twists",
+  "description" : "Sit on the floor with your knees bent and feet flat. Lean back slightly, engaging your core. Hold a dumbbell with both hands and twist your torso from side to side, touching the dumbbell to the floor next to your hips.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "CORE" ],
+  "equipment" : "Dumbbell (optional)",
+  "imagePath" : null,
+  "createdAt" : "2025-11-08T17:09:20.8167168"
+}, {
+  "id" : "c942d0e4-4698-4140-b288-50496c1c6899",
+  "name" : "Push-Up (on knees or box)",
+  "description" : "Place hands slightly wider than shoulder-width. Lower your chest towards the floor, keeping your body in a straight line. Push back up. Modify by doing them on your knees or with hands elevated on a box.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "CHEST", "TRICEPS", "SHOULDERS", "CORE" ],
+  "equipment" : "None, Box (optional for modification)",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T01:47:03.0477294"
+}, {
+  "id" : "283c5462-cae8-4303-8b65-849153f48732",
+  "name" : "Dumbbell Push-Up (hands on DBs)",
+  "description" : "Place your hands on dumbbells (neutral grip) in a push-up position. This allows for a deeper stretch at the bottom. Lower chest towards the floor, push back up.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "CHEST", "TRICEPS", "SHOULDERS", "CORE" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T01:47:03.0684032"
+}, {
+  "id" : "90bcfe41-0964-4ea1-bb5b-c13bbe9c2bf2",
+  "name" : "Close-Grip Lat Pulldown",
+  "description" : "Sit at the machine, grasp the bar with a close, neutral grip. Pull the bar down to your upper chest, squeezing your shoulder blades.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BACK", "BICEPS" ],
+  "equipment" : "Lat pulldown machine (V-bar attachment)",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:03:18.8749634"
+}, {
+  "id" : "9013763a-3cca-4343-b789-bf48b4f4d83d",
+  "name" : "Dumbbell Split Squat (Rear Foot Elevated on Bench)",
+  "description" : "Place rear foot on a bench. Hold dumbbells at sides. Lunge down, keeping front knee tracking over ankle.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "QUADS", "GLUTES" ],
+  "equipment" : "Dumbbells, Bench",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:10:37.246929"
+}, {
+  "id" : "67395192-d445-4cef-abc0-bc9c8ddc306b",
+  "name" : "Dumbbell Triceps Kickbacks",
+  "description" : "Hinge at hips, back straight. Hold dumbbells with upper arms parallel to the floor. Extend forearms straight back, squeezing triceps.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "TRICEPS" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-08T16:39:47.6087646"
+}, {
+  "id" : "04df674f-292d-42ce-95f0-129eeeb72508",
+  "name" : "Side Plank",
+  "description" : "Support your body on one forearm and the side of your foot, keeping your body in a straight line. Repeat on the other side.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "CORE" ],
+  "equipment" : "None",
+  "imagePath" : null,
+  "createdAt" : "2025-11-08T16:39:47.5315092"
+}, {
+  "id" : "07b1e102-4ca7-4e1d-b8a4-9ec7c73b786c",
+  "name" : "Barbell Bicep Curls",
+  "description" : "Stand holding a barbell with an underhand, shoulder-width grip. Keeping elbows tucked, curl the bar up towards chest, squeezing biceps. Lower slowly.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BICEPS" ],
+  "equipment" : "Barbell, Weight Plates",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:12:48.5911679"
+}, {
+  "id" : "8452657c-9f63-4161-9778-9beafa2886fd",
+  "name" : "Standing Oblique Crunches (with Dumbbell)",
+  "description" : "Hold one dumbbell at your side. Lean to the side with the dumbbell, then crunch up on the opposite side, engaging obliques.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "CORE" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:10:37.2358728"
+}, {
+  "id" : "be3cf81f-d5d2-49c9-808c-e622a50c8365",
+  "name" : "Dumbbell Front Raises",
+  "description" : "Stand with a dumbbell in each hand, palms facing thighs. Raise arms straight forward to shoulder height.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "SHOULDERS" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-08T16:39:47.556112"
+}, {
+  "id" : "20b2427d-2f7c-4ec6-b741-b982d875af77",
+  "name" : "Dumbbell Zottman Curls",
+  "description" : "Perform a bicep curl with palms up, then rotate wrists to palms down at the top, and lower slowly with palms down.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BICEPS" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:10:37.2489276"
+}, {
+  "id" : "f2d305a3-48dc-43ff-8573-4a6f19ba9045",
+  "name" : "Resistance Band Triceps Pushdowns",
+  "description" : "Anchor a resistance band overhead. Grab ends, stand facing the anchor. Push hands down towards your thighs, extending elbows.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "TRICEPS" ],
+  "equipment" : "Resistance Bands",
+  "imagePath" : null,
+  "createdAt" : "2025-11-08T16:39:47.5876968"
+}, {
+  "id" : "98865436-7eeb-4207-b2f8-1e4bf86e91d1",
+  "name" : "Dumbbell Bicep Curl",
+  "description" : "Stand or sit, hold dumbbells with palms facing forward. Curl weights up towards shoulders, squeezing biceps.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BICEPS" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-08T16:39:47.5154592"
+}, {
+  "id" : "31db0b78-130c-4177-9e1c-f28482e93c5f",
+  "name" : "Cardio: Treadmill Jog/Brisk Walk",
+  "description" : "7 minutes of light jogging or brisk incline walking to further build cardiovascular endurance.",
+  "category" : "CARDIO",
+  "targetMuscles" : [ "FULL_BODY" ],
+  "equipment" : "Treadmill",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:03:18.869958"
+}, {
+  "id" : "78298336-de80-469c-bb04-85cf92fe25c6",
+  "name" : "Superset: Overhead Dumbbell Extension & Close Grip Push-ups",
+  "description" : "Perform Overhead Dumbbell Extensions, then immediately transition to Close Grip Push-ups (hands narrow).",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "TRICEPS", "CHEST" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-08T16:39:47.6152868"
+}, {
+  "id" : "3012ebe7-42ac-4098-94c3-2ca5b71eb1c3",
+  "name" : "Cable Chest Flyes (Pec Deck option)",
+  "description" : "Stand in center of cable machine, handles at shoulder height. Step forward slightly, slight bend in elbows. Bring hands together in front of chest, squeezing pecs. Control return.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "CHEST" ],
+  "equipment" : "Cable Machine, D-handles (or Pec Deck Machine)",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:12:48.5851644"
+}, {
+  "id" : "f1030a86-e2d4-4864-9560-1760236182f6",
+  "name" : "Dumbbell Bent-Over Row",
+  "description" : "Hinge at hips, keeping back straight. Let dumbbells hang, then pull them towards your hips, squeezing shoulder blades.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BACK", "BICEPS", "CORE" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-08T16:39:47.4756018"
+}, {
+  "id" : "5d213605-fe56-4625-bf62-3d472e472f5c",
+  "name" : "Dumbbell Front-to-Lateral Raise",
+  "description" : "Perform a front raise, then without lowering, transition into a lateral raise, then lower the dumbbells. This combines two movements.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "SHOULDERS" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T01:47:03.0704027"
+}, {
+  "id" : "bedd9f03-9431-4d5e-9e05-c902aee198c2",
+  "name" : "Dumbbell Concentration Curls",
+  "description" : "Sit on bench, elbow braced on inner thigh. Curl dumbbell up, squeezing biceps.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BICEPS" ],
+  "equipment" : "Dumbbells, Bench",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:10:37.2529847"
+}, {
+  "id" : "952c4398-c8a6-4aef-bbf9-9b8c67fb1f2c",
+  "name" : "Hollow Body Hold",
+  "description" : "Lie on your back. Lift head, shoulders, and legs slightly off the floor. Keep lower back pressed down, core tight.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "CORE" ],
+  "equipment" : "None",
+  "imagePath" : null,
+  "createdAt" : "2025-11-08T16:39:47.5982387"
+}, {
+  "id" : "23a010a9-b9f6-4059-890b-76a5f10344a5",
+  "name" : "Conventional Deadlifts",
+  "description" : "Stand with feet hip-width apart, barbell over mid-foot. Hinge at hips, keep back straight, chest up. Lift by driving through heels, extending hips and knees simultaneously. Lower with control.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BACK", "GLUTES", "QUADS", "CORE", "FULL_BODY" ],
+  "equipment" : "Barbell, Weight Plates",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:12:48.5756449"
+}, {
+  "id" : "6fd4d867-4806-4c69-9e43-65596fca01e3",
+  "name" : "Dumbbell Reverse Lunges",
+  "description" : "Hold dumbbells at your sides. Step backward with one leg, lowering until both knees are bent at 90 degrees. Push back to start.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "QUADS", "GLUTES" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-08T16:39:47.5741828"
+}, {
+  "id" : "4dbe0c42-8efb-4214-aa68-ee1bbe220520",
+  "name" : "Cardio: Elliptical / Rower",
+  "description" : "10 minutes of moderate-intensity elliptical or rowing to test cardiovascular endurance.",
+  "category" : "CARDIO",
+  "targetMuscles" : [ "FULL_BODY" ],
+  "equipment" : "Elliptical or rowing machine",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:03:18.8936732"
+}, {
+  "id" : "59ac3c54-c210-4a81-b267-746332cc44ed",
+  "name" : "Single-Arm Dumbbell Rows",
+  "description" : "Place one hand and knee on a bench, keeping back flat and parallel to floor. Hold dumbbell in other hand. Pull dumbbell up towards hip, squeezing shoulder blade. Lower slowly.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BACK", "BICEPS" ],
+  "equipment" : "Dumbbells, Flat Bench",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:12:48.5786514"
+}, {
+  "id" : "856fbe8d-8543-4c8c-a984-95a0a8830687",
+  "name" : "Dumbbell Front Raise",
+  "description" : "Stand tall, dumbbells at your sides. Raise dumbbells straight in front of you until your arms are parallel to the floor. Lower slowly.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "SHOULDERS" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T01:47:03.055727"
+}, {
+  "id" : "835946cf-36b8-4ce3-8dc6-96199bf5ed93",
+  "name" : "Leg Raises",
+  "description" : "Lie on your back, hands under glutes or by sides. Keep legs straight and lift them towards the ceiling, then slowly lower without touching the floor.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "CORE" ],
+  "equipment" : "None",
+  "imagePath" : null,
+  "createdAt" : "2025-11-08T16:39:47.5616456"
+}, {
+  "id" : "12bb3493-baa8-4ef5-a976-da939956cc57",
+  "name" : "Seated Cable Row",
+  "description" : "Sit with feet braced, grasp the handle. Pull the handle towards your lower abdomen, squeezing shoulder blades together.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BACK", "BICEPS" ],
+  "equipment" : "Cable row machine",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:03:18.8624537"
+}, {
+  "id" : "bbbd409d-fef0-42f9-8be6-5d0503fc54a2",
+  "name" : "Pull up",
+  "description" : "Fundamental vertical pulling movement",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BACK", "BICEPS" ],
+  "equipment" : null,
+  "imagePath" : "/home/isiki/Documents/isec/ano3/gps/gps-2526-assignment/workoutapp/data/pullup.jpg",
+  "createdAt" : "2025-11-02T20:56:12.390470569"
+}, {
+  "id" : "42ebfdd8-3e7c-44f7-8baf-ff56db55acc3",
+  "name" : "Dumbbell Chest Fly",
+  "description" : "Lie on a bench, holding dumbbells with slight bend in elbows, palms facing each other. Lower arms out to the sides, then bring them back up.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "CHEST" ],
+  "equipment" : "Dumbbells, Bench",
+  "imagePath" : null,
+  "createdAt" : "2025-11-08T16:39:47.5490502"
+}, {
+  "id" : "23e9b9d6-7405-45ed-9e2f-2a7066a42812",
+  "name" : "Romanian Deadlifts (RDLs)",
+  "description" : "Hold barbell with an overhand grip, hands just outside thighs. Keeping a slight bend in knees, hinge at hips, lowering the bar towards the floor. Feel stretch in hamstrings. Return by extending hips.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "GLUTES" ],
+  "equipment" : "Barbell, Weight Plates",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:12:48.5806501"
+}, {
+  "id" : "74cb5565-ab43-4dc3-842a-6b5ce70e11d1",
+  "name" : "Band Pull-Apart",
+  "description" : "Hold a resistance band with straight arms in front of you, palms down, hands shoulder-width apart. Pull the band apart by squeezing your shoulder blades together. Control the return.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BACK", "SHOULDERS" ],
+  "equipment" : "Resistance Bands",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T01:47:03.0487288"
+}, {
+  "id" : "10d69603-8434-469a-8cd1-33ebed726472",
+  "name" : "Dumbbell Arnold Press",
+  "description" : "Sit or stand, hold dumbbells at shoulder height, palms facing you. As you press up, rotate palms to face forward at the top.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "SHOULDERS", "TRICEPS" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-08T16:39:47.5269829"
+}, {
+  "id" : "a0acf8e4-c089-403a-9927-cdcc853d278d",
+  "name" : "Full Body Static Stretching & Foam Rolling",
+  "description" : "Spend 10-15 minutes performing static stretches for major muscle groups (hamstrings, quads, glutes, chest, lats, shoulders). Incorporate foam rolling for tight areas.",
+  "category" : "FLEXIBILITY",
+  "targetMuscles" : [ "FULL_BODY" ],
+  "equipment" : "Yoga Mat, Foam Roller",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:12:48.5972363"
+}, {
+  "id" : "537aa2d6-5d46-4b19-916d-c6cf263c240b",
+  "name" : "Dumbbell Incline Press (Superset with Dumbbell Flyes)",
+  "description" : "Perform incline presses, then immediately transition to dumbbell flyes without rest.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "CHEST", "SHOULDERS", "TRICEPS" ],
+  "equipment" : "Dumbbells, Bench",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:10:37.2519823"
+}, {
+  "id" : "22ed098e-35a3-42a7-8c42-56c9844fab06",
+  "name" : "Resistance Band Pull-Apart",
+  "description" : "Hold a resistance band with straight arms in front of you. Pull the band apart by squeezing your shoulder blades together.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "SHOULDERS", "BACK" ],
+  "equipment" : "Resistance Bands",
+  "imagePath" : null,
+  "createdAt" : "2025-11-08T16:39:47.4818814"
+}, {
+  "id" : "9a24fc47-146e-4f44-916c-872b052d26f4",
+  "name" : "Standing Dumbbell Shoulder Press",
+  "description" : "Stand tall, dumbbells at shoulder height, palms forward. Press dumbbells directly overhead, engaging your core. Lower with control.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "SHOULDERS", "TRICEPS", "CORE" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T01:47:03.06388"
+}, {
+  "id" : "c253596a-da08-4187-9e2c-728522ee97fd",
+  "name" : "Close-Grip Dumbbell Press (on bench)",
+  "description" : "Lie on bench, hold dumbbells with palms facing each other, close together over your chest. Lower and press.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "TRICEPS", "CHEST" ],
+  "equipment" : "Dumbbells, Bench",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:10:37.2419251"
+}, {
+  "id" : "309a8a92-5752-48f0-83c0-70fd4af61745",
+  "name" : "Barbell Hip Thrusts",
+  "description" : "Sit with upper back against a bench, feet flat, barbell across hips. Drive hips up towards ceiling, squeezing glutes hard at the top. Lower with control.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "GLUTES" ],
+  "equipment" : "Barbell, Weight Plates, Flat Bench, Pad for hips",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:12:48.5941674"
+}, {
+  "id" : "6acf6fe0-6393-4cf4-ac43-af4e082812d7",
+  "name" : "Dead Bug",
+  "description" : "Lie on your back, knees bent, arms extended towards ceiling. Slowly lower opposite arm and leg towards the floor without touching.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "CORE" ],
+  "equipment" : "None",
+  "imagePath" : null,
+  "createdAt" : "2025-11-08T16:39:47.5801797"
+}, {
+  "id" : "801ac312-a179-489d-ae4e-53e17dd55353",
+  "name" : "Dumbbell Chest Flyes (on bench)",
+  "description" : "Lie on bench, arms extended above chest with slight elbow bend. Open arms wide, feeling stretch, then bring back together.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "CHEST", "SHOULDERS" ],
+  "equipment" : "Dumbbells, Bench",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:10:37.2318704"
+}, {
+  "id" : "5eeefb2c-cc4c-4720-824d-32bec3830d3b",
+  "name" : "Static Cool-down Stretches",
+  "description" : "Hold stretches for chest, back, hamstrings, quads. (e.g., Doorway chest stretch, Cat-Cow, Hamstring stretch)",
+  "category" : "FLEXIBILITY",
+  "targetMuscles" : [ "FULL_BODY" ],
+  "equipment" : "None",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:10:37.2198485"
+}, {
+  "id" : "e18b20d8-a00a-4332-9658-43126f95ed63",
+  "name" : "Dumbbell Bicep Curls",
+  "description" : "Stand or sit, hold dumbbells with palms facing forward. Curl the weights up towards your shoulders, squeezing biceps at the top.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BICEPS" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:03:18.8739635"
+}, {
+  "id" : "3338f4d3-6673-4085-ba6f-69acd8133d1d",
+  "name" : "Weighted Glute Bridge (heavier DB)",
+  "description" : "Lie on your back, knees bent, feet flat. Place a heavier dumbbell across your hips. Drive through your heels to lift your hips towards the ceiling, squeezing glutes at the top. Lower with control.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "GLUTES" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T01:47:03.0714024"
+}, {
+  "id" : "31f78d7c-0b1b-46a3-a07f-a1d77a18f7d6",
+  "name" : "Dumbbell Incline Press",
+  "description" : "Lie on an incline bench, holding dumbbells above your chest. Lower them slowly to your sides, then press back up.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "CHEST", "SHOULDERS", "TRICEPS" ],
+  "equipment" : "Dumbbells, incline bench",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:03:18.8916678"
+}, {
+  "id" : "8a6f7dad-acf2-4ecf-a101-a9b175f327e8",
+  "name" : "Resistance Band Bicep Curls (Superset with Triceps Kickbacks)",
+  "description" : "Perform band bicep curls, then immediately transition to dumbbell triceps kickbacks without rest.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BICEPS", "TRICEPS" ],
+  "equipment" : "Dumbbells, Resistance Bands",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:10:37.2559833"
+}, {
+  "id" : "92101d46-1e51-4fa0-8c0e-c0e608daf784",
+  "name" : "Resistance Band Lat Pulldowns (Kneeling)",
+  "description" : "Anchor band high (e.g., around a sturdy pole). Kneel, grab band ends, and pull down towards your chest, squeezing your lats.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BACK" ],
+  "equipment" : "Resistance Bands",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:10:37.2243599"
+}, {
+  "id" : "7a33f27d-297d-4bc3-acaa-b53b246c1913",
+  "name" : "Machine Seated Rows",
+  "description" : "Sit at machine, chest against pad. Grip handles, pull back towards abdomen, squeezing shoulder blades together. Control the return.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BACK", "BICEPS" ],
+  "equipment" : "Seated Row Machine",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:12:48.5952381"
+}, {
+  "id" : "2d134d2b-1883-4765-8899-358c34e1dcc8",
+  "name" : "Plank with Shoulder Taps",
+  "description" : "Start in a high plank position. Alternately tap your opposite shoulder with one hand, minimizing hip movement.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "CORE", "SHOULDERS" ],
+  "equipment" : "None",
+  "imagePath" : null,
+  "createdAt" : "2025-11-08T16:39:47.5711802"
+}, {
+  "id" : "03ff6412-c314-497a-a6cd-1688305cc39c",
+  "name" : "Cool-down: Static Stretching",
+  "description" : "Hold each stretch for 20-30 seconds. Focus on major muscle groups worked: quads, hamstrings, glutes, chest, back, and shoulders. Examples: quad stretch, hamstring stretch, glute stretch, chest opener, lat stretch.",
+  "category" : "FLEXIBILITY",
+  "targetMuscles" : [ "FULL_BODY" ],
+  "equipment" : "Bodyweight",
+  "imagePath" : null,
+  "createdAt" : "2025-11-08T17:09:20.8187165"
+}, {
+  "id" : "2cdccd27-137e-4f99-9d57-5ec4282398bc",
+  "name" : "Standing Calf Raises",
+  "description" : "Stand on an elevated surface (or flat floor), balls of feet on surface, heels off. Rise up onto balls of feet, squeezing calves. Lower heels below platform for a stretch.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "CALVES" ],
+  "equipment" : "Calf Raise Machine or Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:12:48.5826502"
+}, {
+  "id" : "6bd685b1-11b4-4925-a098-7e8618bdbda2",
+  "name" : "Warm-up: Light Cardio",
+  "description" : "5 minutes of brisk walking, cycling, or elliptical at a light intensity.",
+  "category" : "CARDIO",
+  "targetMuscles" : [ "FULL_BODY" ],
+  "equipment" : "Treadmill, stationary bike, or elliptical",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:03:18.8569355"
+}, {
+  "id" : "c7b95794-f3cb-4603-8652-3eb995ae73a7",
+  "name" : "Box Step-Up",
+  "description" : "Stand in front of a box. Step onto the box with one foot, driving through your heel to stand up. Step down with control. Alternate legs.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "QUADS", "GLUTES" ],
+  "equipment" : "Box",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T01:47:03.0467283"
+}, {
+  "id" : "1746dd2a-601d-4172-be23-6cf7efacb7da",
+  "name" : "Superset: Dumbbell Lateral Raises & Resistance Band Face Pulls",
+  "description" : "Perform Dumbbell Lateral Raises, then immediately follow with Resistance Band Face Pulls. Rest after both are complete.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "SHOULDERS", "BACK" ],
+  "equipment" : "Dumbbells, Resistance Bands",
+  "imagePath" : null,
+  "createdAt" : "2025-11-08T16:39:47.6132881"
+}, {
+  "id" : "8f241909-562a-4d25-a7f4-1e9705b50e42",
+  "name" : "Dumbbell Lateral Raise",
+  "description" : "Stand tall, dumbbells at your sides. Raise dumbbells out to the sides until your arms are parallel to the floor, forming a 'T' shape. Keep a slight bend in elbows. Lower slowly.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "SHOULDERS" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T01:47:03.0497284"
+}, {
+  "id" : "790ff87d-77e0-4353-931d-27b7f12cbec7",
+  "name" : "T-Bar Rows (Machine or Landmine)",
+  "description" : "Load a T-Bar row machine or use a landmine attachment. Hinge at hips, keep back straight. Pull handles towards chest, squeezing shoulder blades. Control the weight back down.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BACK", "BICEPS" ],
+  "equipment" : "T-Bar Row Machine or Landmine Attachment, Barbell, Weight Plates",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:12:48.5901673"
+}, {
+  "id" : "23c57f24-7c77-450e-8c25-687ec23b051f",
+  "name" : "Dumbbell Overhead Press (Seated)",
+  "description" : "Sit on bench, hold dumbbells at shoulder height. Press dumbbells overhead until arms are fully extended.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "SHOULDERS", "TRICEPS" ],
+  "equipment" : "Dumbbells, Bench",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:10:37.2198485"
+}, {
+  "id" : "b59b760e-e563-4421-ba48-62abd62d458f",
+  "name" : "Dumbbell Step-Up (Explosive)",
+  "description" : "Hold dumbbells at your sides. Step up onto a box with one foot, driving through the heel explosively, bringing the other knee up high.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "QUADS", "GLUTES" ],
+  "equipment" : "Dumbbells, Box/Step",
+  "imagePath" : null,
+  "createdAt" : "2025-11-08T16:39:47.604764"
+}, {
+  "id" : "40101f77-7319-472e-9d9a-8a91d4dbbe6c",
+  "name" : "Push-ups",
+  "description" : "Hands slightly wider than shoulder-width, lower chest towards the floor, then push back up. Perform on knees or elevated surface if needed.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "CHEST", "TRICEPS", "SHOULDERS" ],
+  "equipment" : "None",
+  "imagePath" : null,
+  "createdAt" : "2025-11-08T16:39:47.4868826"
+}, {
+  "id" : "0762a056-cbe7-479e-950b-71398db6248b",
+  "name" : "Dumbbell Pullover",
+  "description" : "Lie perpendicular on a bench, head supported. Hold one dumbbell with both hands overhead. Lower it behind your head, then pull it back over your chest.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "CHEST", "BACK", "TRICEPS" ],
+  "equipment" : "Dumbbells, Bench",
+  "imagePath" : null,
+  "createdAt" : "2025-11-08T16:39:47.5816952"
+}, {
+  "id" : "db43f7b5-0d1f-490c-8b7f-5737462013b4",
+  "name" : "Glute Bridge (Dumbbell on hips)",
+  "description" : "Lie on your back, knees bent, feet flat. Place a dumbbell across your hips. Drive through your heels to lift hips towards the ceiling.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "GLUTES" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-08T16:39:47.5385217"
+}, {
+  "id" : "28656573-4fe9-45cc-b3c8-2d9f7169373c",
+  "name" : "Russian Twist (with light Dumbbell)",
+  "description" : "Sit on the floor, knees bent, feet lifted slightly (optional). Lean back slightly, holding a dumbbell with both hands. Twist your torso from side to side, tapping the dumbbell on the floor.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "CORE" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T01:47:03.0578795"
+}, {
+  "id" : "b4e32250-b665-4937-a3fc-bd67dca0e851",
+  "name" : "Ab Rollout (Machine or Ab Wheel)",
+  "description" : "Using an ab wheel or cable machine, slowly roll out forward, keeping core tight and back straight. Pull back using your abs.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "CORE" ],
+  "equipment" : "Ab wheel or cable machine with rope",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:03:18.8986739"
+}, {
+  "id" : "15b13720-188d-4b98-b0f2-07e8c3229ae2",
+  "name" : "Tricep Rope Pushdown",
+  "description" : "Stand facing a cable machine, grasp rope attachment. Press the rope down, extending your elbows fully.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "TRICEPS" ],
+  "equipment" : "Cable machine, rope attachment",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:03:18.8891531"
+}, {
+  "id" : "09080866-57ea-4e40-842d-0c336d6cdc58",
+  "name" : "Dumbbell Bicep Curls (Supinated)",
+  "description" : "Hold dumbbells with palms facing forward. Curl up towards shoulders, squeezing biceps.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BICEPS" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:10:37.2318704"
+}, {
+  "id" : "b9d94137-029a-4e02-998b-d6cded644cc3",
+  "name" : "Warm-up: Dynamic Stretching & Light Cardio",
+  "description" : "Perform 5 minutes of light cardio (e.g., jogging in place, jumping jacks) followed by dynamic stretches like arm circles, leg swings, torso twists, and cat-cow.",
+  "category" : "FLEXIBILITY",
+  "targetMuscles" : [ "FULL_BODY" ],
+  "equipment" : "Bodyweight",
+  "imagePath" : null,
+  "createdAt" : "2025-11-08T17:09:20.8117124"
+}, {
+  "id" : "ec4cd61d-201c-4105-85cd-dc7163185979",
+  "name" : "Farmer's Carry",
+  "description" : "Hold a heavy dumbbell in each hand. Walk for a set distance or time, maintaining an upright posture and tight core.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "FULL_BODY", "CORE" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:03:18.8684532"
+}, {
+  "id" : "68bf207f-267b-466b-a29b-414e1bdf0fbc",
+  "name" : "Standing Barbell Overhead Press",
+  "description" : "Stand with feet shoulder-width apart, barbell racked at front of shoulders. Press bar directly overhead until arms are fully extended. Lower with control to starting position.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "SHOULDERS", "TRICEPS", "CORE" ],
+  "equipment" : "Barbell, Squat Rack, Weight Plates",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:12:48.5841567"
+}, {
+  "id" : "e9298809-7fd5-499e-8d69-4d1265895d85",
+  "name" : "Straight Arm Pulldown",
+  "description" : "Stand facing a cable machine, grasp a straight bar with an overhand grip. Keeping arms straight, pull the bar down towards your thighs.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BACK" ],
+  "equipment" : "Cable machine, straight bar",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:03:18.8871521"
+}, {
+  "id" : "d3a84ec8-2545-4fb1-978f-f34156ab2c7d",
+  "name" : "Push-ups (on knees or elevated)",
+  "description" : "Place hands slightly wider than shoulder-width. Lower your chest towards the floor, keeping your body in a straight line, then push back up.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "CHEST", "TRICEPS", "SHOULDERS" ],
+  "equipment" : "Bodyweight",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:03:18.8614487"
+}, {
+  "id" : "8994e492-1dd2-4d63-8cda-f81f42444795",
+  "name" : "Single-Arm Dumbbell Row",
+  "description" : "Place one hand and knee on a bench for support. Pull a dumbbell up towards your hip, squeezing your back.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BACK", "BICEPS" ],
+  "equipment" : "Dumbbells, Bench",
+  "imagePath" : null,
+  "createdAt" : "2025-11-08T16:39:47.4944089"
+}, {
+  "id" : "7ef99c9e-6c38-45c2-a075-7039847a0903",
+  "name" : "Goblet Squats",
+  "description" : "Hold a dumbbell or kettlebell vertically against your chest. Feet slightly wider than shoulder-width, toes out. Squat down deep, keeping chest up and elbows inside knees. Drive up.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "QUADS", "GLUTES", "CORE" ],
+  "equipment" : "Dumbbell or Kettlebell",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:12:48.5881682"
+}, {
+  "id" : "14e5e323-94c1-4db9-b386-83596ad43190",
+  "name" : "Reverse Pec Deck Fly (Rear Delts)",
+  "description" : "Sit facing the machine, grasp handles. Pull the handles outwards and backwards, squeezing your shoulder blades.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "SHOULDERS", "BACK" ],
+  "equipment" : "Pec deck fly machine",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:03:18.8966735"
+}, {
+  "id" : "07243822-5cce-4521-b51b-8ee5660d89b8",
+  "name" : "Reverse Pec Deck Flyes",
+  "description" : "Sit facing the machine, chest against pad. Grip handles with palms facing down. Extend arms out to sides, squeezing shoulder blades and rear deltoids. Control return.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "SHOULDERS", "BACK" ],
+  "equipment" : "Pec Deck Machine (Reverse Fly)",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:12:48.5921677"
+}, {
+  "id" : "102c42dc-bca2-4a4c-853d-3b1f8daca6cb",
+  "name" : "Superset: Dumbbell Bicep Curl & Overhead Dumbbell Tricep Extension",
+  "description" : "Perform Bicep Curls, then immediately perform Overhead Tricep Extensions without rest. Rest after both exercises are complete.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BICEPS", "TRICEPS" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T01:47:03.064881"
+}, {
+  "id" : "cc2870e1-3767-44a7-bd3a-04481209487b",
+  "name" : "Band Face Pull",
+  "description" : "Anchor a resistance band high. Grab ends with palms facing each other. Step back, pull the band towards your face, flaring elbows out. Squeeze upper back and rear delts.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BACK", "SHOULDERS" ],
+  "equipment" : "Resistance Bands",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T01:47:03.0694038"
+}, {
+  "id" : "4a54368d-bc60-490b-ae01-b55eadca750d",
+  "name" : "Renegade Rows",
+  "description" : "Start in plank position with hands on dumbbells. Perform a push-up, then row one dumbbell to your side, keeping core tight to prevent rotation. Alternate sides.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BACK", "CORE", "SHOULDERS", "TRICEPS", "BICEPS", "CHEST" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:12:48.5891673"
+}, {
+  "id" : "e12da514-c17a-43a7-9b8d-66c7360f518e",
+  "name" : "Barbell Back Squats",
+  "description" : "Place barbell on upper back/traps. Feet shoulder-width apart, toes slightly out. Descend by hinging hips and bending knees, keeping chest up. Drive through heels to return.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "QUADS", "GLUTES", "CORE", "FULL_BODY" ],
+  "equipment" : "Barbell, Squat Rack, Weight Plates",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:12:48.57965"
+}, {
+  "id" : "d4262bbe-2c4b-436d-b04e-9af1bfedc280",
+  "name" : "Dumbbell Romanian Deadlift (RDL)",
+  "description" : "Hold dumbbells in front of you. Hinge at hips, keeping a slight bend in knees, lower dumbbells towards the floor, feeling a stretch in hamstrings.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "GLUTES" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-08T16:39:47.4888891"
+}, {
+  "id" : "1051c660-3a7d-4419-b76c-28115317389d",
+  "name" : "Dumbbell Renegade Row",
+  "description" : "Start in a push-up position with hands on dumbbells. Keep core tight and pull one dumbbell towards your hip, then lower. Alternate arms.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BACK", "BICEPS", "CORE" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-08T16:39:47.5515797"
+}, {
+  "id" : "8848213c-887b-4212-92da-0e8f1728de5b",
+  "name" : "Dumbbell Alternating Lunges",
+  "description" : "Hold a dumbbell in each hand. Step forward with one leg, lowering hips until both knees are bent at 90 degrees. Push off the front foot to return to standing. Alternate legs.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "QUADS", "GLUTES" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T01:47:03.0517271"
+}, {
+  "id" : "115c54cf-ec34-4810-ab9d-b6c50d1c0f7c",
+  "name" : "Dumbbell Pullover (on floor)",
+  "description" : "Lie on your back, knees bent. Hold one dumbbell with both hands over your chest. Slowly lower the dumbbell behind your head, feeling a stretch. Pull it back over your chest.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "CHEST", "BACK", "TRICEPS" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T01:47:03.052729"
+}, {
+  "id" : "2cab75e3-aef6-46da-90ac-a61e354b4cda",
+  "name" : "Plank (with Shoulder Taps)",
+  "description" : "From a plank position, alternate tapping opposite shoulder with hand, keeping hips stable.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "CORE", "SHOULDERS" ],
+  "equipment" : "None",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:10:37.239871"
+}, {
+  "id" : "6ed9ba29-d8e7-437e-b896-b3430180dc92",
+  "name" : "Dumbbell Squat",
+  "description" : "Hold a dumbbell in each hand, arms at your sides. Squat down as if sitting in a chair, keeping your chest up and core engaged.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "QUADS", "GLUTES", "CORE" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:03:18.8749634"
+}, {
+  "id" : "2c3402c3-268b-488b-b91f-5d5f58b1741e",
+  "name" : "Bulgarian Split Squats (Dumbbell)",
+  "description" : "Stand facing away from a bench, one foot elevated on bench behind you. Hold dumbbells. Lower into a lunge, front knee tracking over toes, back knee towards floor. Drive up through front heel.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "QUADS", "GLUTES", "CORE" ],
+  "equipment" : "Dumbbells, Flat Bench",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:12:48.5921677"
+}, {
+  "id" : "6aebc177-a57c-49b6-8969-1683ef42de99",
+  "name" : "Dumbbell Deadlift (conventional or RDL)",
+  "description" : "If comfortable, perform a conventional dumbbell deadlift, or continue with heavy RDLs. Keep a straight back, hinge at hips, and lift with legs and glutes.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "GLUTES", "QUADS", "CORE" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T01:47:03.0673975"
+}, {
+  "id" : "a45ef532-da90-4341-9828-64e27124f243",
+  "name" : "Resistance Band Rows",
+  "description" : "Sit on the floor with legs extended, loop a resistance band around your feet. Pull the band towards your torso, squeezing shoulder blades.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BACK", "BICEPS" ],
+  "equipment" : "Resistance Bands",
+  "imagePath" : null,
+  "createdAt" : "2025-11-08T16:39:47.5410387"
+}, {
+  "id" : "e1db26a8-e56c-48e6-8657-3486b114d239",
+  "name" : "Dumbbell Hammer Curl",
+  "description" : "Stand tall, hold dumbbells with palms facing each other (neutral grip). Curl weights towards your shoulders, keeping palms neutral. Lower slowly.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BICEPS" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T01:47:03.053728"
+}, {
+  "id" : "90923ffc-b474-43bb-9eed-0292db92aaa9",
+  "name" : "Dumbbell Single-Arm Row (on bench)",
+  "description" : "Place one hand and knee on a bench. Pull dumbbell towards your hip, squeezing your back muscles.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BACK", "BICEPS" ],
+  "equipment" : "Dumbbells, Bench",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:10:37.227359"
+}, {
+  "id" : "defd2916-3a3b-4b0a-a2cf-4e1cbf942866",
+  "name" : "Wide-Grip Lat Pulldown",
+  "description" : "Sit at the machine, grasp the bar with a wide overhand grip. Pull the bar down to your upper chest, squeezing your shoulder blades.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BACK", "BICEPS" ],
+  "equipment" : "Lat pulldown machine",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:03:18.8926749"
+}, {
+  "id" : "cb7ba43e-3d4d-4952-8e33-174ad3581c0a",
+  "name" : "Arnold Press (Seated)",
+  "description" : "Sit on bench. Start with dumbbells at shoulder height, palms facing you. Press up, rotating palms outward to face forward at the top.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "SHOULDERS", "TRICEPS" ],
+  "equipment" : "Dumbbells, Bench",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:10:37.2283576"
+}, {
+  "id" : "b0e7da78-d6e2-4e18-8a11-843c23983b56",
+  "name" : "Dumbbell Goblet Squat",
+  "description" : "Hold one dumbbell vertically against your chest. Squat down, keeping your chest up and heels down. Go as deep as comfortable.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "QUADS", "GLUTES", "CORE" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T01:47:03.0406688"
+}, {
+  "id" : "ce159e34-6c7a-48a1-8ca0-714afaeee234",
+  "name" : "Renegade Row (with Dumbbells)",
+  "description" : "Start in a high plank position with hands on dumbbells. Keep your body stable and core tight, row one dumbbell towards your hip. Alternate sides. Try to minimize hip rotation.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BACK", "BICEPS", "CORE", "SHOULDERS" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T01:47:03.0628792"
 }, {
   "id" : "7f05e14b-89db-4deb-960f-3a6180375b5c",
   "name" : "Dumbbell Shoulder Press",
@@ -161,23 +1106,41 @@
   "imagePath" : null,
   "createdAt" : "2025-11-08T16:39:47.4796014"
 }, {
-  "id" : "9031a3f4-81f8-48f6-9f84-5b03ece137e7",
-  "name" : "Dumbbell Step-Up with Knee Drive",
-  "description" : "Hold dumbbells at your sides. Step up onto a box with one foot, driving the opposite knee up towards your chest.",
+  "id" : "cf411d1d-f3a4-459b-9d42-7257294e7a96",
+  "name" : "Dumbbell Push Press",
+  "description" : "Hold dumbbells at shoulder height. Use a slight dip of the knees to drive the dumbbells overhead powerfully.",
   "category" : "STRENGTH",
-  "targetMuscles" : [ "QUADS", "GLUTES" ],
-  "equipment" : "Dumbbells, Box/Step",
+  "targetMuscles" : [ "SHOULDERS", "TRICEPS", "QUADS" ],
+  "equipment" : "Dumbbells",
   "imagePath" : null,
-  "createdAt" : "2025-11-08T16:39:47.5541097"
+  "createdAt" : "2025-11-16T02:10:37.2378716"
 }, {
-  "id" : "80616827-cd97-4eb3-97f5-6242c78c6201",
-  "name" : "Single-Leg Glute Bridges",
-  "description" : "Lie on your back, knees bent. Lift one foot off the ground, then lift hips towards the ceiling with one leg.",
+  "id" : "bb95faa1-f57d-4ada-a385-b74e244328d5",
+  "name" : "Concentration Curls",
+  "description" : "Sit on a bench, lean forward, elbow braced against inner thigh. Curl dumbbell up, squeezing the bicep.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BICEPS" ],
+  "equipment" : "Dumbbell, bench",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:03:18.8976733"
+}, {
+  "id" : "22122c8b-c628-45d7-a412-6da32695da1d",
+  "name" : "Glute Bridge (with Dumbbell)",
+  "description" : "Lie on your back, knees bent, feet flat. Place a dumbbell across your hips. Drive through your heels to lift your hips towards the ceiling, squeezing glutes at the top. Lower with control.",
   "category" : "STRENGTH",
   "targetMuscles" : [ "GLUTES" ],
-  "equipment" : "bodyweight",
+  "equipment" : "Dumbbells",
   "imagePath" : null,
-  "createdAt" : "2025-11-15T16:00:45.915457088"
+  "createdAt" : "2025-11-16T01:47:03.0497284"
+}, {
+  "id" : "4c99e49c-0fcb-4ece-8c60-8ff4ff865b0f",
+  "name" : "Cable Flyes",
+  "description" : "Stand in the middle of a cable machine, grasp handles. Bring hands together in an arc motion in front of your chest.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "CHEST" ],
+  "equipment" : "Cable machine",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:03:18.8861535"
 }, {
   "id" : "bfdfa0a0-b7e6-42f4-83dc-9777e1135a57",
   "name" : "Dumbbell Bench Press",
@@ -197,14 +1160,14 @@
   "imagePath" : null,
   "createdAt" : "2025-11-08T16:39:47.5355229"
 }, {
-  "id" : "68c73b39-aca1-4e5a-99e7-1b117bec705d",
-  "name" : "Warm-up: Dynamic Stretches",
-  "description" : "Arm circles, leg swings, torso twists, cat-cow stretches. Prepare your body for movement.",
-  "category" : "FLEXIBILITY",
-  "targetMuscles" : [ "FULL_BODY" ],
-  "equipment" : "bodyweight",
+  "id" : "b4723d26-4a42-4905-8ba0-bef43114072e",
+  "name" : "Push-Up (on hands/knees or full)",
+  "description" : "Progress from knees/box to full push-ups if possible. Lower your chest towards the floor, keeping your body in a straight line. Push back up.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "CHEST", "TRICEPS", "SHOULDERS", "CORE" ],
+  "equipment" : "None",
   "imagePath" : null,
-  "createdAt" : "2025-11-15T16:00:45.854527667"
+  "createdAt" : "2025-11-16T01:47:03.0598793"
 }, {
   "id" : "e9d67dc7-6966-46b3-89bc-a73775360fed",
   "name" : "Dumbbell Lateral Raises",
@@ -215,23 +1178,59 @@
   "imagePath" : null,
   "createdAt" : "2025-11-08T16:39:47.512455"
 }, {
-  "id" : "beb04d71-3365-4d4b-9ad8-3d0e5d0c1def",
-  "name" : "Dumbbell Goblet Squat (Slower Eccentric)",
-  "description" : "Hold one dumbbell vertically against your chest. Squat down slowly (3-4 seconds descent), then explode up.",
+  "id" : "e2c66ed3-1301-4b5d-8452-d99351a7be30",
+  "name" : "Dumbbell Push-Ups (hands on dumbbells)",
+  "description" : "Perform push-ups with hands gripping dumbbells on the floor. This allows for a deeper stretch and neutral grip.",
   "category" : "STRENGTH",
-  "targetMuscles" : [ "QUADS", "GLUTES", "CORE" ],
+  "targetMuscles" : [ "CHEST", "TRICEPS", "SHOULDERS" ],
   "equipment" : "Dumbbells",
   "imagePath" : null,
-  "createdAt" : "2025-11-08T16:39:47.5666582"
+  "createdAt" : "2025-11-16T02:10:37.2338699"
 }, {
-  "id" : "cfed01c9-4078-4f67-83d7-b6e2ca123957",
-  "name" : "Bodyweight Squats",
-  "description" : "Stand with feet shoulder-width apart, lower hips as if sitting in a chair, keeping chest up and back straight.",
+  "id" : "93685742-d97b-498c-b658-9428dfabee84",
+  "name" : "Bulgarian Split Squat (Bodyweight or Dumbbell)",
+  "description" : "Place one foot on an elevated surface behind you. Lower into a lunge, keeping front knee aligned with ankle. Push back up.",
   "category" : "STRENGTH",
   "targetMuscles" : [ "QUADS", "GLUTES" ],
-  "equipment" : "bodyweight",
+  "equipment" : "Bench or box (optional dumbbells)",
   "imagePath" : null,
-  "createdAt" : "2025-11-15T16:00:45.857464926"
+  "createdAt" : "2025-11-16T02:03:18.8851552"
+}, {
+  "id" : "04a1923e-a23d-4e75-84ca-d7efa64c22ce",
+  "name" : "Bent-Over Dumbbell Row",
+  "description" : "Hinge at your hips, keeping your back straight and core engaged. Let dumbbells hang. Pull them towards your hips, squeezing your shoulder blades. Control the descent.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BACK", "BICEPS" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T01:47:03.0426684"
+}, {
+  "id" : "f434d490-a99e-4936-bc34-87f2120d41ae",
+  "name" : "Dumbbell Overhead Triceps Extension",
+  "description" : "Hold one dumbbell with both hands, extend it overhead. Lower the dumbbell behind your head, then extend arms fully.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "TRICEPS" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:10:37.2213554"
+}, {
+  "id" : "d83de0ef-164b-40c0-9fc5-4b4c9d663da0",
+  "name" : "Dumbbell Bulgarian Split Squat (using box)",
+  "description" : "Place one foot elevated on a box behind you. Hold dumbbells in each hand. Lower your back knee towards the floor, keeping front knee tracking over toes. Drive back up. Complete all reps on one leg before switching.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "QUADS", "GLUTES" ],
+  "equipment" : "Dumbbells, Box",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T01:47:03.0663896"
+}, {
+  "id" : "f0e51c05-30c4-4c5d-b49d-2caff17c1a85",
+  "name" : "Resistance Band Kneeling Row (Single Arm)",
+  "description" : "Anchor band low. Kneel on one knee, hold band end with opposite hand. Pull band towards your hip, squeezing your back.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BACK", "BICEPS" ],
+  "equipment" : "Resistance Bands",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:10:37.2439275"
 }, {
   "id" : "77440c93-679a-40d2-ac57-3463b110d4fe",
   "name" : "Russian Twists (with light dumbbell)",
@@ -241,6 +1240,15 @@
   "equipment" : "Dumbbells",
   "imagePath" : null,
   "createdAt" : "2025-11-08T16:39:47.6112865"
+}, {
+  "id" : "ec3dde31-edd2-498c-87fb-29f3d583f515",
+  "name" : "Overhead Dumbbell Extension",
+  "description" : "Hold one dumbbell with both hands, extend it overhead. Lower the dumbbell behind your head by bending elbows, then extend.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "TRICEPS" ],
+  "equipment" : "Dumbbell",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:03:18.8674538"
 }, {
   "id" : "d93ea69b-bcf4-46f9-8da2-ac85e42e5d15",
   "name" : "Plank",
@@ -260,14 +1268,41 @@
   "imagePath" : null,
   "createdAt" : "2025-11-08T16:39:47.6067644"
 }, {
-  "id" : "a7eea716-70d1-4bf6-8f3e-ae2ea1aea123",
-  "name" : "Sumo Squats",
-  "description" : "Stand with feet wider than shoulder-width, toes pointed out. Lower hips, keeping chest up and back straight.",
+  "id" : "a1a0f4bc-919b-42f2-94b7-d65fc7b1944e",
+  "name" : "Pull-ups (Weighted if possible)",
+  "description" : "Hang from bar with overhand grip, hands slightly wider than shoulder-width. Pull chest towards bar, squeezing shoulder blades. Lower slowly. Use assisted machine or band if needed.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BACK", "BICEPS", "SHOULDERS", "CORE" ],
+  "equipment" : "Pull-up Bar (Weight Belt optional)",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:12:48.5766495"
+}, {
+  "id" : "c37bda80-ef2b-4570-836a-2f3c37c1d7d1",
+  "name" : "Resistance Band Row",
+  "description" : "Anchor a resistance band to a sturdy object. Sit or stand, grasp ends of the band and pull towards your torso, squeezing shoulder blades.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BACK", "BICEPS" ],
+  "equipment" : "Resistance band",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:03:18.9021953"
+}, {
+  "id" : "0a91a750-f374-4d16-b8e6-8e3e74698b35",
+  "name" : "Dumbbell Sumo Squat",
+  "description" : "Stand with feet wider than shoulder-width, toes pointed out. Hold one heavy dumbbell vertically. Squat down, keeping chest up and knees tracking over toes.",
   "category" : "STRENGTH",
   "targetMuscles" : [ "QUADS", "GLUTES" ],
-  "equipment" : "bodyweight",
+  "equipment" : "Dumbbells",
   "imagePath" : null,
-  "createdAt" : "2025-11-15T16:00:45.88930432"
+  "createdAt" : "2025-11-16T01:47:03.0618789"
+}, {
+  "id" : "5bc7c676-de0e-4b47-8940-e2081aa1b024",
+  "name" : "Dips (Assisted or Bench Dips)",
+  "description" : "If on parallel bars, use an assisted machine or resistance band. For bench dips, use a bench with feet on the floor or elevated.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "CHEST", "TRICEPS", "SHOULDERS" ],
+  "equipment" : "Assisted dip machine or bench",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:03:18.8956732"
 }, {
   "id" : "3b2ac176-ffdc-47ca-b8fe-2bc0ae6cea94",
   "name" : "Resistance Band Bicep Curls",
@@ -278,59 +1313,32 @@
   "imagePath" : null,
   "createdAt" : "2025-11-08T16:39:47.5591118"
 }, {
-  "id" : "179056b4-d77e-4a3d-a08d-d9eebb40244e",
-  "name" : "Cool-down: Static Stretches",
-  "description" : "Hold gentle stretches for major muscle groups worked (e.g., quad stretch, hamstring stretch, chest stretch, triceps stretch).",
-  "category" : "FLEXIBILITY",
-  "targetMuscles" : [ "FULL_BODY" ],
-  "equipment" : "bodyweight",
-  "imagePath" : null,
-  "createdAt" : "2025-11-15T16:00:45.874049459"
-}, {
-  "id" : "9fca829d-7b37-422d-b8c2-744832bdaac7",
-  "name" : "Russian Twists",
-  "description" : "Sit on the floor with your knees bent and feet flat. Lean back slightly, engaging your core. Hold a dumbbell with both hands and twist your torso from side to side, touching the dumbbell to the floor next to your hips.",
+  "id" : "fec23b74-fbf4-4f64-bd04-e52123e1e0e6",
+  "name" : "Glute-Ham Raises (or Nordic Curls)",
+  "description" : "Use a GHR machine or secure feet under a sturdy object. Start kneeling, body upright. Slowly lower body forward by resisting with hamstrings/glutes. Push back up.",
   "category" : "STRENGTH",
-  "targetMuscles" : [ "CORE" ],
-  "equipment" : "Dumbbell (optional)",
+  "targetMuscles" : [ "GLUTES" ],
+  "equipment" : "GHR Machine (or partner for Nordic Curls)",
   "imagePath" : null,
-  "createdAt" : "2025-11-08T17:09:20.8167168"
+  "createdAt" : "2025-11-16T02:12:48.5931667"
 }, {
-  "id" : "b29308e4-cfc8-4bdd-bfb3-75c4fcabd132",
-  "name" : "Squat Jumps",
-  "description" : "Perform a bodyweight squat, then explode upwards into a jump, landing softly and immediately going into the next squat.",
-  "category" : "STRENGTH",
-  "targetMuscles" : [ "QUADS", "GLUTES" ],
-  "equipment" : "bodyweight",
-  "imagePath" : null,
-  "createdAt" : "2025-11-15T16:00:45.9436995"
-}, {
-  "id" : "67395192-d445-4cef-abc0-bc9c8ddc306b",
-  "name" : "Dumbbell Triceps Kickbacks",
-  "description" : "Hinge at hips, back straight. Hold dumbbells with upper arms parallel to the floor. Extend forearms straight back, squeezing triceps.",
-  "category" : "STRENGTH",
-  "targetMuscles" : [ "TRICEPS" ],
-  "equipment" : "Dumbbells",
-  "imagePath" : null,
-  "createdAt" : "2025-11-08T16:39:47.6087646"
-}, {
-  "id" : "fd59e32b-6523-4902-83e4-5af6c1769ff9",
-  "name" : "Chair Dips",
-  "description" : "Sit on the edge of a sturdy chair, hands gripping the edge beside hips. Slide off, bending elbows to lower hips, then push back up.",
-  "category" : "STRENGTH",
-  "targetMuscles" : [ "TRICEPS", "SHOULDERS", "CHEST" ],
-  "equipment" : "sturdy chair",
-  "imagePath" : null,
-  "createdAt" : "2025-11-15T16:00:45.89181943"
-}, {
-  "id" : "04df674f-292d-42ce-95f0-129eeeb72508",
-  "name" : "Side Plank",
-  "description" : "Support your body on one forearm and the side of your foot, keeping your body in a straight line. Repeat on the other side.",
+  "id" : "607b464b-327c-44f2-8045-e76dfd1b1a93",
+  "name" : "Side Plank (with Hip Dips)",
+  "description" : "Hold a side plank, then slowly dip your hips towards the floor and raise them back up.",
   "category" : "STRENGTH",
   "targetMuscles" : [ "CORE" ],
   "equipment" : "None",
   "imagePath" : null,
-  "createdAt" : "2025-11-08T16:39:47.5315092"
+  "createdAt" : "2025-11-16T02:10:37.2459284"
+}, {
+  "id" : "de46ccad-81e1-4707-9553-8e6a129fe495",
+  "name" : "Barbell Bench Press",
+  "description" : "Lie on flat bench, feet flat on floor. Grip barbell slightly wider than shoulder-width. Lower bar to mid-chest, keeping elbows tucked slightly. Press bar back up until arms are extended.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "CHEST", "TRICEPS", "SHOULDERS" ],
+  "equipment" : "Barbell, Flat Bench, Weight Plates",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:12:48.5826502"
 }, {
   "id" : "4397353b-29e3-4f75-af43-d7edea5dbee7",
   "name" : "Push up",
@@ -341,14 +1349,14 @@
   "imagePath" : "/home/isiki/Documents/isec/ano3/gps/gps-2526-assignment/workoutapp/data/pushup.jpg",
   "createdAt" : "2025-11-02T20:55:39.887463222"
 }, {
-  "id" : "9be88e41-7d32-434c-9760-da62bd1c7662",
-  "name" : "Pike Push-ups",
-  "description" : "Start in a downward dog position with hips high. Lower the top of your head towards the floor by bending elbows, then push back up. This targets shoulders.",
+  "id" : "08e89df2-3e41-473e-bc25-1f0e819fb825",
+  "name" : "Dumbbell Push-ups (feet on bench)",
+  "description" : "Place feet on a bench, hands on dumbbells (for neutral grip) or floor. Lower chest towards floor, then push back up.",
   "category" : "STRENGTH",
-  "targetMuscles" : [ "SHOULDERS", "TRICEPS" ],
-  "equipment" : "bodyweight",
+  "targetMuscles" : [ "CHEST", "TRICEPS", "SHOULDERS" ],
+  "equipment" : "Dumbbells, Bench",
   "imagePath" : null,
-  "createdAt" : "2025-11-15T16:00:45.868764329"
+  "createdAt" : "2025-11-16T02:10:37.2263607"
 }, {
   "id" : "e547519b-6922-468f-85e5-52aa74ccd51a",
   "name" : "Goblet Squat",
@@ -359,6 +1367,15 @@
   "imagePath" : null,
   "createdAt" : "2025-11-08T16:39:47.4775982"
 }, {
+  "id" : "b9edcf47-c37b-4404-b4dc-1f14d9128ef3",
+  "name" : "Dead Bug (with light Dumbbell)",
+  "description" : "Lie on your back, arms extended holding a light dumbbell, knees bent at 90 degrees. Slowly extend one arm and the opposite leg towards the floor. Keep your lower back pressed down. Alternate.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "CORE" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T01:47:03.0724028"
+}, {
   "id" : "6f477731-06d3-40f7-a98b-681b3b9ff98d",
   "name" : "Dumbbell Hammer Curls",
   "description" : "Stand or sit, hold dumbbells with palms facing each other. Curl weights up towards shoulders.",
@@ -368,23 +1385,23 @@
   "imagePath" : null,
   "createdAt" : "2025-11-08T16:39:47.5289805"
 }, {
-  "id" : "be3cf81f-d5d2-49c9-808c-e622a50c8365",
-  "name" : "Dumbbell Front Raises",
-  "description" : "Stand with a dumbbell in each hand, palms facing thighs. Raise arms straight forward to shoulder height.",
+  "id" : "b20b8455-8387-402c-9477-e5a09b820e1c",
+  "name" : "Dumbbell Arnold Press (Seated)",
+  "description" : "Sit on bench. Start with dumbbells at shoulder height, palms facing you. Press up, rotating palms outward.",
   "category" : "STRENGTH",
-  "targetMuscles" : [ "SHOULDERS" ],
+  "targetMuscles" : [ "SHOULDERS", "TRICEPS" ],
+  "equipment" : "Dumbbells, Bench",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:10:37.2489276"
+}, {
+  "id" : "f2dcbb0b-d76d-4feb-a600-8f0ac57254da",
+  "name" : "Dumbbell Glute Bridges",
+  "description" : "Lie on back, knees bent, feet flat. Place a dumbbell across hips. Drive hips up towards ceiling, squeezing glutes.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "GLUTES" ],
   "equipment" : "Dumbbells",
   "imagePath" : null,
-  "createdAt" : "2025-11-08T16:39:47.556112"
-}, {
-  "id" : "f2d305a3-48dc-43ff-8573-4a6f19ba9045",
-  "name" : "Resistance Band Triceps Pushdowns",
-  "description" : "Anchor a resistance band overhead. Grab ends, stand facing the anchor. Push hands down towards your thighs, extending elbows.",
-  "category" : "STRENGTH",
-  "targetMuscles" : [ "TRICEPS" ],
-  "equipment" : "Resistance Bands",
-  "imagePath" : null,
-  "createdAt" : "2025-11-08T16:39:47.5876968"
+  "createdAt" : "2025-11-16T02:10:37.2328711"
 }, {
   "id" : "c4ef9092-1226-48fc-b771-12a2e8d6c91e",
   "name" : "Overhead Dumbbell Triceps Extension",
@@ -395,23 +1412,14 @@
   "imagePath" : null,
   "createdAt" : "2025-11-08T16:39:47.4974085"
 }, {
-  "id" : "af3c2fda-bbd5-44f9-b4c5-5d209584d95f",
-  "name" : "Calf Raises",
-  "description" : "Stand tall, rise onto the balls of your feet, holding briefly at the top, then slowly lower. Can do both legs or single leg for more challenge.",
+  "id" : "4a7d6460-3911-484a-9c17-fff04b14dc1c",
+  "name" : "T-Bar Row (Machine or Dumbbell)",
+  "description" : "Using a T-bar machine or a dumbbell with one end anchored. Pull the weight towards your chest, squeezing your shoulder blades.",
   "category" : "STRENGTH",
-  "targetMuscles" : [ "CALVES" ],
-  "equipment" : "bodyweight",
+  "targetMuscles" : [ "BACK", "BICEPS" ],
+  "equipment" : "T-Bar row machine or dumbbell",
   "imagePath" : null,
-  "createdAt" : "2025-11-15T16:00:45.884079489"
-}, {
-  "id" : "98865436-7eeb-4207-b2f8-1e4bf86e91d1",
-  "name" : "Dumbbell Bicep Curl",
-  "description" : "Stand or sit, hold dumbbells with palms facing forward. Curl weights up towards shoulders, squeezing biceps.",
-  "category" : "STRENGTH",
-  "targetMuscles" : [ "BICEPS" ],
-  "equipment" : "Dumbbells",
-  "imagePath" : null,
-  "createdAt" : "2025-11-08T16:39:47.5154592"
+  "createdAt" : "2025-11-16T02:03:18.8799639"
 }, {
   "id" : "76643361-21d7-44e8-8c5f-d8b7426facd0",
   "name" : "Incline Push-ups",
@@ -431,15 +1439,6 @@
   "imagePath" : null,
   "createdAt" : "2025-11-08T16:39:47.5781781"
 }, {
-  "id" : "78298336-de80-469c-bb04-85cf92fe25c6",
-  "name" : "Superset: Overhead Dumbbell Extension & Close Grip Push-ups",
-  "description" : "Perform Overhead Dumbbell Extensions, then immediately transition to Close Grip Push-ups (hands narrow).",
-  "category" : "STRENGTH",
-  "targetMuscles" : [ "TRICEPS", "CHEST" ],
-  "equipment" : "Dumbbells",
-  "imagePath" : null,
-  "createdAt" : "2025-11-08T16:39:47.6152868"
-}, {
   "id" : "aca267f7-262c-4751-a485-1b150b49f04d",
   "name" : "Superset: Dumbbell Lateral Raises & Front Raises",
   "description" : "Perform Dumbbell Lateral Raises, then immediately follow with Dumbbell Front Raises. Rest after both are complete.",
@@ -449,32 +1448,23 @@
   "imagePath" : null,
   "createdAt" : "2025-11-08T16:39:47.5686557"
 }, {
-  "id" : "f1030a86-e2d4-4864-9560-1760236182f6",
-  "name" : "Dumbbell Bent-Over Row",
-  "description" : "Hinge at hips, keeping back straight. Let dumbbells hang, then pull them towards your hips, squeezing shoulder blades.",
-  "category" : "STRENGTH",
-  "targetMuscles" : [ "BACK", "BICEPS", "CORE" ],
-  "equipment" : "Dumbbells",
-  "imagePath" : null,
-  "createdAt" : "2025-11-08T16:39:47.4756018"
-}, {
-  "id" : "952c4398-c8a6-4aef-bbf9-9b8c67fb1f2c",
-  "name" : "Hollow Body Hold",
-  "description" : "Lie on your back. Lift head, shoulders, and legs slightly off the floor. Keep lower back pressed down, core tight.",
+  "id" : "b11baf49-268d-4afb-8d3f-080cda862922",
+  "name" : "Bicycle Crunches",
+  "description" : "Lie on your back, hands behind your head. Bring opposite elbow to knee, extending the other leg. Alternate sides.",
   "category" : "STRENGTH",
   "targetMuscles" : [ "CORE" ],
-  "equipment" : "None",
+  "equipment" : "Bodyweight",
   "imagePath" : null,
-  "createdAt" : "2025-11-08T16:39:47.5982387"
+  "createdAt" : "2025-11-16T02:03:18.8831513"
 }, {
-  "id" : "71f5f8cf-2200-4e6b-a3a5-5af05afe7ef1",
-  "name" : "Calf Raises (Single Leg)",
-  "description" : "Stand on one leg (hold onto support if needed). Rise onto the ball of your foot, hold, then slowly lower. Perform per leg.",
+  "id" : "bb4d952a-b42d-4b70-9b2c-3be62e2f5642",
+  "name" : "Dumbbell RDL (1.5 Reps)",
+  "description" : "Perform a full RDL, come halfway up, go back down, then come all the way up. That's one rep.",
   "category" : "STRENGTH",
-  "targetMuscles" : [ "CALVES" ],
-  "equipment" : "bodyweight",
+  "targetMuscles" : [ "GLUTES", "BACK" ],
+  "equipment" : "Dumbbells",
   "imagePath" : null,
-  "createdAt" : "2025-11-15T16:00:45.923900935"
+  "createdAt" : "2025-11-16T02:10:37.2499281"
 }, {
   "id" : "6eadb9a2-70d4-47d1-b1ce-74385121c03d",
   "name" : "Box Step-Ups",
@@ -503,24 +1493,6 @@
   "imagePath" : "/home/isiki/Documents/isec/ano3/gps/gps-2526-assignment/workoutapp/data/air-squat.png",
   "createdAt" : "2025-11-02T21:34:40.180521941"
 }, {
-  "id" : "6fd4d867-4806-4c69-9e43-65596fca01e3",
-  "name" : "Dumbbell Reverse Lunges",
-  "description" : "Hold dumbbells at your sides. Step backward with one leg, lowering until both knees are bent at 90 degrees. Push back to start.",
-  "category" : "STRENGTH",
-  "targetMuscles" : [ "QUADS", "GLUTES" ],
-  "equipment" : "Dumbbells",
-  "imagePath" : null,
-  "createdAt" : "2025-11-08T16:39:47.5741828"
-}, {
-  "id" : "07b87e76-d2a6-41f7-81e8-86f9fc4ce7e8",
-  "name" : "Hamstring Walkouts (with glute squeeze)",
-  "description" : "Perform Hamstring Walkouts, adding a strong glute squeeze at the end of each rep before walking feet back in.",
-  "category" : "STRENGTH",
-  "targetMuscles" : [ "GLUTES", "CORE" ],
-  "equipment" : "bodyweight",
-  "imagePath" : null,
-  "createdAt" : "2025-11-15T16:00:45.939965995"
-}, {
   "id" : "f285bb77-d85c-4b5b-b283-03033dfd3c2a",
   "name" : "Dumbbell Squats",
   "description" : "Hold dumbbells at your sides. Squat down as if sitting in a chair, keeping chest up.",
@@ -530,14 +1502,14 @@
   "imagePath" : null,
   "createdAt" : "2025-11-08T16:39:47.5229805"
 }, {
-  "id" : "835946cf-36b8-4ce3-8dc6-96199bf5ed93",
-  "name" : "Leg Raises",
-  "description" : "Lie on your back, hands under glutes or by sides. Keep legs straight and lift them towards the ceiling, then slowly lower without touching the floor.",
-  "category" : "STRENGTH",
-  "targetMuscles" : [ "CORE" ],
-  "equipment" : "None",
+  "id" : "0d49b504-2c35-4078-8f51-df336004cc94",
+  "name" : "Cardio: Stair Climber / Treadmill Incline Walk",
+  "description" : "8 minutes of moderate-intensity stair climbing or incline walking to elevate heart rate and improve stamina.",
+  "category" : "CARDIO",
+  "targetMuscles" : [ "FULL_BODY" ],
+  "equipment" : "Stair climber or treadmill",
   "imagePath" : null,
-  "createdAt" : "2025-11-08T16:39:47.5616456"
+  "createdAt" : "2025-11-16T02:03:18.8759628"
 }, {
   "id" : "e561b885-0db7-458a-ba86-7cc8d7f5a8ab",
   "name" : "Dumbbell Bicep Curls (Drop Set on Last Set)",
@@ -548,23 +1520,23 @@
   "imagePath" : null,
   "createdAt" : "2025-11-08T16:39:47.5952338"
 }, {
-  "id" : "bbbd409d-fef0-42f9-8be6-5d0503fc54a2",
-  "name" : "Pull up",
-  "description" : "Fundamental vertical pulling movement",
+  "id" : "1a23aca2-08ea-4c7c-84c0-c50f9a5daaec",
+  "name" : "Walking Lunges",
+  "description" : "Step forward with one leg, lowering your hips until both knees are bent at a 90-degree angle. Push off the back foot to step forward with the other leg.",
   "category" : "STRENGTH",
-  "targetMuscles" : [ "BACK", "BICEPS" ],
-  "equipment" : null,
-  "imagePath" : "/home/isiki/Documents/isec/ano3/gps/gps-2526-assignment/workoutapp/data/pullup.jpg",
-  "createdAt" : "2025-11-02T20:56:12.390470569"
-}, {
-  "id" : "42ebfdd8-3e7c-44f7-8baf-ff56db55acc3",
-  "name" : "Dumbbell Chest Fly",
-  "description" : "Lie on a bench, holding dumbbells with slight bend in elbows, palms facing each other. Lower arms out to the sides, then bring them back up.",
-  "category" : "STRENGTH",
-  "targetMuscles" : [ "CHEST" ],
-  "equipment" : "Dumbbells, Bench",
+  "targetMuscles" : [ "QUADS", "GLUTES" ],
+  "equipment" : "Bodyweight (optional dumbbells)",
   "imagePath" : null,
-  "createdAt" : "2025-11-08T16:39:47.5490502"
+  "createdAt" : "2025-11-16T02:03:18.8644544"
+}, {
+  "id" : "bb600f82-01f5-478a-b029-9747999e1230",
+  "name" : "Cable Crunches",
+  "description" : "Kneel facing cable machine, hold rope attachment behind neck. Crunch torso forward, bringing elbows towards knees. Squeeze abs, return slowly.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "CORE" ],
+  "equipment" : "Cable Machine, Rope Attachment",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:12:48.5816497"
 }, {
   "id" : "e2285b94-eb0e-4523-bd58-d6540bcdeaa5",
   "name" : "Dumbbell Goblet Squat (3 Second Eccentric)",
@@ -575,32 +1547,23 @@
   "imagePath" : null,
   "createdAt" : "2025-11-08T16:39:47.6027642"
 }, {
-  "id" : "13e922d6-37d3-4924-950c-3060407962a1",
-  "name" : "Supinated Grip Inverted Rows",
-  "description" : "Lie under a sturdy table or low bar. Grab with a supinated grip (palms facing you), pull chest towards the bar, focusing on bicep contraction.",
+  "id" : "501f10fa-f445-4bcc-8558-2444c85a1c43",
+  "name" : "Dumbbell Lateral Raises (Triple Drop Set)",
+  "description" : "Start with heavy weight for 6-8 reps, immediately drop to lighter weight for another 6-8 reps, then drop to an even lighter weight for 6-8 reps. No rest between drops.",
   "category" : "STRENGTH",
-  "targetMuscles" : [ "BICEPS", "BACK" ],
-  "equipment" : "sturdy table/low bar",
-  "imagePath" : null,
-  "createdAt" : "2025-11-15T16:00:45.881639565"
-}, {
-  "id" : "12a836bb-b937-4744-a778-13b92f5edf88",
-  "name" : "Superman with 2-Second Hold",
-  "description" : "Perform Superman, but hold the peak contraction for 2 seconds before slowly lowering.",
-  "category" : "STRENGTH",
-  "targetMuscles" : [ "BACK", "GLUTES" ],
-  "equipment" : "bodyweight",
-  "imagePath" : null,
-  "createdAt" : "2025-11-15T16:00:45.920909738"
-}, {
-  "id" : "10d69603-8434-469a-8cd1-33ebed726472",
-  "name" : "Dumbbell Arnold Press",
-  "description" : "Sit or stand, hold dumbbells at shoulder height, palms facing you. As you press up, rotate palms to face forward at the top.",
-  "category" : "STRENGTH",
-  "targetMuscles" : [ "SHOULDERS", "TRICEPS" ],
+  "targetMuscles" : [ "SHOULDERS" ],
   "equipment" : "Dumbbells",
   "imagePath" : null,
-  "createdAt" : "2025-11-08T16:39:47.5269829"
+  "createdAt" : "2025-11-16T02:10:37.2549812"
+}, {
+  "id" : "39b54cd1-4e3f-4c30-bfbe-e8156aa5630d",
+  "name" : "Dumbbell Deficit RDL",
+  "description" : "Stand on elevated surfaces (e.g., two small plates or blocks) with dumbbells. Perform RDLs, allowing dumbbells to go lower than feet for increased stretch.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "GLUTES", "BACK" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:10:37.2408708"
 }, {
   "id" : "9bbcd642-9ff0-4335-8f04-7af755d836ab",
   "name" : "Russian Twists (Bodyweight or Light DB)",
@@ -620,23 +1583,32 @@
   "imagePath" : null,
   "createdAt" : "2025-11-08T16:39:47.5761772"
 }, {
-  "id" : "22ed098e-35a3-42a7-8c42-56c9844fab06",
-  "name" : "Resistance Band Pull-Apart",
-  "description" : "Hold a resistance band with straight arms in front of you. Pull the band apart by squeezing your shoulder blades together.",
-  "category" : "STRENGTH",
-  "targetMuscles" : [ "SHOULDERS", "BACK" ],
-  "equipment" : "Resistance Bands",
-  "imagePath" : null,
-  "createdAt" : "2025-11-08T16:39:47.4818814"
-}, {
-  "id" : "6acf6fe0-6393-4cf4-ac43-af4e082812d7",
-  "name" : "Dead Bug",
-  "description" : "Lie on your back, knees bent, arms extended towards ceiling. Slowly lower opposite arm and leg towards the floor without touching.",
+  "id" : "77b31b9c-c4d5-43d0-a4e8-e0565eb0d87f",
+  "name" : "V-Ups (or Tuck Crunches with DB)",
+  "description" : "Lie on back, extend arms/legs. Simultaneously raise torso and legs to meet in a 'V' shape. Or, for tuck crunches, bring knees to chest.",
   "category" : "STRENGTH",
   "targetMuscles" : [ "CORE" ],
-  "equipment" : "None",
+  "equipment" : "Dumbbells",
   "imagePath" : null,
-  "createdAt" : "2025-11-08T16:39:47.5801797"
+  "createdAt" : "2025-11-16T02:10:37.2539827"
+}, {
+  "id" : "1162dc69-9c25-465b-8d39-0c34ec6d2016",
+  "name" : "Pendlay Rows",
+  "description" : "Start with barbell on floor. Hinge at hips with straight back, parallel to floor. Pull bar explosively to lower chest/upper abs, keeping body still. Lower back to floor each rep.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BACK", "BICEPS" ],
+  "equipment" : "Barbell, Weight Plates",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:12:48.5871685"
+}, {
+  "id" : "367a90b3-131b-4194-b58c-930d1bdcbf4f",
+  "name" : "Face Pulls",
+  "description" : "Using a rope attachment on a cable machine, pull the rope towards your face, externally rotating your shoulders.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "SHOULDERS", "BACK" ],
+  "equipment" : "Cable machine, rope attachment",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:03:18.8674538"
 }, {
   "id" : "9c258885-47ec-409b-80d1-c0c708249d5e",
   "name" : "Dumbbell Skullcrushers (Lying Triceps Extension)",
@@ -647,41 +1619,50 @@
   "imagePath" : null,
   "createdAt" : "2025-11-08T16:39:47.5440434"
 }, {
-  "id" : "a59a0b0c-8a00-479b-bda5-df9779de56a2",
-  "name" : "Bicycle Crunches",
-  "description" : "Lie on back, hands behind head. Bring opposite elbow to opposite knee, extending the other leg. Alternate sides in a cycling motion.",
-  "category" : "STRENGTH",
-  "targetMuscles" : [ "CORE" ],
-  "equipment" : "bodyweight",
-  "imagePath" : null,
-  "createdAt" : "2025-11-15T16:00:45.886502011"
-}, {
-  "id" : "0c95ddf1-81ae-4fae-a02c-36f5d5f0a558",
-  "name" : "Feet-Elevated Pike Push-ups",
-  "description" : "Elevate your feet on a low step or cushion to increase the challenge for your shoulders during pike push-ups.",
-  "category" : "STRENGTH",
-  "targetMuscles" : [ "SHOULDERS", "TRICEPS" ],
-  "equipment" : "low step/cushion",
-  "imagePath" : null,
-  "createdAt" : "2025-11-15T16:00:45.912945501"
-}, {
-  "id" : "19c13331-127c-4c35-b5a2-2b52bd9559b7",
-  "name" : "Standard Push-ups",
-  "description" : "Perform push-ups on your toes if possible. Keep body straight from head to heels.",
-  "category" : "STRENGTH",
-  "targetMuscles" : [ "CHEST", "TRICEPS", "SHOULDERS" ],
-  "equipment" : "bodyweight",
-  "imagePath" : null,
-  "createdAt" : "2025-11-15T16:00:45.910281826"
-}, {
-  "id" : "3638835c-0476-4a71-9240-6e366bbdef18",
-  "name" : "Reverse Snow Angels",
-  "description" : "Lie face down, arms extended overhead. Lift arms slightly and sweep them down towards your hips, squeezing shoulder blades together.",
+  "id" : "d86633e8-800e-4fdb-aba9-da622e7b36f7",
+  "name" : "Resistance Band Pull-Aparts",
+  "description" : "Hold a resistance band with both hands in front of you, arms extended. Pull the band apart by squeezing your shoulder blades together.",
   "category" : "STRENGTH",
   "targetMuscles" : [ "BACK", "SHOULDERS" ],
-  "equipment" : "bodyweight",
+  "equipment" : "Resistance band",
   "imagePath" : null,
-  "createdAt" : "2025-11-15T16:00:45.894368556"
+  "createdAt" : "2025-11-16T02:03:18.8729656"
+}, {
+  "id" : "beda4fc4-bfd7-4ed2-8955-38165e343adb",
+  "name" : "Lat Pulldown",
+  "description" : "Sit at the machine, grasp the bar with a wide grip. Pull the bar down to your upper chest, squeezing your shoulder blades.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BACK", "BICEPS", "SHOULDERS" ],
+  "equipment" : "Lat pulldown machine",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:03:18.8599368"
+}, {
+  "id" : "1f1dc44b-f493-4eb2-9dbe-d89e69b2272d",
+  "name" : "Glute Bridge",
+  "description" : "Lie on your back, knees bent, feet flat. Drive through your heels to lift your hips off the floor, squeezing your glutes at the top.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "GLUTES" ],
+  "equipment" : "Bodyweight",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:03:18.8634531"
+}, {
+  "id" : "560c4216-9f44-4eab-bb36-cb2c7d876d3e",
+  "name" : "Cardio: Incline Walk / Elliptical",
+  "description" : "5 minutes of low-intensity cardiovascular exercise to improve heart health.",
+  "category" : "CARDIO",
+  "targetMuscles" : [ "FULL_BODY" ],
+  "equipment" : "Treadmill or elliptical",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:03:18.8604427"
+}, {
+  "id" : "c002f8f0-2bed-4331-bfd2-3589a17b275a",
+  "name" : "Hammer Curls",
+  "description" : "Hold dumbbells with palms facing each other. Curl the weights up, keeping palms facing in throughout the movement.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "BICEPS" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:03:18.8821523"
 }, {
   "id" : "b1055e2a-455f-4843-b77f-e99d4ef26c19",
   "name" : "Crunches",
@@ -692,59 +1673,23 @@
   "imagePath" : null,
   "createdAt" : "2025-11-08T16:39:47.5194622"
 }, {
-  "id" : "b416774b-09b8-4e71-ac4c-a190a764f681",
-  "name" : "Inverted Rows (Neutral Grip)",
-  "description" : "Lie under a sturdy table or low bar. Grab with a neutral grip (palms facing each other), pull chest towards the bar, squeezing shoulder blades.",
+  "id" : "43f5586a-be4d-4ab5-886c-76f42916f84f",
+  "name" : "Leg Press",
+  "description" : "Sit at the leg press machine, place feet on the platform. Press the platform away, extending your knees, then slowly return.",
   "category" : "STRENGTH",
-  "targetMuscles" : [ "BACK", "BICEPS", "SHOULDERS" ],
-  "equipment" : "sturdy table/low bar",
+  "targetMuscles" : [ "QUADS", "GLUTES" ],
+  "equipment" : "Leg press machine",
   "imagePath" : null,
-  "createdAt" : "2025-11-15T16:00:45.865419696"
+  "createdAt" : "2025-11-16T02:03:18.8901537"
 }, {
-  "id" : "2d134d2b-1883-4765-8899-358c34e1dcc8",
-  "name" : "Plank with Shoulder Taps",
-  "description" : "Start in a high plank position. Alternately tap your opposite shoulder with one hand, minimizing hip movement.",
+  "id" : "c47a3e47-5dfd-4cd6-8ed8-bab9051f1440",
+  "name" : "Kettlebell Swings (or Dumbbell Swings)",
+  "description" : "Hinge at the hips, keeping back straight. Drive hips forward powerfully to swing the kettlebell/dumbbell up to chest height.",
   "category" : "STRENGTH",
-  "targetMuscles" : [ "CORE", "SHOULDERS" ],
-  "equipment" : "None",
+  "targetMuscles" : [ "GLUTES", "FULL_BODY", "CORE" ],
+  "equipment" : "Kettlebell or dumbbell",
   "imagePath" : null,
-  "createdAt" : "2025-11-08T16:39:47.5711802"
-}, {
-  "id" : "03ff6412-c314-497a-a6cd-1688305cc39c",
-  "name" : "Cool-down: Static Stretching",
-  "description" : "Hold each stretch for 20-30 seconds. Focus on major muscle groups worked: quads, hamstrings, glutes, chest, back, and shoulders. Examples: quad stretch, hamstring stretch, glute stretch, chest opener, lat stretch.",
-  "category" : "FLEXIBILITY",
-  "targetMuscles" : [ "FULL_BODY" ],
-  "equipment" : "Bodyweight",
-  "imagePath" : null,
-  "createdAt" : "2025-11-08T17:09:20.8187165"
-}, {
-  "id" : "b21e2b09-b28f-4eda-bacb-f747419de99d",
-  "name" : "Superman",
-  "description" : "Lie face down, arms and legs extended. Lift arms, chest, and legs off the floor simultaneously, squeezing lower back and glutes.",
-  "category" : "STRENGTH",
-  "targetMuscles" : [ "BACK", "GLUTES" ],
-  "equipment" : "bodyweight",
-  "imagePath" : null,
-  "createdAt" : "2025-11-15T16:00:45.879242594"
-}, {
-  "id" : "c7a3c558-e30a-4159-883f-c3d1bfe9072e",
-  "name" : "Wall Handstand Push-up Negatives",
-  "description" : "From a wall handstand, slowly lower your head towards the floor in a controlled manner, then safely exit the position. Focus on the eccentric (lowering) phase.",
-  "category" : "STRENGTH",
-  "targetMuscles" : [ "SHOULDERS", "TRICEPS" ],
-  "equipment" : "bodyweight",
-  "imagePath" : null,
-  "createdAt" : "2025-11-15T16:00:45.937380585"
-}, {
-  "id" : "6c6d2ce4-2b13-4395-946d-ae53a436bff2",
-  "name" : "Hamstring Walkouts",
-  "description" : "Lie on back, knees bent, feet flat. Lift hips into a glute bridge, then slowly walk feet further away, then back in. Keep hips elevated.",
-  "category" : "STRENGTH",
-  "targetMuscles" : [ "GLUTES", "CORE" ],
-  "equipment" : "bodyweight",
-  "imagePath" : null,
-  "createdAt" : "2025-11-15T16:00:45.899536547"
+  "createdAt" : "2025-11-16T02:03:18.8946731"
 }, {
   "id" : "4f533083-3a1f-4931-b7a5-1681fd627965",
   "name" : "Incline Dumbbell Press",
@@ -755,23 +1700,59 @@
   "imagePath" : null,
   "createdAt" : "2025-11-08T16:39:47.5019289"
 }, {
-  "id" : "1746dd2a-601d-4172-be23-6cf7efacb7da",
-  "name" : "Superset: Dumbbell Lateral Raises & Resistance Band Face Pulls",
-  "description" : "Perform Dumbbell Lateral Raises, then immediately follow with Resistance Band Face Pulls. Rest after both are complete.",
+  "id" : "ebbfb3e5-992a-4b10-853e-e4b4894b4e89",
+  "name" : "Dumbbell Lateral Raises (Superset with Front Raises)",
+  "description" : "Perform lateral raises, then immediately perform front raises without rest.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "SHOULDERS" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:10:37.2449273"
+}, {
+  "id" : "b2a1a061-91c3-4d31-8e97-b197e48fa67c",
+  "name" : "Dumbbell Clean & Press",
+  "description" : "Start with dumbbells on floor. Hinge at hips to clean dumbbells to shoulders, then immediately press overhead. Lower with control to repeat.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "FULL_BODY", "QUADS", "GLUTES", "SHOULDERS", "TRICEPS", "BACK" ],
+  "equipment" : "Dumbbells",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:12:48.5871685"
+}, {
+  "id" : "e89718bc-ba50-4cbc-ae14-b5bd17134c07",
+  "name" : "Incline Dumbbell Press (using box)",
+  "description" : "Lie on a box or elevate your upper back with a box, holding dumbbells. Press dumbbells up and inward, focusing on the upper chest. Lower slowly.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "CHEST", "SHOULDERS", "TRICEPS" ],
+  "equipment" : "Dumbbells, Box",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T01:47:03.0628792"
+}, {
+  "id" : "f2b22d32-1382-4a13-bf1f-ec533058db38",
+  "name" : "Cable Face Pulls",
+  "description" : "Using a rope attachment on a cable machine, pull the rope towards your face, externally rotating your shoulders.",
   "category" : "STRENGTH",
   "targetMuscles" : [ "SHOULDERS", "BACK" ],
-  "equipment" : "Dumbbells, Resistance Bands",
+  "equipment" : "Cable machine, rope attachment",
   "imagePath" : null,
-  "createdAt" : "2025-11-08T16:39:47.6132881"
+  "createdAt" : "2025-11-16T02:03:18.8811523"
 }, {
-  "id" : "6f4d5233-7a19-45d6-bf90-968fbf95b7f1",
-  "name" : "Squat Jumps (Beginner)",
-  "description" : "Perform a bodyweight squat, then explode upwards into a small jump, landing softly and immediately going into the next squat.",
+  "id" : "142e28d7-a994-4443-b6d3-8c386f54d05c",
+  "name" : "Dumbbell Tricep Kickback",
+  "description" : "Hinge at hips, bend elbows to 90 degrees. Extend arms straight back, squeezing triceps. Keep upper arms stationary.",
   "category" : "STRENGTH",
-  "targetMuscles" : [ "QUADS", "GLUTES" ],
-  "equipment" : "bodyweight",
+  "targetMuscles" : [ "TRICEPS" ],
+  "equipment" : "Dumbbells",
   "imagePath" : null,
-  "createdAt" : "2025-11-15T16:00:45.918258813"
+  "createdAt" : "2025-11-16T01:47:03.0446715"
+}, {
+  "id" : "b470c7cc-90cf-43d1-8875-455205c8f19d",
+  "name" : "Tricep Kickbacks (Dumbbell)",
+  "description" : "Hinge at hips, holding a dumbbell in one hand. Keeping elbow tucked, extend forearm straight back, squeezing tricep.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "TRICEPS" ],
+  "equipment" : "Dumbbell",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:03:18.9041962"
 }, {
   "id" : "7f2dae5c-49a5-4414-9986-9a1682fd616f",
   "name" : "Bird Dog",
@@ -782,24 +1763,6 @@
   "imagePath" : null,
   "createdAt" : "2025-11-08T16:39:47.5004139"
 }, {
-  "id" : "b59b760e-e563-4421-ba48-62abd62d458f",
-  "name" : "Dumbbell Step-Up (Explosive)",
-  "description" : "Hold dumbbells at your sides. Step up onto a box with one foot, driving through the heel explosively, bringing the other knee up high.",
-  "category" : "STRENGTH",
-  "targetMuscles" : [ "QUADS", "GLUTES" ],
-  "equipment" : "Dumbbells, Box/Step",
-  "imagePath" : null,
-  "createdAt" : "2025-11-08T16:39:47.604764"
-}, {
-  "id" : "40101f77-7319-472e-9d9a-8a91d4dbbe6c",
-  "name" : "Push-ups",
-  "description" : "Hands slightly wider than shoulder-width, lower chest towards the floor, then push back up. Perform on knees or elevated surface if needed.",
-  "category" : "STRENGTH",
-  "targetMuscles" : [ "CHEST", "TRICEPS", "SHOULDERS" ],
-  "equipment" : "None",
-  "imagePath" : null,
-  "createdAt" : "2025-11-08T16:39:47.4868826"
-}, {
   "id" : "275b0516-2175-436e-8dee-ef820d999da9",
   "name" : "Dumbbell Lunges",
   "description" : "Hold dumbbells at your sides. Step forward with one leg, lowering until both knees are bent at 90 degrees. Push back to start.",
@@ -809,32 +1772,32 @@
   "imagePath" : null,
   "createdAt" : "2025-11-08T16:39:47.4914069"
 }, {
-  "id" : "0762a056-cbe7-479e-950b-71398db6248b",
-  "name" : "Dumbbell Pullover",
-  "description" : "Lie perpendicular on a bench, head supported. Hold one dumbbell with both hands overhead. Lower it behind your head, then pull it back over your chest.",
+  "id" : "1d74855e-e47d-4aed-a968-a60bf1209b9a",
+  "name" : "Resistance Band Triceps Pushdowns (attached to bench leg)",
+  "description" : "Anchor band to a bench leg. Stand facing away, hold band ends, and push down, extending arms fully.",
   "category" : "STRENGTH",
-  "targetMuscles" : [ "CHEST", "BACK", "TRICEPS" ],
-  "equipment" : "Dumbbells, Bench",
+  "targetMuscles" : [ "TRICEPS" ],
+  "equipment" : "Resistance Bands, Bench",
   "imagePath" : null,
-  "createdAt" : "2025-11-08T16:39:47.5816952"
+  "createdAt" : "2025-11-16T02:10:37.2529847"
 }, {
-  "id" : "db43f7b5-0d1f-490c-8b7f-5737462013b4",
-  "name" : "Glute Bridge (Dumbbell on hips)",
-  "description" : "Lie on your back, knees bent, feet flat. Place a dumbbell across your hips. Drive through your heels to lift hips towards the ceiling.",
+  "id" : "518fab71-4ff0-43a3-b1df-98156c743718",
+  "name" : "Arnold Press (Dumbbell)",
+  "description" : "Sit or stand, hold dumbbells at shoulder height, palms facing you. Press overhead while rotating palms to face forward at the top.",
   "category" : "STRENGTH",
-  "targetMuscles" : [ "GLUTES" ],
+  "targetMuscles" : [ "SHOULDERS", "TRICEPS" ],
   "equipment" : "Dumbbells",
   "imagePath" : null,
-  "createdAt" : "2025-11-08T16:39:47.5385217"
+  "createdAt" : "2025-11-16T02:03:18.8881517"
 }, {
-  "id" : "b9d94137-029a-4e02-998b-d6cded644cc3",
-  "name" : "Warm-up: Dynamic Stretching & Light Cardio",
-  "description" : "Perform 5 minutes of light cardio (e.g., jogging in place, jumping jacks) followed by dynamic stretches like arm circles, leg swings, torso twists, and cat-cow.",
-  "category" : "FLEXIBILITY",
-  "targetMuscles" : [ "FULL_BODY" ],
-  "equipment" : "Bodyweight",
+  "id" : "3492adc4-5a1b-4cc4-9e1a-af0d1a868f56",
+  "name" : "Dumbbell Walking Lunges",
+  "description" : "Hold dumbbells at your sides. Step forward into a lunge, lowering until both knees are bent at 90 degrees. Push off to step forward with the other leg.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "QUADS", "GLUTES" ],
+  "equipment" : "Dumbbells",
   "imagePath" : null,
-  "createdAt" : "2025-11-08T17:09:20.8117124"
+  "createdAt" : "2025-11-16T02:10:37.2233604"
 }, {
   "id" : "e0e32534-3830-4d74-a612-a6c5bb6ed426",
   "name" : "Decline Push-ups",
@@ -845,6 +1808,15 @@
   "imagePath" : null,
   "createdAt" : "2025-11-08T16:39:47.5731837"
 }, {
+  "id" : "5d0482ae-2e9a-4f79-9dc6-7d11e3064502",
+  "name" : "Machine Chest Press",
+  "description" : "Sit at the machine, grasp handles. Press handles forward until arms are extended, then slowly return to the starting position.",
+  "category" : "STRENGTH",
+  "targetMuscles" : [ "CHEST", "TRICEPS" ],
+  "equipment" : "Chest press machine",
+  "imagePath" : null,
+  "createdAt" : "2025-11-16T02:03:18.8654532"
+}, {
   "id" : "2bd39c45-25c9-4e02-80d1-34ee6ffac372",
   "name" : "Dumbbell Overhead Press (Seated or Standing)",
   "description" : "Hold dumbbells at shoulder height, palms facing forward. Press the dumbbells overhead until your arms are fully extended, then slowly lower them back to the starting position.",
@@ -854,30 +1826,21 @@
   "imagePath" : null,
   "createdAt" : "2025-11-08T17:09:20.8147142"
 }, {
-  "id" : "bd197c6a-331c-41e9-9039-3095870b3427",
-  "name" : "Bulgarian Split Squats (with chair)",
-  "description" : "Place one foot behind you on an elevated surface (chair). Lower into a lunge, keeping front knee behind toes.",
+  "id" : "e29368ef-5597-45fa-9209-395ca9d9888a",
+  "name" : "Reverse Lunges",
+  "description" : "Step backward with one leg, lowering your hips until both knees are bent at a 90-degree angle. Push off the back foot to return to standing.",
   "category" : "STRENGTH",
   "targetMuscles" : [ "QUADS", "GLUTES" ],
-  "equipment" : "sturdy chair",
+  "equipment" : "Bodyweight (optional dumbbells)",
   "imagePath" : null,
-  "createdAt" : "2025-11-15T16:00:45.907552288"
+  "createdAt" : "2025-11-16T02:03:18.8709662"
 }, {
-  "id" : "d63d5f3f-8c3e-4a13-ab57-47cfba89c6a1",
-  "name" : "Wall Handstand Hold (Beginner)",
-  "description" : "Facing a wall, kick up into a handstand position with feet resting against the wall. Hold, keeping body straight and core tight.",
+  "id" : "171bce25-7b9b-4fff-920a-866a09332971",
+  "name" : "Hanging Leg Raises",
+  "description" : "Hang from a pull-up bar with an overhand grip. Keeping legs straight or slightly bent, raise them up towards the bar until they are parallel to the floor or higher. Lower slowly.",
   "category" : "STRENGTH",
-  "targetMuscles" : [ "SHOULDERS", "TRICEPS", "CORE" ],
-  "equipment" : "bodyweight",
+  "targetMuscles" : [ "CORE" ],
+  "equipment" : "Pull-up Bar",
   "imagePath" : null,
-  "createdAt" : "2025-11-15T16:00:45.896914835"
-}, {
-  "id" : "025c8fb7-e767-4a2e-86ab-b90559a33277",
-  "name" : "Glute Bridges",
-  "description" : "Lie on your back, knees bent, feet flat on the floor. Lift hips towards the ceiling, squeezing glutes at the top.",
-  "category" : "STRENGTH",
-  "targetMuscles" : [ "GLUTES" ],
-  "equipment" : "bodyweight",
-  "imagePath" : null,
-  "createdAt" : "2025-11-15T16:00:45.871369579"
+  "createdAt" : "2025-11-16T02:12:48.5891673"
 } ]
