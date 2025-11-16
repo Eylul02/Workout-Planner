@@ -1,5 +1,0 @@
-
-TrainingPlanController.java
-  generatePlan(params)
-    -> Instead of adding workouts directly to the Calendar,
-    prompt user to view and either accept/reject the generated workout plan;
