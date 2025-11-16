@@ -4,11 +4,8 @@ import com.gps.workout_data.AITrainingPlan;
 import com.gps.workout_data.MuscleGroup;
 import com.gps.workout_data.Workout;
 import com.gps.workout_data.WorkoutParameters;
-import com.gps.workout_data.AITrainingPlan;
-import javafx.concurrent.Task;
 import javafx.scene.control.Alert;
-import javafx.application.Platform; // <-- IMPORTANTE para os pop-ups
-import java.time.LocalDate; // <-- Adicionar este
+import javafx.application.Platform;
 import java.util.List;
 
 public class TrainingPlanController {
@@ -21,15 +18,17 @@ public class TrainingPlanController {
     }
 
     /**
-     * Obtém todos os grupos musculares (para o formulário).
+     * Retrieves all muscle groups (for the form).
      */
     public MuscleGroup[] getAllMuscleGroups() {
         return MuscleGroup.values();
     }
 
     /**
-     * Este é o método que o painel chama.
-     * Ele inicia a geração do plano num thread separado.
+     * This is the method the panel calls.
+     * * CRITICAL CHANGE: This code enforces blocking execution on the JavaFX UI Thread
+     * by removing the Task/Thread structure. The loading alert is shown before the freeze
+     * and closed afterward.
      */
     public void generatePlan(WorkoutParameters params) {
         if (aiTrainingPlan == null) {
@@ -37,49 +36,65 @@ public class TrainingPlanController {
             return;
         }
 
-        // Informa o utilizador que algo está a acontecer
-        showInfoDialog("Generating Plan...", "Contacting AI. This may take up to 1 minute...");
+        // 1. Show Loading Alert Immediately (This forces the alert to display before the freeze)
+        Alert loadingAlert = showLoadingAlert("Generating Plan...", "AI is creating your plan. The application will freeze...");
 
-        // Cria uma "Task" (tarefa) para correr a IA num thread de background
-        // Isto impede que a tua UI (JavaFX) congele!
-        Task<List<Workout>> generationTask = new Task<>() {
-            @Override
-            protected List<Workout> call() throws Exception {
-                // Esta é a chamada de rede que demora
-                System.out.println("A chamar a API Gemini com os parâmetros...");
-                return aiTrainingPlan.generateTrainingPlan(params);
-            }
-        };
+        System.out.println("AI generation started. UI is now frozen (blocked) as requested...");
 
-        // O que fazer quando a tarefa falha
-        generationTask.setOnFailed(e -> {
-            Throwable error = generationTask.getException();
-            System.err.println("Generation Error" + error.getMessage());
-            error.printStackTrace();
-            showErrorDialog("Generation Error", "Could not generate plan: " + error.getMessage());
-        });
+        try {
+            // **BLOCKING CALL:** This executes the synchronous network request directly on the
+            // JavaFX Application Thread, causing the UI to become unresponsive until finished.
+            List<Workout> generatedWorkouts = aiTrainingPlan.generateTrainingPlan(params);
 
-        // O que fazer quando a tarefa tem SUCESSO
-        generationTask.setOnSucceeded(e -> {
-            List<Workout> generatedWorkouts = generationTask.getValue();
-            System.out.println("IA gerou " + generatedWorkouts.size() + " treinos!");
-
-            // Adiciona todos os treinos gerados ao calendário
-            for (Workout workout : generatedWorkouts) {
-                workoutCalendarController.addWorkout(workout);
+            // 2. UNBLOCK & CLOSE ALERT: UI is unblocked after the call returns.
+            if (loadingAlert != null) {
+                Platform.runLater(() -> loadingAlert.close());
             }
 
-            showInfoDialog("Sucess!", "Your training plan with " + generatedWorkouts.size() + " workouts has been generated and added to the calendar!");
-        });
+            System.out.println("AI generation complete. UI is unblocked.");
 
-        // Inicia a tarefa no thread de background
-        new Thread(generationTask).start();
+            if (generatedWorkouts != null && !generatedWorkouts.isEmpty()) {
+                // Add all generated workouts to the calendar
+                for (Workout workout : generatedWorkouts) {
+                    workoutCalendarController.addWorkout(workout);
+                }
+                showSuccessDialog("Success!", generatedWorkouts.size() + " workout plan has been generated and added to the calendar!");
+            } else {
+                showErrorDialog("Generation Error", "AI returned an empty or invalid plan.");
+            }
+
+        } catch (IllegalStateException e) {
+            // Handles the GOOGLE_API_KEY not set error
+            System.err.println("Configuration Error: " + e.getMessage());
+            showErrorDialog("Configuration Error", e.getMessage());
+
+        } catch (Exception e) {
+            // Handles API, network, or parsing errors
+            System.err.println("Generation Error: " + e.getMessage());
+            e.printStackTrace();
+            showErrorDialog("Generation Error", "Could not generate plan due to a network or API error: " + e.getMessage());
+        }
     }
 
-    // --- Métodos Helper para mostrar pop-ups ---
+    /**
+     * Displays a non-blocking loading alert and returns the Alert instance.
+     * This method runs on the UI thread and forces the display before the freeze.
+     */
+    private Alert showLoadingAlert(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        // CRITICAL: We use show() to display the alert immediately before the blocking API call.
+        alert.show();
+        return alert;
+    }
 
-    private void showInfoDialog(String title, String message) {
-        // Corre o pop-up no thread principal do JavaFX (mais seguro)
+    /**
+     * Displays a success information dialog after the blocking operation completes.
+     */
+    private void showSuccessDialog(String title, String message) {
+        // Runs the pop-up on the JavaFX main thread (after it is unblocked).
         Platform.runLater(() -> {
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
             alert.setTitle(title);
@@ -90,6 +105,7 @@ public class TrainingPlanController {
     }
 
     private void showErrorDialog(String title, String message) {
+        // Runs the pop-up on the JavaFX main thread (after it is unblocked).
         Platform.runLater(() -> {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle(title);
@@ -100,10 +116,10 @@ public class TrainingPlanController {
     }
 
     /**
-     * Método de teste antigo (agora obsoleto).
+     * Old test method (now obsolete).
      */
-    public void generateAndSavePlan(LocalDate startDate) {
-        // Este método foi substituído por generatePlan(WorkoutParameters params)
-        System.out.println("generateAndSavePlan(startDate) foi chamado, mas está obsoleto.");
+    public void generateAndSavePlan(java.time.LocalDate startDate) {
+        // This method was replaced by generatePlan(WorkoutParameters params)
+        System.out.println("generateAndSavePlan(startDate) called, but it is obsolete.");
     }
 }
