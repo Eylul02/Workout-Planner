@@ -264,6 +264,10 @@ public class WorkoutCalendarPanel {
      * Mostra um pop-up com os detalhes do treino,
      * incluindo a lista de exercícios.
      */
+    /**
+     * Mostra um pop-up com os detalhes do treino,
+     * incluindo a lista de exercícios.
+     */
     private void showWorkoutDetailsPopup(Workout workout) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Workout Details");
@@ -286,8 +290,23 @@ public class WorkoutCalendarPanel {
                 Exercise exercise = exerciseLibraryController.getExerciseById(we.getExerciseId());
                 String exName = (exercise != null) ? exercise.getName() : "Unknown Exercise";
 
-                content.append(String.format(" - %s: %d sets x %d reps\n",
-                        exName, we.getSets(), we.getReps()));
+                // --- INÍCIO DA CORREÇÃO ---
+                // Verifica se o exercício é baseado em tempo (duration) ou repetições (reps)
+
+                if (we.getDurationSeconds() > 0) {
+                    // Se for baseado em tempo (ex: Plank)
+                    content.append(String.format(" - %s: %d sets x %d seconds\n",
+                            exName,
+                            we.getSets(),
+                            we.getDurationSeconds())); // <-- Usa getDurationSeconds()
+                } else {
+                    // Se for baseado em repetições (ex: Pushup)
+                    content.append(String.format(" - %s: %d sets x %d reps\n",
+                            exName,
+                            we.getSets(),
+                            we.getReps())); // <-- Usa getReps()
+                }
+                // --- FIM DA CORREÇÃO ---
             }
         }
 
