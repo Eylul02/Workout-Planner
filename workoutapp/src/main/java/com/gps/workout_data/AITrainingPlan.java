@@ -8,6 +8,7 @@ import com.google.genai.types.GenerateContentResponse;
 import java.time.LocalDate;
 import java.time.DayOfWeek;
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class AITrainingPlan {
     // Default Gemini model
@@ -71,7 +72,10 @@ public class AITrainingPlan {
             
             // Clean up the response (remove markdown code blocks if present)
             textValue = textValue.replaceAll("```json\\s*", "").replaceAll("```\\s*$", "").trim();
-            
+
+            System.out.println("===========json Response===========");
+            System.out.println(textValue);
+            System.out.println("===========json Response END===========");
             return textValue;
             
         } catch (Exception e) {
@@ -83,6 +87,9 @@ public class AITrainingPlan {
      */
     private String buildPrompt(WorkoutParameters params) {
         StringBuilder prompt = new StringBuilder();
+        String validCategories = Arrays.stream(ExerciseCategory.values())
+                .map(Enum::name)
+                .collect(Collectors.joining("\", \""));
         prompt.append("You are a professional fitness trainer and program designer. Generate a comprehensive ")
               .append(params.getPlanDurationWeeks()).append("-week training plan with the following specifications:\n\n");
         
@@ -131,7 +138,8 @@ public class AITrainingPlan {
         prompt.append("        {\n");
         prompt.append("          \"exerciseName\": \"Name of exercise\",\n");
         prompt.append("          \"exerciseDescription\": \"Brief description or form cues\",\n");
-        prompt.append("          \"exerciseCategory\": \"STRENGTH or CARDIO or FLEXIBILITY or PLYOMETRIC or OLYMPIC_LIFTING\",\n");
+        prompt.append("          \"exerciseCategory\": \"(CRITICAL: MUST be ONE of: [\"").append(validCategories).append("\"])\",\n");
+//        prompt.append("          \"exerciseCategory\": \"STRENGTH or CARDIO or FLEXIBILITY or PLYOMETRIC or OLYMPIC_LIFTING\",\n");
         prompt.append("          \"targetMuscles\": [\"CHEST\", \"TRICEPS\", \"BICEPS\", \"BACK\", \"CALVES\", \"SHOULDERS\", \"GLUTES\", \"QUADS\", \"CORE\", \"FULL_BODY\"],\n");
         prompt.append("          \"equipment\": \"Equipment needed\",\n");
         prompt.append("          \"sets\": 3,\n");
