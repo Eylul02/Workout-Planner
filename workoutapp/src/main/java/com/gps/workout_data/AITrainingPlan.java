@@ -12,7 +12,7 @@ import java.util.stream.Collectors;
 
 public class AITrainingPlan {
     // Default Gemini model
-    static final String geminiModel = "gemini-2.5-flash";
+    static final String geminiModel = "gemini-2.0-flash";
     private final Client client;
     private final ObjectMapper objectMapper;
     private final ExerciseLibrary exerciseLibrary;
