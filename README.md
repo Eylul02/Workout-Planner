@@ -1,27 +1,36 @@
-
 # FitTrack
 
 ## Contents
 
-- [Team](#team)
-- [Vision and Scope](#vision-and-scope)
-    - [Problem Statement](#problem-statement)
+- [1. Team](#team)
+- [2. Vision and Scope](#vision-and-scope)
+    - [2.1 Problem Statement](#problem-statement)
         - [Project Background](#project-background)
         - [Stakeholders](#stakeholders)
         - [Users](#users)
-    - [Vision and Scope of the solution](#vision-and-scope-of-the-solution)
+    - [2.2 Vision and Scope of the solution](#vision-and-scope-of-the-solution)
         - [Vision Statement](#vision-statement)
         - [List of Features](#list-of-features)
         - [Features that will not be developed](#features-that-will-not-be-developed)
         - [Assumptions](#assumptions)
-- [Requirements](#requirements)
-    - [Use Cases](#use-cases)
-    - [Mockups](#mockups)
-- [Architecture and Design](#architecture-and-design)
+- [3. Requirements](#requirements)
+    - [3.1 Use Cases](#use-cases)
+    - [3.2 Mockups](#mockups)
+- [4. Definition of Done](#dod)
+- [5. Architecture and Design](#architecture-and-design)
     - [Domain Model](#domain-model)
     - [Sequence Diagram](#sequence-diagram)
-- [Pre-Game](#pre-game)
-    - [Sprint 0](#sprint-0)
+- [7. Pre-Game](#pre-game)
+    - [7.1 Sprint 0](#sprint-0)
+- [8. Release Plan](#8-release-plan)
+  - [8.1 Release 1](#81-release-1)
+  - [8.2 Release 2](#82-release-2)
+- [9. Increments](#9-increments)
+  - [9.1 Sprint 1](#91-sprint-1)
+  - [9.2 Sprint 2](#92-sprint-2)
+  - [9.3 Sprint 3](#93-sprint-3)
+  - [9.4 Sprint 4](#94-sprint-4)
+
 
 ## Team
 
@@ -47,9 +56,10 @@ End Users: Fitness enthusiasts ranging from beginners to advanced athletes who w
 Fitness Professionals: Potential future stakeholders who may use the platform to create and share workout programs
 
 #### Users
-Beginner Athletes: New to fitness who need guidance and structured workout plans with detailed exercise instructions
+In order of target audience:
 Intermediate Athletes: Regular gym-goers who want to track their progress and ensure consistent improvement
 Advanced Athletes: Experienced fitness enthusiasts who require detailed metrics, custom workout designs, and performance analytics
+Beginner Athletes: New to fitness who need guidance and structured workout plans with detailed exercise instructions
 Casual Users: Individuals looking to maintain general fitness with simple workout logging and basic progress tracking
 
 ### Vision and Scope of the solution
@@ -58,8 +68,7 @@ Casual Users: Individuals looking to maintain general fitness with simple workou
 
 The user should be able to create their own workout sessions, specifying which exercises they will do for each session. The application should also incorporate the latest generative AI for personalized training routine suggestions, giving the user full control of their own training regimen.
 
-Additionally, the application should feature informative graphs to help the user keep track of their progress and adjust their routine as needed. In the future, nutritional plans and recommendations, as well as features like calorie tracking, may also be implemented.
-
+Additionally, the application should feature informative graphs to help the user keep track of their progress and adjust their routine as needed.
 
 #### List of Features
 
@@ -75,17 +84,30 @@ Additionally, the application should feature informative graphs to help the user
  - **Nutritionist Interaction** – consultations and nutrition feedback through the app
 
 #### Assumptions
- - Users have basic smartphone or computer literacy
+ - Users have basic desktop and computer literacy
  - Users have access to a stable internet connection for AI features and data synchronization
  - Users are physically capable of performing exercises (no medical restrictions)
  - Exercise library data will be initially populated from a reliable fitness database
  - Users are motivated to track their workouts consistently
  - Users will provide accurate personal information for personalized recommendations
 
-## Requirements
+## 3. Requirements
 
-### Use Cases
+### 3.1 Use Cases
 ![Use Case Diagram](img/usecase.jpg)
+
+
+## 4. Definition of done
+
+In order to complete a User Story:
+1. All tasks done:
+  - CI – built, tested (Junit)
+  - Push to DEV - ready for review
+2. Approved by team
+  - Merge request to QA - ready for acceptance test
+3. Accepted by the QA
+4. Code merged to main
+
 
 ### Mockups
 ![Mockup 1](img/mockup.jpeg)
@@ -94,26 +116,95 @@ Additionally, the application should feature informative graphs to help the user
 ![Mockup 4](img/mockup3.jpeg)
 ![Mockup 5](img/mockup4.jpeg)
 
-## Architecture and Design
+## 5. Architecture and Design
 
 ### Domain Model
 ![Domain Model](img/domainDiagram.jpg)
 
-### Sequence Diagram
+### 4. Sequence Diagram
 
 An example sequence diagram for one of the use cases mentioned in the use case diagram.
 
 ![Create Workout](img/sequenceDiagram.png)
 
-## Pre-Game
+## 7. Pre-Game
 
-### Sprint 0
-    **Goal**: Setup the project foundation to start delivering value from Sprint 1
-    **Dates**: from 07/Oct to 22/Oct, 2 weeks
-    **Sprint 0 Backlog**:
-        - Task1 - Define SCRUM roles for sprint 0/1
-        - Task2 - Consolidate Architecture and Design
-        - Task3 - Write a couple of working prototypes for the intended app
-        - Task4 - Write User Stories
-        - Task5 - Write DoD
-        - Task6 - Plan Sprint 1
+### Sprint 0 Plan
+- **Goal:** Setup the project foundation to start delivering value from Sprint 1
+- Dates: from 07/Oct to 22/Oct, 2 weeks
+- Sprint 0 Backlog:
+    - Task1 - Define SCRUM roles for sprint 0/1
+    - Task2 - Consolidate Architecture and Design
+    - Task3 - Write a couple of working prototypes for the intended app
+    - Task4 - Write User Stories
+    - Task5 - Write DoD
+    - Task6 - Plan Sprint 1
+
+## 8. Release Plan
+
+### 8.1 Release 1
+- **Goal**: MVP 
+- Date: 03/Nov
+- Release: V1.0
+
+
+### 8.2 Release 2
+- **Goal**: Final Release
+- Date: 22/Dec
+- Release: V2.0
+
+## 9. Increments
+
+    ### 9.1 Sprint 1
+    ##### Sprint Plan
+
+    - Goal: Implement data model
+    - Dates: from 20/Oct to 03/Nov, 2 weeks
+    - Team capacity = 40 hours (2 Weeks * 5 Team Elements * 4 Hours/Week)
+    - Roles:
+      - Product Owner: José Tôco
+      - Scrum Master: Eduardo Jesus
+      - QA Engineer: David Santos
+
+    - To do: 
+     
+    - Story Points: 
+    - Analysis: 
+    - Sprint plan: 
+    
+    ### 9.2 Sprint 2
+    ##### Sprint Plan
+
+    - Goal: MVP Release
+    - Dates: from 04/nov to 17/nov, 2 weeks
+    - Team capacity = 40 hours (2 Weeks * 5 Team Elements * 4 Hours/Week)
+    - Roles:
+      - Product Owner: 
+      - Scrum Master: 
+      - QA Engineer: 
+
+    - To do: 
+         
+    - Story Points: 
+    - Analysis: 
+    - Sprint plan: 
+    
+    ### 9.3 Sprint 3
+    ##### Sprint Plan
+
+    - Goal: Unit Testing, Risk Plan
+    - Dates: from 17/nov to 01/Dec, 2 weeks
+    - Team capacity = 40 hours (2 Weeks * 5 Team Elements * 4 Hours/Week)
+    - Roles:
+      - Product Owner: 
+      - Scrum Master: 
+      - QA Engineer: 
+
+    - To do: 
+         
+    - Story Points: 
+    - Analysis: 
+    - Sprint plan: 
+    
+***
+
