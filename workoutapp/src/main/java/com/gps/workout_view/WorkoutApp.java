@@ -1,6 +1,7 @@
 package com.gps.workout_view;
 
 import com.gps.app.App;
+import com.gps.workout_data.User;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -17,12 +18,14 @@ import com.gps.workout_controller.WorkoutCalendarController;
 import com.gps.workout_controller.WorkoutTemplateLibraryController;
 import com.gps.workout_controller.TrainingPlanController;
 import com.gps.workout_controller.UserStatisticsController;
-
+import com.gps.workout_controller.LoginController;
 
 public class WorkoutApp extends Application {
 
+    private Stage primaryStage; // Referência para a janela principal
     private BorderPane mainLayout;
     private VBox contentArea;
+    private User currentUser; // Guarda o utilizador logado
 
     // Color scheme
     private static final String PRIMARY_COLOR = "#FFFFFF";
@@ -34,8 +37,43 @@ public class WorkoutApp extends Application {
 
     @Override
     public void start(Stage primaryStage) {
+        this.primaryStage = primaryStage;
         primaryStage.setTitle("Workout Application");
 
+        // Em vez de carregar a App principal, mostramos o Login primeiro
+        showLoginScreen();
+
+        primaryStage.show();
+    }
+
+    /**
+     * Mostra o ecrã de Login/Registo
+     */
+    private void showLoginScreen() {
+        LoginController controller = App.getLoginController();
+        // Passamos 'this::onLoginSuccess' como callback.
+        LoginPanel loginPanel = new LoginPanel(controller, this::onLoginSuccess);
+
+        Scene scene = new Scene(loginPanel.getView(), 1200, 700);
+        primaryStage.setScene(scene);
+    }
+
+    /**
+     * Método chamado quando o login é feito com sucesso.
+     * @param user O utilizador autenticado.
+     */
+    private void onLoginSuccess(User user) {
+        this.currentUser = user;
+        System.out.println("Login successful for user: " + user.getUsername());
+
+        // Carrega a aplicação principal
+        showMainApplication();
+    }
+
+    /**
+     * Constrói e mostra a aplicação principal (Menu + Conteúdo).
+     */
+    private void showMainApplication() {
         mainLayout = new BorderPane();
         mainLayout.setStyle("-fx-background-color: " + PRIMARY_COLOR + ";");
 
@@ -51,15 +89,20 @@ public class WorkoutApp extends Application {
         // Load default view
         showExerciseLibrary();
 
-        Scene scene = new Scene(mainLayout, 1200, 700);
-        primaryStage.setScene(scene);
-        primaryStage.show();
-    }
+        // Atualiza a Scene existente para usar o novo layout
+        Scene scene = primaryStage.getScene();
+        if (scene == null) {
+            scene = new Scene(mainLayout, 1200, 700);
+            primaryStage.setScene(scene);
+        } else {
+            scene.setRoot(mainLayout);
+        }
 
-    /**
-     * Note: Controllers are initialized in App.java before this is launched
-     * We retrieve them via static getters
-     */
+        // Atualiza o título da janela
+        if (currentUser != null) {
+            primaryStage.setTitle("Workout Application - " + currentUser.getUsername());
+        }
+    }
 
     private VBox createNavigationMenu() {
         VBox menu = new VBox();
@@ -77,7 +120,7 @@ public class WorkoutApp extends Application {
 
         // Menu Items
         VBox menuItems = new VBox(5);
-        menuItems.setPadding(new Insets(20, 10, 10, 10));
+        menuItems.setPadding(new Insets(20, 10, 10, 10)); // Ajustei o padding superior
 
         Button exerciseLibraryBtn = createMenuButton("Exercise Library");
         Button workoutPlansBtn = createMenuButton("Workout Plans");
@@ -85,11 +128,20 @@ public class WorkoutApp extends Application {
         Button progressBtn = createMenuButton("Progress");
         Button settingsBtn = createMenuButton("Settings");
 
+        // Botão de Logout
+        Button logoutBtn = createMenuButton("Logout");
+        logoutBtn.setStyle("-fx-text-fill: #FFAB91; -fx-background-color: transparent; -fx-cursor: hand;");
+
         exerciseLibraryBtn.setOnAction(e -> showExerciseLibrary());
         workoutPlansBtn.setOnAction(e -> showWorkoutPlans());
         trainingPlanBtn.setOnAction(e -> showTrainingPlan());
         progressBtn.setOnAction(e -> showProgress());
         settingsBtn.setOnAction(e -> showSettings());
+
+        logoutBtn.setOnAction(e -> {
+            currentUser = null;
+            showLoginScreen();
+        });
 
         menuItems.getChildren().addAll(
                 exerciseLibraryBtn,
@@ -99,10 +151,24 @@ public class WorkoutApp extends Application {
                 settingsBtn
         );
 
+        // Spacer (Empurra tudo para baixo)
         Region spacer = new Region();
         VBox.setVgrow(spacer, Priority.ALWAYS);
 
-        menu.getChildren().addAll(appTitle, menuItems, spacer);
+        // --- MUDANÇA AQUI: O NOME DO UTILIZADOR ---
+        Label userLabel = new Label((currentUser != null ? currentUser.getUsername() : "Guest"));
+        userLabel.setFont(Font.font("System", 12));
+        userLabel.setTextFill(Color.LIGHTGRAY);
+
+        userLabel.setPadding(new Insets(10, 0, 10, 30));
+
+        // Adiciona os elementos pela nova ordem:
+        // Title -> Items -> Spacer -> User Label -> Logout Button
+        menu.getChildren().addAll(appTitle, menuItems, spacer, userLabel, logoutBtn);
+
+        // Padding do botão logout
+        VBox.setMargin(logoutBtn, new Insets(0, 0, 20, 10));
+
         return menu;
     }
 
@@ -161,36 +227,25 @@ public class WorkoutApp extends Application {
         VBox.setVgrow(panel.getView(), Priority.ALWAYS);
     }
 
-    /**
-     * (DOCUMENTAÇÃO) Este método 'cola' os dois painéis
-     * no separador "Training Plan".
-     */
     private void showTrainingPlan() {
         contentArea.getChildren().clear();
 
-        // --- 1. O PAINEL DO GERADOR (COM O BOTÃO "GENERATE") ---
-        // (DOCUMENTAÇÃO) Este é o painel superior, que corrigimos (TrainingPlanPanel.java)
+        // --- 1. O PAINEL DO GERADOR ---
         TrainingPlanController tpController = App.getTrainingPlanController();
         TrainingPlanPanel tpPanel = new TrainingPlanPanel(tpController);
 
         BorderPane generatorView = tpPanel.getView();
-        // Não o deixamos crescer verticalmente, fica só no topo
         VBox.setVgrow(generatorView, Priority.NEVER);
 
-        // --- 2. O PAINEL DO CALENDÁRIO (COM OS BOTÕES "<" E ">") ---
-        // (DOCUMENTAÇÃO) Este é o painel inferior, que atualizámos (WorkoutCalendarPanel.java)
+        // --- 2. O PAINEL DO CALENDÁRIO ---
         WorkoutCalendarController wcController = App.getWorkoutCalendarController();
         ExerciseLibraryController elController = App.getExerciseLibraryController();
         WorkoutCalendarPanel wcPanel = new WorkoutCalendarPanel(wcController, elController);
 
-        // (DOCUMENTAÇÃO) Metemos o calendário (wcPanel) num ScrollPane
-        // para o caso de o conteúdo ser demasiado grande.
         ScrollPane calendarScrollPane = new ScrollPane(wcPanel.getView());
         calendarScrollPane.setFitToWidth(true);
-        // Deixamos o calendário ocupar o resto do espaço
         VBox.setVgrow(calendarScrollPane, Priority.ALWAYS);
 
-        // Adiciona AMBOS à área de conteúdo
         contentArea.getChildren().addAll(generatorView, calendarScrollPane);
     }
 

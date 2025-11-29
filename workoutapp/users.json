@@ -1,0 +1,33 @@
+[ {
+  "id" : "bf5c1293-bb9c-4757-ab82-0500be30b9d1",
+  "username" : "Admin",
+  "password" : "Admin",
+  "dateOfBirth" : null,
+  "weight" : 0.0,
+  "height" : 0.0,
+  "fitnessGoals" : [ ]
+}, {
+  "id" : "a1793df0-3d53-4366-80f4-5ad2ba045ad6",
+  "username" : "joao",
+  "password" : "1234",
+  "dateOfBirth" : null,
+  "weight" : 0.0,
+  "height" : 0.0,
+  "fitnessGoals" : [ ]
+}, {
+  "id" : "fbc60c78-5d5b-445f-ae4b-c0820687d75c",
+  "username" : "Maria",
+  "password" : "1246",
+  "dateOfBirth" : null,
+  "weight" : 0.0,
+  "height" : 0.0,
+  "fitnessGoals" : [ ]
+}, {
+  "id" : "66e40013-e6dd-4641-bf96-fc063624b0a6",
+  "username" : "Pedro",
+  "password" : "1234",
+  "dateOfBirth" : null,
+  "weight" : 0.0,
+  "height" : 0.0,
+  "fitnessGoals" : [ ]
+} ]
