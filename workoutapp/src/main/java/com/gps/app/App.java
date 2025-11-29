@@ -1,12 +1,7 @@
 package com.gps.app;
 
-import com.gps.workout_controller.ExerciseLibraryController;
-import com.gps.workout_controller.WorkoutCalendarController;
-import com.gps.workout_controller.TrainingPlanController;
-import com.gps.workout_controller.UserStatisticsController;
-import com.gps.workout_controller.WorkoutTemplateLibraryController;
+import com.gps.workout_controller.*;
 import com.gps.workout_view.WorkoutApp;
-import com.gps.workout_view.WorkoutCalendarPanel;
 
 import javafx.application.Application;
 import com.gps.workout_data.AITrainingPlan;
@@ -26,7 +21,8 @@ public class App {
     private static TrainingPlanController trainingPlanController;
     private static UserStatisticsController userStatisticsController;
     private static WorkoutTemplateLibraryController workoutTemplateLibraryController;
-    
+    private static LoginController loginController; // <-- NOVO CONTROLADOR
+
     public static void main(String[] args) {
         // Initialize all controllers before launching UI
         initializeControllers();
@@ -44,65 +40,58 @@ public class App {
 
         // Initialize relevant data model components
         // For dependency injection
-        WorkoutCalendar workoutCalendar = new WorkoutCalendar("user"); // TODO: subs for user ID
-        ExerciseLibrary exerciseLibrary = new ExerciseLibrary();       // TODO: subs for proper path
+        // TODO: In the future, WorkoutCalendar might need to be re-initialized after login with the correct User ID
+        WorkoutCalendar workoutCalendar = new WorkoutCalendar("user");
+        ExerciseLibrary exerciseLibrary = new ExerciseLibrary();
         UserStatistics userStatistics = new UserStatistics(exerciseLibrary, workoutCalendar);
-
-
 
         AITrainingPlan aiTrainingPlan = new AITrainingPlan(exerciseLibrary);
 
-        // exerciseLibraryController
+        // Controllers Initialization
+        loginController = new LoginController(); // <-- INICIALIZAÇÃO DO LOGIN
+
         exerciseLibraryController = new ExerciseLibraryController(exerciseLibrary);
-        
-        // userStatisticsController
+
         userStatisticsController = new UserStatisticsController(userStatistics, exerciseLibrary, workoutCalendar);
 
-        // workoutCalendarController
         workoutCalendarController = new WorkoutCalendarController(workoutCalendar);
 
-        // trainingPlanController
         trainingPlanController = new TrainingPlanController(workoutCalendarController, aiTrainingPlan);
 
-        // workoutTemplateLibraryController
         workoutTemplateLibraryController = new WorkoutTemplateLibraryController(exerciseLibraryController);
 
         System.out.println("Controllers initialized successfully.");
     }
 
-    // Getter methods for controllers - accessed by WorkoutApp
+    // Getter methods for controllers
     public static ExerciseLibraryController getExerciseLibraryController() {
-        if (exerciseLibraryController == null) {
-            throw new IllegalStateException("Controllers not initialized. Call initializeControllers() first.");
-        }
+        if (exerciseLibraryController == null) throw new IllegalStateException("Controllers not initialized.");
         return exerciseLibraryController;
     }
 
     public static WorkoutCalendarController getWorkoutCalendarController() {
-        if (workoutCalendarController == null) {
-            throw new IllegalStateException("Controllers not initialized.");
-        }
+        if (workoutCalendarController == null) throw new IllegalStateException("Controllers not initialized.");
         return workoutCalendarController;
     }
 
     public static TrainingPlanController getTrainingPlanController() {
-        if (trainingPlanController == null) {
-            throw new IllegalStateException("Controllers not initialized.");
-        }
+        if (trainingPlanController == null) throw new IllegalStateException("Controllers not initialized.");
         return trainingPlanController;
     }
-    
+
     public static UserStatisticsController getUserStatisticsController() {
-        if (userStatisticsController == null) {
-            throw new IllegalStateException("Controllers not initialized.");
-        }
+        if (userStatisticsController == null) throw new IllegalStateException("Controllers not initialized.");
         return userStatisticsController;
     }
 
     public static WorkoutTemplateLibraryController getWorkoutTemplateLibraryController() {
-        if (workoutTemplateLibraryController == null) {
-            throw new IllegalStateException("Controllers not initialized.");
-        }
+        if (workoutTemplateLibraryController == null) throw new IllegalStateException("Controllers not initialized.");
         return workoutTemplateLibraryController;
+    }
+
+    // Novo Getter para o LoginController
+    public static LoginController getLoginController() {
+        if (loginController == null) throw new IllegalStateException("Controllers not initialized.");
+        return loginController;
     }
 }

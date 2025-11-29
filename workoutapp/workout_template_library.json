@@ -1,4 +1,22 @@
 [ {
+  "name" : "1234",
+  "description" : "test",
+  "exercises" : [ {
+    "id" : "7f298477-04e7-4912-a92e-5585bc9bf2fe",
+    "exerciseId" : "558f28f7-8801-463d-977c-722f621b2d80",
+    "sets" : 3,
+    "reps" : 10,
+    "weight" : 0.0,
+    "durationSeconds" : 0,
+    "restSeconds" : 0,
+    "notes" : null,
+    "orderIndex" : 0,
+    "completedSets" : [ ]
+  } ],
+  "estimatedDurationMinutes" : 45,
+  "notes" : "",
+  "createdAt" : "2025-11-22T19:30:24.7904211"
+}, {
   "name" : "TestTemplate",
   "description" : "test",
   "exercises" : [ {
