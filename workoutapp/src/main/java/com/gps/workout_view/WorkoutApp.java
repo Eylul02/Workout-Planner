@@ -264,10 +264,10 @@ public class WorkoutApp extends Application {
 
     private void showSettings() {
         contentArea.getChildren().clear();
-        // Future: SettingsPanel panel = new SettingsPanel();
-        Label placeholder = createPlaceholder("Settings");
-        contentArea.getChildren().add(placeholder);
+        SettingsPanel panel = new SettingsPanel();
+        contentArea.getChildren().add(panel);
     }
+
 
     private Label createPlaceholder(String text) {
         Label label = new Label(text + "\n(Coming Soon)");
