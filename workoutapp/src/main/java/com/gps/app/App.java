@@ -9,6 +9,8 @@ import com.gps.workout_data.ExerciseLibrary;
 import com.gps.workout_data.UserStatistics;
 import com.gps.workout_data.WorkoutCalendar;
 
+import java.util.Locale;
+
 /**
  * Main application entry point
  * Initializes all controllers and launches the JavaFX application
@@ -24,6 +26,8 @@ public class App {
     private static LoginController loginController; // <-- NOVO CONTROLADOR
 
     public static void main(String[] args) {
+
+        Locale.setDefault(Locale.ENGLISH);
         // Initialize all controllers before launching UI
         initializeControllers();
 
