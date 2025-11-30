@@ -1,0 +1,217 @@
+{
+  "2025-11-01": [
+    {
+      "id": "workout-001",
+      "name": "Upper Body Strength",
+      "description": "Chest and triceps focus",
+      "exercises": [
+        {
+          "id": "we-001",
+          "exerciseId": "ex-bench-press",
+          "sets": 4,
+          "reps": 10,
+          "weight": 80.0,
+          "durationSeconds": 0,
+          "restSeconds": 90,
+          "notes": "Felt strong today",
+          "orderIndex": 0,
+          "completedSets": [
+            {"setNumber": 1, "repsCompleted": 10, "weightUsed": 80.0, "completedAt": "2025-11-01T10:15:00"},
+            {"setNumber": 2, "repsCompleted": 10, "weightUsed": 80.0, "completedAt": "2025-11-01T10:18:00"},
+            {"setNumber": 3, "repsCompleted": 9, "weightUsed": 80.0, "completedAt": "2025-11-01T10:21:00"},
+            {"setNumber": 4, "repsCompleted": 8, "weightUsed": 80.0, "completedAt": "2025-11-01T10:24:00"}
+          ]
+        }
+      ],
+      "scheduledDate": "2025-11-01",
+      "scheduledTime": "10:00:00",
+      "status": "COMPLETED",
+      "completedAt": "2025-11-01T10:40:00",
+      "cancelledAt": null,
+      "estimatedDurationMinutes": 45,
+      "notes": "Great session!",
+      "createdAt": "2025-10-31T20:00:00"
+    }
+  ],
+  "2025-11-03": [
+    {
+      "id": "workout-002",
+      "name": "Cardio Session",
+      "description": "Running workout",
+      "exercises": [],
+      "scheduledDate": "2025-11-03",
+      "scheduledTime": "07:00:00",
+      "status": "COMPLETED",
+      "completedAt": "2025-11-03T07:35:00",
+      "cancelledAt": null,
+      "estimatedDurationMinutes": 30,
+      "notes": "Morning run",
+      "createdAt": "2025-11-02T20:00:00"
+    }
+  ],
+  "2025-11-05": [
+    {
+      "id": "workout-003",
+      "name": "Lower Body Power",
+      "description": "Squats and deadlifts",
+      "exercises": [
+        {
+          "id": "we-004",
+          "exerciseId": "ex-squat",
+          "sets": 3,
+          "reps": 8,
+          "weight": 100.0,
+          "durationSeconds": 0,
+          "restSeconds": 120,
+          "notes": "Heavy day",
+          "orderIndex": 0,
+          "completedSets": [
+            {"setNumber": 1, "repsCompleted": 8, "weightUsed": 100.0, "completedAt": "2025-11-05T18:10:00"},
+            {"setNumber": 2, "repsCompleted": 8, "weightUsed": 100.0, "completedAt": "2025-11-05T18:15:00"},
+            {"setNumber": 3, "repsCompleted": 7, "weightUsed": 100.0, "completedAt": "2025-11-05T18:20:00"}
+          ]
+        }
+      ],
+      "scheduledDate": "2025-11-05",
+      "scheduledTime": "18:00:00",
+      "status": "COMPLETED",
+      "completedAt": "2025-11-05T18:50:00",
+      "cancelledAt": null,
+      "estimatedDurationMinutes": 60,
+      "notes": "Tough but good",
+      "createdAt": "2025-11-04T20:00:00"
+    }
+  ],
+  "2025-11-07": [
+    {
+      "id": "workout-004",
+      "name": "Full Body Circuit",
+      "description": "High intensity circuit training",
+      "exercises": [
+        {
+          "id": "we-005",
+          "exerciseId": "ex-pushups",
+          "sets": 3,
+          "reps": 15,
+          "weight": 0.0,
+          "durationSeconds": 0,
+          "restSeconds": 45,
+          "notes": "Bodyweight",
+          "orderIndex": 0,
+          "completedSets": [
+            {"setNumber": 1, "repsCompleted": 15, "weightUsed": 0.0, "completedAt": "2025-11-07T10:05:00"},
+            {"setNumber": 2, "repsCompleted": 15, "weightUsed": 0.0, "completedAt": "2025-11-07T10:10:00"},
+            {"setNumber": 3, "repsCompleted": 12, "weightUsed": 0.0, "completedAt": "2025-11-07T10:15:00"}
+          ]
+        }
+      ],
+      "scheduledDate": "2025-11-07",
+      "scheduledTime": "10:00:00",
+      "status": "COMPLETED",
+      "completedAt": "2025-11-07T10:45:00",
+      "cancelledAt": null,
+      "estimatedDurationMinutes": 40,
+      "notes": "Good energy today",
+      "createdAt": "2025-11-06T20:00:00"
+    }
+  ],
+  "2025-11-09": [
+    {
+      "id": "workout-005",
+      "name": "Strength Training",
+      "description": "Back and shoulders",
+      "exercises": [
+        {
+          "id": "we-006",
+          "exerciseId": "ex-deadlift",
+          "sets": 4,
+          "reps": 6,
+          "weight": 120.0,
+          "durationSeconds": 0,
+          "restSeconds": 150,
+          "notes": "PR attempt",
+          "orderIndex": 0,
+          "completedSets": [
+            {"setNumber": 1, "repsCompleted": 6, "weightUsed": 120.0, "completedAt": "2025-11-09T15:10:00"},
+            {"setNumber": 2, "repsCompleted": 6, "weightUsed": 120.0, "completedAt": "2025-11-09T15:15:00"},
+            {"setNumber": 3, "repsCompleted": 5, "weightUsed": 120.0, "completedAt": "2025-11-09T15:20:00"},
+            {"setNumber": 4, "repsCompleted": 5, "weightUsed": 120.0, "completedAt": "2025-11-09T15:25:00"}
+          ]
+        }
+      ],
+      "scheduledDate": "2025-11-09",
+      "scheduledTime": "15:00:00",
+      "status": "COMPLETED",
+      "completedAt": "2025-11-09T15:55:00",
+      "cancelledAt": null,
+      "estimatedDurationMinutes": 50,
+      "notes": "New PR!",
+      "createdAt": "2025-11-08T20:00:00"
+    }
+  ],
+  "2025-11-11": [
+    {
+      "id": "workout-006",
+      "name": "Flexibility & Mobility",
+      "description": "Yoga and stretching",
+      "exercises": [],
+      "scheduledDate": "2025-11-11",
+      "scheduledTime": "08:00:00",
+      "status": "COMPLETED",
+      "completedAt": "2025-11-11T08:45:00",
+      "cancelledAt": null,
+      "estimatedDurationMinutes": 45,
+      "notes": "Recovery day",
+      "createdAt": "2025-11-10T20:00:00"
+    }
+  ],
+  "2025-11-13": [
+    {
+      "id": "workout-007",
+      "name": "Strength Training",
+      "description": "Chest and arms",
+      "exercises": [
+        {
+          "id": "we-007",
+          "exerciseId": "ex-dumbbell-press",
+          "sets": 3,
+          "reps": 12,
+          "weight": 30.0,
+          "durationSeconds": 0,
+          "restSeconds": 75,
+          "notes": "Per arm",
+          "orderIndex": 0,
+          "completedSets": [
+            {"setNumber": 1, "repsCompleted": 12, "weightUsed": 30.0, "completedAt": "2025-11-13T17:10:00"},
+            {"setNumber": 2, "repsCompleted": 12, "weightUsed": 30.0, "completedAt": "2025-11-13T17:15:00"},
+            {"setNumber": 3, "repsCompleted": 10, "weightUsed": 30.0, "completedAt": "2025-11-13T17:20:00"}
+          ]
+        }
+      ],
+      "scheduledDate": "2025-11-13",
+      "scheduledTime": "17:00:00",
+      "status": "COMPLETED",
+      "completedAt": "2025-11-13T17:50:00",
+      "cancelledAt": null,
+      "estimatedDurationMinutes": 55,
+      "notes": "Solid workout",
+      "createdAt": "2025-11-12T20:00:00"
+    }
+  ],
+  "2025-11-15": [
+    {
+      "id": "workout-008",
+      "name": "Cardio Interval Training",
+      "description": "HIIT cardio session",
+      "exercises": [],
+      "scheduledDate": "2025-11-15",
+      "scheduledTime": "06:30:00",
+      "status": "COMPLETED",
+      "completedAt": "2025-11-15T07:10:00",
+      "cancelledAt": null,
+      "estimatedDurationMinutes": 35,
+      "notes": "High intensity",
+      "createdAt": "2025-11-14T20:00:00"
+    }
+  ]
+}

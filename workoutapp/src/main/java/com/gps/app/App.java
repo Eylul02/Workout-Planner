@@ -1,6 +1,12 @@
 package com.gps.app;
 
-import com.gps.workout_controller.*;
+import com.gps.workout_controller.ExerciseLibraryController;
+import com.gps.workout_controller.WorkoutCalendarController;
+import com.gps.workout_controller.TrainingPlanController;
+import com.gps.workout_controller.UserStatisticsController;
+import com.gps.workout_controller.WorkoutTemplateLibraryController;
+import com.gps.workout_controller.GoalController;
+import com.gps.workout_controller.LoginController;
 import com.gps.workout_view.WorkoutApp;
 
 import javafx.application.Application;
@@ -8,52 +14,40 @@ import com.gps.workout_data.AITrainingPlan;
 import com.gps.workout_data.ExerciseLibrary;
 import com.gps.workout_data.UserStatistics;
 import com.gps.workout_data.WorkoutCalendar;
+import com.gps.workout_data.GoalLibrary;
 
 import java.util.Locale;
 
-/**
- * Main application entry point
- * Initializes all controllers and launches the JavaFX application
- */
 public class App {
 
-    // Controllers - initialized once and shared across the application
     private static ExerciseLibraryController exerciseLibraryController;
     private static WorkoutCalendarController workoutCalendarController;
     private static TrainingPlanController trainingPlanController;
     private static UserStatisticsController userStatisticsController;
     private static WorkoutTemplateLibraryController workoutTemplateLibraryController;
-    private static LoginController loginController; // <-- NOVO CONTROLADOR
+    private static GoalController goalController;
+    private static LoginController loginController;
 
     public static void main(String[] args) {
-
         Locale.setDefault(Locale.ENGLISH);
-        // Initialize all controllers before launching UI
         initializeControllers();
-
-        // Launch JavaFX application
         Application.launch(WorkoutApp.class, args);
     }
 
-    /**
-     * Initialize all controllers
-     * This is the single source of truth for controller instances
-     */
     private static void initializeControllers() {
         System.out.println("Initializing controllers...");
 
-        // Initialize relevant data model components
-        // For dependency injection
-        // TODO: In the future, WorkoutCalendar might need to be re-initialized after login with the correct User ID
         WorkoutCalendar workoutCalendar = new WorkoutCalendar("user");
         ExerciseLibrary exerciseLibrary = new ExerciseLibrary();
         UserStatistics userStatistics = new UserStatistics(exerciseLibrary, workoutCalendar);
+        GoalLibrary goalLibrary = new GoalLibrary("user"); // Inicializa a biblioteca de objetivos
 
         AITrainingPlan aiTrainingPlan = new AITrainingPlan(exerciseLibrary);
 
-        // Controllers Initialization
-        loginController = new LoginController(); // <-- INICIALIZAÇÃO DO LOGIN
+        // 1. Inicializar Login (Tua parte)
+        loginController = new LoginController();
 
+        // 2. Inicializar Outros Controladores
         exerciseLibraryController = new ExerciseLibraryController(exerciseLibrary);
 
         userStatisticsController = new UserStatisticsController(userStatistics, exerciseLibrary, workoutCalendar);
@@ -64,38 +58,26 @@ public class App {
 
         workoutTemplateLibraryController = new WorkoutTemplateLibraryController(exerciseLibraryController);
 
+        // 3. Inicializar Goals (Parte do colega)
+        goalController = new GoalController(
+                goalLibrary,
+                userStatisticsController,
+                workoutCalendarController,
+                exerciseLibraryController
+        );
+
+        // Ligar o GoalController ao Calendar (CRÍTICO: sem isto o progresso não atualiza)
+        workoutCalendarController.setGoalController(goalController);
+
         System.out.println("Controllers initialized successfully.");
     }
 
-    // Getter methods for controllers
-    public static ExerciseLibraryController getExerciseLibraryController() {
-        if (exerciseLibraryController == null) throw new IllegalStateException("Controllers not initialized.");
-        return exerciseLibraryController;
-    }
-
-    public static WorkoutCalendarController getWorkoutCalendarController() {
-        if (workoutCalendarController == null) throw new IllegalStateException("Controllers not initialized.");
-        return workoutCalendarController;
-    }
-
-    public static TrainingPlanController getTrainingPlanController() {
-        if (trainingPlanController == null) throw new IllegalStateException("Controllers not initialized.");
-        return trainingPlanController;
-    }
-
-    public static UserStatisticsController getUserStatisticsController() {
-        if (userStatisticsController == null) throw new IllegalStateException("Controllers not initialized.");
-        return userStatisticsController;
-    }
-
-    public static WorkoutTemplateLibraryController getWorkoutTemplateLibraryController() {
-        if (workoutTemplateLibraryController == null) throw new IllegalStateException("Controllers not initialized.");
-        return workoutTemplateLibraryController;
-    }
-
-    // Novo Getter para o LoginController
-    public static LoginController getLoginController() {
-        if (loginController == null) throw new IllegalStateException("Controllers not initialized.");
-        return loginController;
-    }
+    // Getters
+    public static ExerciseLibraryController getExerciseLibraryController() { return exerciseLibraryController; }
+    public static WorkoutCalendarController getWorkoutCalendarController() { return workoutCalendarController; }
+    public static TrainingPlanController getTrainingPlanController() { return trainingPlanController; }
+    public static UserStatisticsController getUserStatisticsController() { return userStatisticsController; }
+    public static WorkoutTemplateLibraryController getWorkoutTemplateLibraryController() { return workoutTemplateLibraryController; }
+    public static GoalController getGoalController() { return goalController; }
+    public static LoginController getLoginController() { return loginController; }
 }
