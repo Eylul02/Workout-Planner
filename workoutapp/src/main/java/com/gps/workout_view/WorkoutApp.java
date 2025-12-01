@@ -66,7 +66,7 @@ public class WorkoutApp extends Application {
         contentArea.setStyle("-fx-background-color: " + PRIMARY_COLOR + ";");
         mainLayout.setCenter(contentArea);
 
-        showExerciseLibrary();
+        showHome();
 
         Scene scene = primaryStage.getScene();
         if (scene == null) {
@@ -97,6 +97,7 @@ public class WorkoutApp extends Application {
         VBox menuItems = new VBox(5);
         menuItems.setPadding(new Insets(20, 10, 10, 10));
 
+        Button homeBtn = createMenuButton("Home");
         Button exerciseLibraryBtn = createMenuButton("Exercise Library");
         Button workoutPlansBtn = createMenuButton("Workout Plans");
         Button trainingPlanBtn = createMenuButton("Training Plan");
@@ -107,6 +108,7 @@ public class WorkoutApp extends Application {
         Button logoutBtn = createMenuButton("Logout");
         logoutBtn.setStyle("-fx-text-fill: #FFAB91; -fx-background-color: transparent; -fx-cursor: hand;");
 
+        homeBtn.setOnAction(e -> showHome());
         exerciseLibraryBtn.setOnAction(e -> showExerciseLibrary());
         workoutPlansBtn.setOnAction(e -> showWorkoutPlans());
         trainingPlanBtn.setOnAction(e -> showTrainingPlan());
@@ -120,7 +122,7 @@ public class WorkoutApp extends Application {
         });
 
         menuItems.getChildren().addAll(
-                exerciseLibraryBtn, workoutPlansBtn, trainingPlanBtn,
+                homeBtn, exerciseLibraryBtn, workoutPlansBtn, trainingPlanBtn,
                 goalsBtn, progressBtn, settingsBtn
         );
 
@@ -151,6 +153,21 @@ public class WorkoutApp extends Application {
         btn.setOnMouseExited(e -> btn.setStyle("-fx-background-color: transparent; -fx-cursor: hand;"));
 
         return btn;
+    }
+
+    private void showHome() {
+        contentArea.getChildren().clear();
+
+        HomePanel homePanel = new HomePanel(
+                currentUser,
+                App.getGoalController(),
+                App.getUserStatisticsController(),
+                this::showTrainingPlan, // <--- "My Calendar" agora abre o TrainingPlanPanel (que tem o calendário)
+                this::showProgress,     // Botão Statistics
+                this::showGoals         // Botão Goals
+        );
+
+        contentArea.getChildren().add(homePanel.getView());
     }
 
     private void showExerciseLibrary() {

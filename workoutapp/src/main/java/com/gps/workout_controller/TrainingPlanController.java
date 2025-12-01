@@ -7,6 +7,10 @@ import com.gps.workout_data.WorkoutParameters;
 import javafx.scene.control.Alert;
 import javafx.application.Platform;
 import java.util.List;
+import javafx.concurrent.Task;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.ProgressIndicator;
+import javafx.scene.control.DialogPane;
 
 public class TrainingPlanController {
     private final WorkoutCalendarController workoutCalendarController;
@@ -36,25 +40,41 @@ public class TrainingPlanController {
             return;
         }
 
-        // 1. Show Loading Alert Immediately (This forces the alert to display before the freeze)
-        Alert loadingAlert = showLoadingAlert("Generating Plan...", "AI is creating your plan. The application will freeze...");
+        // 1. Configurar o Alerta de "Loading"
+        // Usamos AlertType.NONE para controlar totalmente os botões (remover o OK)
+        Alert loadingAlert = new Alert(Alert.AlertType.NONE);
+        loadingAlert.setTitle("Generating Plan...");
+        loadingAlert.setHeaderText("AI is thinking...");
+        loadingAlert.setContentText("Please wait while we build your training plan.");
 
-        System.out.println("AI generation started. UI is now frozen (blocked) as requested...");
+        // Adicionar o símbolo de "pensar" (Spinner/ProgressIndicator)
+        ProgressIndicator spinner = new ProgressIndicator();
+        loadingAlert.setGraphic(spinner);
 
-        try {
-            // **BLOCKING CALL:** This executes the synchronous network request directly on the
-            // JavaFX Application Thread, causing the UI to become unresponsive until finished.
-            List<Workout> generatedWorkouts = aiTrainingPlan.generateTrainingPlan(params);
+        // Truque: Adicionar um botão "invísivel" ou de Cancelar para o dialog não fechar imediatamente,
+        // mas impedir o utilizador de "Aceitar" até acabar.
+        loadingAlert.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
+        // Esconder o botão de fechar para obrigar o utilizador a esperar (opcional, mas recomendado pelo teu pedido)
+        DialogPane pane = loadingAlert.getDialogPane();
+        pane.lookupButton(ButtonType.CLOSE).setVisible(false);
 
-            // 2. UNBLOCK & CLOSE ALERT: UI is unblocked after the call returns.
-            if (loadingAlert != null) {
-                Platform.runLater(() -> loadingAlert.close());
+        // 2. Criar a Tarefa de Background
+        Task<List<Workout>> task = new Task<>() {
+            @Override
+            protected List<Workout> call() throws Exception {
+                // O trabalho pesado acontece aqui, fora da thread da UI
+                return aiTrainingPlan.generateTrainingPlan(params);
             }
+        };
 
-            System.out.println("AI generation complete. UI is unblocked.");
+        // 3. Definir o que acontece quando ACABA (Sucesso)
+        task.setOnSucceeded(e -> {
+            // Fechar o popup forçadamente
+            loadingAlert.setResult(ButtonType.CLOSE);
+            loadingAlert.close();
 
+            List<Workout> generatedWorkouts = task.getValue();
             if (generatedWorkouts != null && !generatedWorkouts.isEmpty()) {
-                // Add all generated workouts to the calendar
                 for (Workout workout : generatedWorkouts) {
                     workoutCalendarController.addWorkout(workout);
                 }
@@ -62,18 +82,31 @@ public class TrainingPlanController {
             } else {
                 showErrorDialog("Generation Error", "AI returned an empty or invalid plan.");
             }
+        });
 
-        } catch (IllegalStateException e) {
-            // Handles the GOOGLE_API_KEY not set error
-            System.err.println("Configuration Error: " + e.getMessage());
-            showErrorDialog("Configuration Error", e.getMessage());
+        // 4. Definir o que acontece se FALHAR
+        task.setOnFailed(e -> {
+            loadingAlert.setResult(ButtonType.CLOSE);
+            loadingAlert.close();
 
-        } catch (Exception e) {
-            // Handles API, network, or parsing errors
-            System.err.println("Generation Error: " + e.getMessage());
-            e.printStackTrace();
-            showErrorDialog("Generation Error", "Could not generate plan due to a network or API error: " + e.getMessage());
-        }
+            Throwable exception = task.getException();
+            exception.printStackTrace();
+
+            String errorMsg = exception.getMessage();
+            if (exception instanceof IllegalStateException) {
+                showErrorDialog("Configuration Error", errorMsg);
+            } else {
+                showErrorDialog("Generation Error", "Could not generate plan: " + errorMsg);
+            }
+        });
+
+        // 5. Iniciar a Thread e Mostrar o Alerta
+        Thread thread = new Thread(task);
+        thread.setDaemon(true); // Garante que a thread fecha se a app fechar
+        thread.start();
+
+        // showAndWait() bloqueia a janela principal, mas mantém a UI do popup viva (spinner roda)
+        loadingAlert.showAndWait();
     }
 
     /**

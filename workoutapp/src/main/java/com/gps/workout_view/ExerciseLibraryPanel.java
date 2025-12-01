@@ -32,7 +32,9 @@ public class ExerciseLibraryPanel {
     private ComboBox<String> categoryFilter;
     private ComboBox<String> muscleGroupFilter;
     private Label countLabel;
-    
+
+    private ComboBox<String> sortFilter;
+
     // Color scheme
     private static final String PRIMARY_COLOR = "#FFFFFF";
     private static final String SECONDARY_COLOR = "#2196F3";
@@ -176,7 +178,18 @@ public class ExerciseLibraryPanel {
         muscleGroupFilter.setMaxWidth(Double.MAX_VALUE);
         muscleGroupFilter.setStyle("-fx-background-color: white; -fx-border-color: " + SECONDARY_COLOR + ";");
         muscleGroupFilter.setOnAction(e -> filterExercises());
-        
+
+        Label sortLabel = new Label("Sort Order");
+        sortLabel.setFont(Font.font("System", FontWeight.BOLD, 14));
+        sortLabel.setTextFill(Color.web(TEXT_COLOR));
+
+        sortFilter = new ComboBox<>();
+        sortFilter.getItems().addAll("Default", "Name (A-Z)", "Name (Z-A)");
+        sortFilter.setValue("Name (A-Z)"); // Podes definir A-Z como padrão se preferires
+        sortFilter.setMaxWidth(Double.MAX_VALUE);
+        sortFilter.setStyle("-fx-background-color: white; -fx-border-color: " + SECONDARY_COLOR + ";");
+        sortFilter.setOnAction(e -> filterExercises());
+
         // Exercise list
         Label listLabel = new Label("Exercises");
         listLabel.setFont(Font.font("System", FontWeight.BOLD, 14));
@@ -195,9 +208,10 @@ public class ExerciseLibraryPanel {
             searchLabel, searchField,
             categoryLabel, categoryFilter,
             muscleLabel, muscleGroupFilter,
+            sortLabel, sortFilter,
             listLabel, exerciseListView
         );
-        
+
         return panel;
     }
     
@@ -266,6 +280,19 @@ public class ExerciseLibraryPanel {
         List<ExerciseDisplayData> displayData = filtered.stream()
                 .map(ExerciseDisplayData::fromExercise)
                 .collect(Collectors.toList());
+
+        String sortOption = sortFilter.getValue();
+        if (sortOption != null) {
+            switch (sortOption) {
+                case "Name (A-Z)":
+                    displayData.sort((e1, e2) -> e1.name.compareToIgnoreCase(e2.name));
+                    break;
+                case "Name (Z-A)":
+                    displayData.sort((e1, e2) -> e2.name.compareToIgnoreCase(e1.name));
+                    break;
+                // "Default": Não faz nada (mantém a ordem original/aleatória do HashMap)
+            }
+        }
         
         ObservableList<ExerciseDisplayData> items = FXCollections.observableArrayList(displayData);
         exerciseListView.setItems(items);
