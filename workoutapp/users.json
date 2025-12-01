@@ -5,7 +5,11 @@
   "dateOfBirth" : null,
   "weight" : 0.0,
   "height" : 0.0,
-  "fitnessGoals" : [ ]
+  "fitnessGoals" : [ ],
+  "notificationsEnabled" : true,
+  "notificationReminderMinutes" : 30,
+  "notificationSoundEnabled" : true,
+  "vibrationEnabled" : true
 }, {
   "id" : "a1793df0-3d53-4366-80f4-5ad2ba045ad6",
   "username" : "joao",
@@ -13,7 +17,11 @@
   "dateOfBirth" : null,
   "weight" : 0.0,
   "height" : 0.0,
-  "fitnessGoals" : [ ]
+  "fitnessGoals" : [ ],
+  "notificationsEnabled" : true,
+  "notificationReminderMinutes" : 30,
+  "notificationSoundEnabled" : true,
+  "vibrationEnabled" : true
 }, {
   "id" : "fbc60c78-5d5b-445f-ae4b-c0820687d75c",
   "username" : "Maria",
@@ -21,7 +29,11 @@
   "dateOfBirth" : null,
   "weight" : 0.0,
   "height" : 0.0,
-  "fitnessGoals" : [ ]
+  "fitnessGoals" : [ ],
+  "notificationsEnabled" : true,
+  "notificationReminderMinutes" : 30,
+  "notificationSoundEnabled" : true,
+  "vibrationEnabled" : true
 }, {
   "id" : "66e40013-e6dd-4641-bf96-fc063624b0a6",
   "username" : "Pedro",
@@ -29,5 +41,21 @@
   "dateOfBirth" : null,
   "weight" : 0.0,
   "height" : 0.0,
-  "fitnessGoals" : [ ]
+  "fitnessGoals" : [ ],
+  "notificationsEnabled" : true,
+  "notificationReminderMinutes" : 30,
+  "notificationSoundEnabled" : true,
+  "vibrationEnabled" : true
+}, {
+  "id" : "7c035736-e47d-453d-9e7c-974b9f3f8169",
+  "username" : "Eylul",
+  "password" : "1234",
+  "dateOfBirth" : [ 2002, 9, 5 ],
+  "weight" : 55.0,
+  "height" : 170.0,
+  "fitnessGoals" : [ ],
+  "notificationsEnabled" : true,
+  "notificationReminderMinutes" : 45,
+  "notificationSoundEnabled" : true,
+  "vibrationEnabled" : true
 } ]

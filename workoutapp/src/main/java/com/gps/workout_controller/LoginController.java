@@ -12,6 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 public class LoginController {
 
@@ -19,11 +20,11 @@ public class LoginController {
     private final ObjectMapper mapper;
 
     public LoginController() {
-        // Inicializa o Mapper e regista o módulo de datas (para LocalDate funcionar bem)
+        // Initializes the Mapper and registers the date module (for LocalDate to work properly)
         this.mapper = new ObjectMapper();
         this.mapper.registerModule(new JavaTimeModule());
 
-        // Garante que o ficheiro existe (cria uma lista vazia se não existir)
+        // Ensures the file exists (creates an empty list if it doesn't)
         initFile();
     }
 
@@ -33,32 +34,48 @@ public class LoginController {
             try {
                 mapper.writeValue(file, new ArrayList<User>());
             } catch (IOException e) {
-                System.err.println("Erro ao criar ficheiro users.json: " + e.getMessage());
+                System.err.println("Error creating users.json file: " + e.getMessage());
             }
         }
     }
 
     /**
-     * Carrega todos os utilizadores do ficheiro users.json
+     * Loads all users from the users.json file
      */
     private List<User> loadUsers() throws IOException {
         File file = new File(USERS_FILE);
         if (!file.exists()) {
             return new ArrayList<>();
         }
-        // Lê o JSON como uma Lista de objetos User
+        // Reads JSON as a List of User objects
         return mapper.readValue(file, new TypeReference<List<User>>() {});
     }
 
     /**
-     * Salva a lista completa de utilizadores no ficheiro users.json
+     * Saves the complete list of users to the users.json file
      */
     private void saveUsers(List<User> users) throws IOException {
         mapper.writerWithDefaultPrettyPrinter().writeValue(new File(USERS_FILE), users);
     }
 
     /**
-     * Tenta fazer login procurando o utilizador na lista.
+     * Updates an existing user's data in the users.json file.
+     * Used for saving settings (US10 persistence - Criteria 5).
+     */
+    public void saveUser(User userToSave) throws IOException {
+        List<User> users = loadUsers();
+
+        // Remove the old version of the user and add the new one
+        users = users.stream()
+                .filter(u -> !u.getId().equals(userToSave.getId()))
+                .collect(Collectors.toList());
+
+        users.add(userToSave);
+        saveUsers(users);
+    }
+
+    /**
+     * Attempts to log in by searching for the user in the list.
      */
     public User login(String username, String password) throws IllegalArgumentException, IOException {
         if (username == null || username.isBlank() || password == null || password.isBlank()) {
@@ -67,7 +84,7 @@ public class LoginController {
 
         List<User> users = loadUsers();
 
-        // Procura o utilizador pelo username
+        // Searches for the user by username
         Optional<User> match = users.stream()
                 .filter(u -> u.getUsername().equalsIgnoreCase(username.trim()))
                 .findFirst();
@@ -85,7 +102,7 @@ public class LoginController {
     }
 
     /**
-     * Regista um novo utilizador e atualiza o ficheiro users.json.
+     * Registers a new user and updates the users.json file.
      */
     public User register(String username, String password, LocalDate dateOfBirth,
                          double weight, double height, List<String> fitnessGoals) throws IllegalArgumentException, IOException {
@@ -95,7 +112,7 @@ public class LoginController {
 
         List<User> users = loadUsers();
 
-        // Verifica duplicados
+        // Checks for duplicates
         boolean exists = users.stream()
                 .anyMatch(u -> u.getUsername().equalsIgnoreCase(username.trim()));
 
@@ -103,12 +120,11 @@ public class LoginController {
             throw new IllegalArgumentException("Username '" + username + "' is already taken.");
         }
 
-        // Cria o novo utilizador com um ID único (UUID)
-        // (Ou podes usar o username como ID se preferires, mas UUID é mais seguro para o futuro)
+        // Creates the new user with a unique ID (UUID)
         String userId = UUID.randomUUID().toString();
         User newUser = new User(userId, username.trim(), password, dateOfBirth, weight, height, fitnessGoals);
 
-        // Adiciona à lista e grava tudo
+        // Adds to the list and saves everything
         users.add(newUser);
         saveUsers(users);
 

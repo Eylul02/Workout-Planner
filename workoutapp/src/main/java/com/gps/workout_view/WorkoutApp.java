@@ -20,6 +20,9 @@ import com.gps.workout_controller.TrainingPlanController;
 import com.gps.workout_controller.UserStatisticsController;
 import com.gps.workout_controller.LoginController;
 import com.gps.workout_controller.GoalController;
+// --- ADDED ---
+import com.gps.workout_controller.NotificationService;
+// -------------
 
 public class WorkoutApp extends Application {
 
@@ -52,6 +55,11 @@ public class WorkoutApp extends Application {
 
     private void onLoginSuccess(User user) {
         this.currentUser = user;
+        // --- ADDED: Set current user for Notification Service ---
+        App.getNotificationService().setCurrentUser(user);
+        // --- ADDED: Check for immediate notifications on login (CRITERIA 5 hook) ---
+        App.getNotificationService().checkAndTriggerNotifications();
+        // --------------------------------------------------------------------------
         showMainApplication();
     }
 
@@ -208,7 +216,11 @@ public class WorkoutApp extends Application {
 
     private void showSettings() {
         contentArea.getChildren().clear();
-        SettingsPanel panel = new SettingsPanel();
+        // --- MODIFIED: Pass the actual currentUser and LoginController ---
+        SettingsPanel panel = new SettingsPanel(
+                this.currentUser,
+                App.getLoginController()
+        );
         contentArea.getChildren().add(panel);
     }
 
