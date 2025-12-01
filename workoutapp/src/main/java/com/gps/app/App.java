@@ -7,6 +7,9 @@ import com.gps.workout_controller.UserStatisticsController;
 import com.gps.workout_controller.WorkoutTemplateLibraryController;
 import com.gps.workout_controller.GoalController;
 import com.gps.workout_controller.LoginController;
+// --- ADDED ---
+import com.gps.workout_controller.NotificationService;
+// -------------
 import com.gps.workout_view.WorkoutApp;
 
 import javafx.application.Application;
@@ -27,6 +30,9 @@ public class App {
     private static WorkoutTemplateLibraryController workoutTemplateLibraryController;
     private static GoalController goalController;
     private static LoginController loginController;
+    // --- ADDED ---
+    private static NotificationService notificationService;
+    // -------------
 
     public static void main(String[] args) {
         Locale.setDefault(Locale.ENGLISH);
@@ -69,6 +75,10 @@ public class App {
         // Ligar o GoalController ao Calendar (CRÍTICO: sem isto o progresso não atualiza)
         workoutCalendarController.setGoalController(goalController);
 
+        // --- ADDED: Initialize NotificationService ---
+        notificationService = new NotificationService(workoutCalendar);
+        // ---------------------------------------------
+
         System.out.println("Controllers initialized successfully.");
     }
 
@@ -80,4 +90,7 @@ public class App {
     public static WorkoutTemplateLibraryController getWorkoutTemplateLibraryController() { return workoutTemplateLibraryController; }
     public static GoalController getGoalController() { return goalController; }
     public static LoginController getLoginController() { return loginController; }
+    // --- ADDED ---
+    public static NotificationService getNotificationService() { return notificationService; }
+    // -------------
 }

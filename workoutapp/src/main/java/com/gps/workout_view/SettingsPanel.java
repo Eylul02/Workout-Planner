@@ -1,5 +1,7 @@
 package com.gps.workout_view;
 
+import com.gps.workout_controller.LoginController;
+import com.gps.workout_data.User;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
@@ -7,10 +9,10 @@ import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
+import java.io.IOException;
 
 /**
  * Task 31 - Settings Panel Skeleton
-
  */
 public class SettingsPanel extends VBox {
 
@@ -21,7 +23,16 @@ public class SettingsPanel extends VBox {
     private static final String TEXT_COLOR = "#212121";
     private static final String LIGHT_GRAY = "#F5F5F5";
 
-    public SettingsPanel() {
+    // --- ADDED/MODIFIED FIELDS ---
+    private final User currentUser;
+    private final LoginController loginController;
+    // -----------------------------
+
+    // MODIFIED CONSTRUCTOR: Now accepts User and LoginController
+    public SettingsPanel(User currentUser, LoginController loginController) {
+        this.currentUser = currentUser;
+        this.loginController = loginController;
+
         // Mobile-optimized spacing and padding
         this.setSpacing(0);
         this.setStyle("-fx-background-color: " + PRIMARY_COLOR + ";");
@@ -74,6 +85,7 @@ public class SettingsPanel extends VBox {
                 createProfileSettingsContent()
         );
 
+        // US10: Notification Settings
         VBox notificationSection = createSettingsSection(
                 "Notifications",
                 "Workout reminders and alerts",
@@ -150,6 +162,21 @@ public class SettingsPanel extends VBox {
         return section;
     }
 
+    // --- UTILITY METHOD FOR SAVING USER ---
+    private void saveUser(String successMessage) {
+        if (loginController != null && currentUser != null) {
+            try {
+                loginController.saveUser(currentUser);
+                System.out.println("User settings saved: " + successMessage);
+            } catch (IOException e) {
+                System.err.println("Error saving user settings: " + e.getMessage());
+                // In a real app, show an error alert here.
+            }
+        }
+    }
+    // ----------------------------------------
+
+
     /**
      * Profile Settings - User profile editing
      */
@@ -158,9 +185,9 @@ public class SettingsPanel extends VBox {
         content.setPadding(new Insets(10, 0, 0, 0));
 
         // User profile information
-        HBox nameBox = createSettingRow("Full Name", "John Doe", true);
-        HBox emailBox = createSettingRow("Email", "john@example.com", true);
-        HBox usernameBox = createSettingRow("Username", "johndoe", true);
+        HBox nameBox = createSettingRow("Full Name", currentUser.getUsername(), true);
+        HBox emailBox = createSettingRow("Email", "john@example.com (Mock)", true);
+        HBox usernameBox = createSettingRow("Username", currentUser.getUsername(), true);
 
         // Profile actions
         HBox changePhotoBox = createActionSetting("Change Profile Photo", "Change");
@@ -171,17 +198,56 @@ public class SettingsPanel extends VBox {
     }
 
     /**
-     * Notification Settings - Foundation for US10
-     * This makes sense because notifications are global, not per-workout
+     * Notification Settings - Implements AC 1 (Enable/Disable) and AC 6 (Reminder Time)
      */
     private VBox createNotificationSettingsContent() {
         VBox content = new VBox(10);
         content.setPadding(new Insets(10, 0, 0, 0));
 
-        HBox enableNotificationsBox = createToggleSetting("Enable Notifications", true);
-        HBox reminderTimeBox = createSettingRow("Reminder Time", "30 minutes before", true);
-        HBox soundBox = createToggleSetting("Notification Sound", true);
-        HBox vibrationBox = createToggleSetting("Vibration", true);
+        // AC 1: Enable/Disable Notifications
+        HBox enableNotificationsBox = createToggleSetting(
+                "Enable Workout Reminders",
+                currentUser.isNotificationsEnabled(), // Load current state
+                (ToggleSwitch toggle) -> {
+                    currentUser.setNotificationsEnabled(toggle.isSelected());
+                    saveUser("Notifications enabled state updated."); // AC 5: Setting persists
+                }
+        );
+
+        // AC 6 (partial): Set reminder time
+        // The display value must be dynamically fetched and updated
+        HBox reminderTimeBox = createEditableSettingRow(
+                "Reminder Time Before Workout",
+                String.valueOf(currentUser.getNotificationReminderMinutes()) + " minutes",
+                String.valueOf(currentUser.getNotificationReminderMinutes()),
+                "minutes",
+                (newValue) -> {
+                    try {
+                        int minutes = Integer.parseInt(newValue.trim());
+                        if (minutes >= 5 && minutes <= 120) { // Set reasonable bounds
+                            currentUser.setNotificationReminderMinutes(minutes);
+                            saveUser("Reminder minutes updated to " + minutes); // AC 5: Setting persists
+                        } else {
+                            // Show error message
+                            Alert alert = new Alert(Alert.AlertType.ERROR);
+                            alert.setTitle("Input Error");
+                            alert.setHeaderText(null);
+                            alert.setContentText("Reminder time must be between 5 and 120 minutes.");
+                            alert.showAndWait();
+                        }
+                    } catch (NumberFormatException e) {
+                        Alert alert = new Alert(Alert.AlertType.ERROR);
+                        alert.setTitle("Input Error");
+                        alert.setHeaderText(null);
+                        alert.setContentText("Please enter a valid number for minutes.");
+                        alert.showAndWait();
+                    }
+                }
+        );
+
+
+        HBox soundBox = createToggleSetting("Notification Sound", true, null);
+        HBox vibrationBox = createToggleSetting("Vibration", true, null);
 
         content.getChildren().addAll(enableNotificationsBox, reminderTimeBox, soundBox, vibrationBox);
         return content;
@@ -209,8 +275,8 @@ public class SettingsPanel extends VBox {
         VBox content = new VBox(10);
         content.setPadding(new Insets(10, 0, 0, 0));
 
-        HBox analyticsBox = createToggleSetting("Share Analytics", false);
-        HBox backupBox = createToggleSetting("Auto Backup", true);
+        HBox analyticsBox = createToggleSetting("Share Analytics", false, null);
+        HBox backupBox = createToggleSetting("Auto Backup", true, null);
         HBox exportBox = createActionSetting("Export All Data", "Export");
         HBox resetBox = createActionSetting("Reset All Data", "Reset");
 
@@ -260,6 +326,9 @@ public class SettingsPanel extends VBox {
             arrowLabel.setFont(Font.font("System", FontWeight.BOLD, 16));
             arrowLabel.setTextFill(Color.web("#999"));
             row.getChildren().addAll(nameLabel, spacer, valueLabel, arrowLabel);
+
+            // Placeholder click action (only for non-editable rows)
+            row.setOnMouseClicked(e -> System.out.println("Clicked on " + label));
         } else {
             row.getChildren().addAll(nameLabel, spacer, valueLabel);
         }
@@ -279,9 +348,86 @@ public class SettingsPanel extends VBox {
     }
 
     /**
-     * Toggle Setting - Mobile switch style
+     * Custom row for reminder time setting, allowing direct editing (simulated via dialog)
      */
-    private HBox createToggleSetting(String label, boolean enabled) {
+    private HBox createEditableSettingRow(String label, String displayValue, String initialValue, String unit, java.util.function.Consumer<String> onSave) {
+        HBox row = new HBox();
+        row.setAlignment(Pos.CENTER_LEFT);
+        row.setPadding(new Insets(8, 0, 8, 0));
+
+        Label nameLabel = new Label(label);
+        nameLabel.setFont(Font.font("System", FontWeight.BOLD, 14));
+        nameLabel.setTextFill(Color.web(TEXT_COLOR));
+        nameLabel.setPrefWidth(180);
+
+        Label valueLabel = new Label(displayValue);
+        valueLabel.setFont(Font.font("System", 13));
+        valueLabel.setTextFill(Color.web("#666"));
+
+        // This label will be updated by the dialog callback
+        final Label finalValueLabel = valueLabel;
+
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+
+        Label arrowLabel = new Label("›");
+        arrowLabel.setFont(Font.font("System", FontWeight.BOLD, 16));
+        arrowLabel.setTextFill(Color.web("#999"));
+
+        row.getChildren().addAll(nameLabel, spacer, finalValueLabel, arrowLabel);
+
+        // Click handler to open editing dialog
+        row.setStyle("-fx-cursor: hand;");
+        row.setOnMouseClicked(e -> showEditSettingDialog(label, initialValue, unit, (String newValue) -> {
+            onSave.accept(newValue);
+            // Update the displayed value after successful save
+            finalValueLabel.setText(newValue + " " + unit);
+        }));
+
+        // Mobile touch feedback
+        row.setOnMouseEntered(e ->
+                row.setStyle("-fx-background-color: " + LIGHT_GRAY + "; -fx-cursor: hand; -fx-background-radius: 5;")
+        );
+        row.setOnMouseExited(e ->
+                row.setStyle("-fx-background-color: transparent; -fx-cursor: hand;")
+        );
+
+        return row;
+    }
+
+    /**
+     * Helper to show a generic setting edit dialog (used for reminder time)
+     */
+    private void showEditSettingDialog(String title, String initialValue, String unit, java.util.function.Consumer<String> onSave) {
+        Dialog<String> dialog = new Dialog<>();
+        dialog.setTitle("Edit " + title);
+        dialog.setHeaderText("Set a new value for " + title);
+
+        TextField inputField = new TextField(initialValue);
+        inputField.setPromptText("Enter new value in " + unit);
+
+        Label unitLabel = new Label(unit);
+        HBox content = new HBox(10, inputField, unitLabel);
+        content.setAlignment(Pos.CENTER_LEFT);
+
+        dialog.getDialogPane().setContent(content);
+
+        dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+
+        dialog.setResultConverter(dialogButton -> {
+            if (dialogButton == ButtonType.OK) {
+                return inputField.getText();
+            }
+            return null;
+        });
+
+        dialog.showAndWait().ifPresent(onSave);
+    }
+
+    /**
+     * Toggle Setting - Mobile switch style with action handler.
+     */
+    private HBox createToggleSetting(String label, boolean enabled, java.util.function.Consumer<ToggleSwitch> onToggle) {
         HBox row = new HBox();
         row.setAlignment(Pos.CENTER_LEFT);
         row.setPadding(new Insets(8, 0, 8, 0));
@@ -292,6 +438,11 @@ public class SettingsPanel extends VBox {
         HBox.setHgrow(nameLabel, Priority.ALWAYS);
 
         ToggleSwitch toggle = new ToggleSwitch(enabled);
+
+        // Add action listener
+        if (onToggle != null) {
+            toggle.selectedProperty().addListener((obs, oldVal, newVal) -> onToggle.accept(toggle));
+        }
 
         row.getChildren().addAll(nameLabel, toggle);
         return row;
@@ -347,6 +498,7 @@ public class SettingsPanel extends VBox {
      * Custom Toggle Switch for mobile appearance
      */
     private static class ToggleSwitch extends CheckBox {
+        private static final String SECONDARY_COLOR = "#2196F3";
         public ToggleSwitch(boolean enabled) {
             setSelected(enabled);
             setStyle(

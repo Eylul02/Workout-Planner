@@ -11,21 +11,32 @@ public class User {
 
     private String id;
     private String username;
-    private String password; // Novo campo para autenticação
+    private String password; // Field for authentication
     private LocalDate dateOfBirth;
     private double weight;
     private double height;
     private List<String> fitnessGoals;
+    // --- US10 ADDITIONS ---
+    private boolean notificationsEnabled; // Criteria 1 & 5
+    private int notificationReminderMinutes; // Criteria 2 & 6
+    private boolean notificationSoundEnabled; // Criteria 5 & 6
+    private boolean vibrationEnabled;         // Criteria 5 & 6
+    // ----------------------
 
     /**
-     * Construtor vazio necessário para o Jackson (biblioteca JSON)
+     * Empty constructor required for Jackson (JSON library)
      */
     public User() {
         this.fitnessGoals = new ArrayList<>();
+        // Set default values for new fields
+        this.notificationsEnabled = true;
+        this.notificationReminderMinutes = 30;
+        this.notificationSoundEnabled = true;
+        this.vibrationEnabled = true;
     }
 
     /**
-     * Construtor completo para criar novos utilizadores
+     * Full constructor to create new users
      */
     public User(String id, String username, String password, LocalDate dateOfBirth, double weight, double height, List<String> fitnessGoals) {
         this.id = id;
@@ -35,9 +46,14 @@ public class User {
         this.weight = weight;
         this.height = height;
         this.fitnessGoals = fitnessGoals != null ? new ArrayList<>(fitnessGoals) : new ArrayList<>();
+        // Initialize new fields
+        this.notificationsEnabled = true;
+        this.notificationReminderMinutes = 30;
+        this.notificationSoundEnabled = true;
+        this.vibrationEnabled = true;
     }
 
-    // --- Getters e Setters ---
+    // --- Getters and Setters ---
 
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
@@ -65,7 +81,24 @@ public class User {
         this.fitnessGoals = fitnessGoals;
     }
 
-    // --- Métodos Utilitários ---
+    // --- US10 ADDITIONS Getters/Setters ---
+    public boolean isNotificationsEnabled() { return notificationsEnabled; }
+    public void setNotificationsEnabled(boolean notificationsEnabled) { this.notificationsEnabled = notificationsEnabled; }
+
+    public int getNotificationReminderMinutes() { return notificationReminderMinutes; }
+    public void setNotificationReminderMinutes(int notificationReminderMinutes) {
+        this.notificationReminderMinutes = notificationReminderMinutes;
+    }
+
+    public boolean isNotificationSoundEnabled() { return notificationSoundEnabled; }
+    public void setNotificationSoundEnabled(boolean notificationSoundEnabled) { this.notificationSoundEnabled = notificationSoundEnabled; }
+
+    public boolean isVibrationEnabled() { return vibrationEnabled; }
+    public void setVibrationEnabled(boolean vibrationEnabled) { this.vibrationEnabled = vibrationEnabled; }
+    // ----------------------------------------
+
+
+    // --- Utility Methods ---
 
     public boolean verifyPassword(String inputPassword) {
         if (this.password == null) return false;

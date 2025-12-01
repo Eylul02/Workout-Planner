@@ -1,217 +1,1082 @@
 {
-  "2025-11-01": [
-    {
-      "id": "workout-001",
-      "name": "Upper Body Strength",
-      "description": "Chest and triceps focus",
-      "exercises": [
-        {
-          "id": "we-001",
-          "exerciseId": "ex-bench-press",
-          "sets": 4,
-          "reps": 10,
-          "weight": 80.0,
-          "durationSeconds": 0,
-          "restSeconds": 90,
-          "notes": "Felt strong today",
-          "orderIndex": 0,
-          "completedSets": [
-            {"setNumber": 1, "repsCompleted": 10, "weightUsed": 80.0, "completedAt": "2025-11-01T10:15:00"},
-            {"setNumber": 2, "repsCompleted": 10, "weightUsed": 80.0, "completedAt": "2025-11-01T10:18:00"},
-            {"setNumber": 3, "repsCompleted": 9, "weightUsed": 80.0, "completedAt": "2025-11-01T10:21:00"},
-            {"setNumber": 4, "repsCompleted": 8, "weightUsed": 80.0, "completedAt": "2025-11-01T10:24:00"}
-          ]
-        }
-      ],
-      "scheduledDate": "2025-11-01",
-      "scheduledTime": "10:00:00",
-      "status": "COMPLETED",
-      "completedAt": "2025-11-01T10:40:00",
-      "cancelledAt": null,
-      "estimatedDurationMinutes": 45,
-      "notes": "Great session!",
-      "createdAt": "2025-10-31T20:00:00"
-    }
-  ],
-  "2025-11-03": [
-    {
-      "id": "workout-002",
-      "name": "Cardio Session",
-      "description": "Running workout",
-      "exercises": [],
-      "scheduledDate": "2025-11-03",
-      "scheduledTime": "07:00:00",
-      "status": "COMPLETED",
-      "completedAt": "2025-11-03T07:35:00",
-      "cancelledAt": null,
-      "estimatedDurationMinutes": 30,
-      "notes": "Morning run",
-      "createdAt": "2025-11-02T20:00:00"
-    }
-  ],
-  "2025-11-05": [
-    {
-      "id": "workout-003",
-      "name": "Lower Body Power",
-      "description": "Squats and deadlifts",
-      "exercises": [
-        {
-          "id": "we-004",
-          "exerciseId": "ex-squat",
-          "sets": 3,
-          "reps": 8,
-          "weight": 100.0,
-          "durationSeconds": 0,
-          "restSeconds": 120,
-          "notes": "Heavy day",
-          "orderIndex": 0,
-          "completedSets": [
-            {"setNumber": 1, "repsCompleted": 8, "weightUsed": 100.0, "completedAt": "2025-11-05T18:10:00"},
-            {"setNumber": 2, "repsCompleted": 8, "weightUsed": 100.0, "completedAt": "2025-11-05T18:15:00"},
-            {"setNumber": 3, "repsCompleted": 7, "weightUsed": 100.0, "completedAt": "2025-11-05T18:20:00"}
-          ]
-        }
-      ],
-      "scheduledDate": "2025-11-05",
-      "scheduledTime": "18:00:00",
-      "status": "COMPLETED",
-      "completedAt": "2025-11-05T18:50:00",
-      "cancelledAt": null,
-      "estimatedDurationMinutes": 60,
-      "notes": "Tough but good",
-      "createdAt": "2025-11-04T20:00:00"
-    }
-  ],
-  "2025-11-07": [
-    {
-      "id": "workout-004",
-      "name": "Full Body Circuit",
-      "description": "High intensity circuit training",
-      "exercises": [
-        {
-          "id": "we-005",
-          "exerciseId": "ex-pushups",
-          "sets": 3,
-          "reps": 15,
-          "weight": 0.0,
-          "durationSeconds": 0,
-          "restSeconds": 45,
-          "notes": "Bodyweight",
-          "orderIndex": 0,
-          "completedSets": [
-            {"setNumber": 1, "repsCompleted": 15, "weightUsed": 0.0, "completedAt": "2025-11-07T10:05:00"},
-            {"setNumber": 2, "repsCompleted": 15, "weightUsed": 0.0, "completedAt": "2025-11-07T10:10:00"},
-            {"setNumber": 3, "repsCompleted": 12, "weightUsed": 0.0, "completedAt": "2025-11-07T10:15:00"}
-          ]
-        }
-      ],
-      "scheduledDate": "2025-11-07",
-      "scheduledTime": "10:00:00",
-      "status": "COMPLETED",
-      "completedAt": "2025-11-07T10:45:00",
-      "cancelledAt": null,
-      "estimatedDurationMinutes": 40,
-      "notes": "Good energy today",
-      "createdAt": "2025-11-06T20:00:00"
-    }
-  ],
-  "2025-11-09": [
-    {
-      "id": "workout-005",
-      "name": "Strength Training",
-      "description": "Back and shoulders",
-      "exercises": [
-        {
-          "id": "we-006",
-          "exerciseId": "ex-deadlift",
-          "sets": 4,
-          "reps": 6,
-          "weight": 120.0,
-          "durationSeconds": 0,
-          "restSeconds": 150,
-          "notes": "PR attempt",
-          "orderIndex": 0,
-          "completedSets": [
-            {"setNumber": 1, "repsCompleted": 6, "weightUsed": 120.0, "completedAt": "2025-11-09T15:10:00"},
-            {"setNumber": 2, "repsCompleted": 6, "weightUsed": 120.0, "completedAt": "2025-11-09T15:15:00"},
-            {"setNumber": 3, "repsCompleted": 5, "weightUsed": 120.0, "completedAt": "2025-11-09T15:20:00"},
-            {"setNumber": 4, "repsCompleted": 5, "weightUsed": 120.0, "completedAt": "2025-11-09T15:25:00"}
-          ]
-        }
-      ],
-      "scheduledDate": "2025-11-09",
-      "scheduledTime": "15:00:00",
-      "status": "COMPLETED",
-      "completedAt": "2025-11-09T15:55:00",
-      "cancelledAt": null,
-      "estimatedDurationMinutes": 50,
-      "notes": "New PR!",
-      "createdAt": "2025-11-08T20:00:00"
-    }
-  ],
-  "2025-11-11": [
-    {
-      "id": "workout-006",
-      "name": "Flexibility & Mobility",
-      "description": "Yoga and stretching",
-      "exercises": [],
-      "scheduledDate": "2025-11-11",
-      "scheduledTime": "08:00:00",
-      "status": "COMPLETED",
-      "completedAt": "2025-11-11T08:45:00",
-      "cancelledAt": null,
-      "estimatedDurationMinutes": 45,
-      "notes": "Recovery day",
-      "createdAt": "2025-11-10T20:00:00"
-    }
-  ],
-  "2025-11-13": [
-    {
-      "id": "workout-007",
-      "name": "Strength Training",
-      "description": "Chest and arms",
-      "exercises": [
-        {
-          "id": "we-007",
-          "exerciseId": "ex-dumbbell-press",
-          "sets": 3,
-          "reps": 12,
-          "weight": 30.0,
-          "durationSeconds": 0,
-          "restSeconds": 75,
-          "notes": "Per arm",
-          "orderIndex": 0,
-          "completedSets": [
-            {"setNumber": 1, "repsCompleted": 12, "weightUsed": 30.0, "completedAt": "2025-11-13T17:10:00"},
-            {"setNumber": 2, "repsCompleted": 12, "weightUsed": 30.0, "completedAt": "2025-11-13T17:15:00"},
-            {"setNumber": 3, "repsCompleted": 10, "weightUsed": 30.0, "completedAt": "2025-11-13T17:20:00"}
-          ]
-        }
-      ],
-      "scheduledDate": "2025-11-13",
-      "scheduledTime": "17:00:00",
-      "status": "COMPLETED",
-      "completedAt": "2025-11-13T17:50:00",
-      "cancelledAt": null,
-      "estimatedDurationMinutes": 55,
-      "notes": "Solid workout",
-      "createdAt": "2025-11-12T20:00:00"
-    }
-  ],
-  "2025-11-15": [
-    {
-      "id": "workout-008",
-      "name": "Cardio Interval Training",
-      "description": "HIIT cardio session",
-      "exercises": [],
-      "scheduledDate": "2025-11-15",
-      "scheduledTime": "06:30:00",
-      "status": "COMPLETED",
-      "completedAt": "2025-11-15T07:10:00",
-      "cancelledAt": null,
-      "estimatedDurationMinutes": 35,
-      "notes": "High intensity",
-      "createdAt": "2025-11-14T20:00:00"
-    }
-  ]
+  "2025-11-01" : [ {
+    "id" : "workout-001",
+    "name" : "Upper Body Strength",
+    "description" : "Chest and triceps focus",
+    "exercises" : [ {
+      "id" : "we-001",
+      "exerciseId" : "ex-bench-press",
+      "sets" : 4,
+      "reps" : 10,
+      "weight" : 80.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 90,
+      "notes" : "Felt strong today",
+      "orderIndex" : 0,
+      "completedSets" : [ {
+        "setNumber" : 1,
+        "repsCompleted" : 10,
+        "weightUsed" : 80.0,
+        "completedAt" : "2025-11-01T10:15:00"
+      }, {
+        "setNumber" : 2,
+        "repsCompleted" : 10,
+        "weightUsed" : 80.0,
+        "completedAt" : "2025-11-01T10:18:00"
+      }, {
+        "setNumber" : 3,
+        "repsCompleted" : 9,
+        "weightUsed" : 80.0,
+        "completedAt" : "2025-11-01T10:21:00"
+      }, {
+        "setNumber" : 4,
+        "repsCompleted" : 8,
+        "weightUsed" : 80.0,
+        "completedAt" : "2025-11-01T10:24:00"
+      } ]
+    } ],
+    "scheduledDate" : "2025-11-01",
+    "scheduledTime" : "10:00:00",
+    "status" : "COMPLETED",
+    "completedAt" : "2025-11-01T10:40:00",
+    "cancelledAt" : null,
+    "estimatedDurationMinutes" : 45,
+    "notes" : "Great session!",
+    "createdAt" : "2025-10-31T20:00:00"
+  } ],
+  "2025-11-03" : [ {
+    "id" : "workout-002",
+    "name" : "Cardio Session",
+    "description" : "Running workout",
+    "exercises" : [ ],
+    "scheduledDate" : "2025-11-03",
+    "scheduledTime" : "07:00:00",
+    "status" : "COMPLETED",
+    "completedAt" : "2025-11-03T07:35:00",
+    "cancelledAt" : null,
+    "estimatedDurationMinutes" : 30,
+    "notes" : "Morning run",
+    "createdAt" : "2025-11-02T20:00:00"
+  } ],
+  "2025-11-05" : [ {
+    "id" : "workout-003",
+    "name" : "Lower Body Power",
+    "description" : "Squats and deadlifts",
+    "exercises" : [ {
+      "id" : "we-004",
+      "exerciseId" : "ex-squat",
+      "sets" : 3,
+      "reps" : 8,
+      "weight" : 100.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 120,
+      "notes" : "Heavy day",
+      "orderIndex" : 0,
+      "completedSets" : [ {
+        "setNumber" : 1,
+        "repsCompleted" : 8,
+        "weightUsed" : 100.0,
+        "completedAt" : "2025-11-05T18:10:00"
+      }, {
+        "setNumber" : 2,
+        "repsCompleted" : 8,
+        "weightUsed" : 100.0,
+        "completedAt" : "2025-11-05T18:15:00"
+      }, {
+        "setNumber" : 3,
+        "repsCompleted" : 7,
+        "weightUsed" : 100.0,
+        "completedAt" : "2025-11-05T18:20:00"
+      } ]
+    } ],
+    "scheduledDate" : "2025-11-05",
+    "scheduledTime" : "18:00:00",
+    "status" : "COMPLETED",
+    "completedAt" : "2025-11-05T18:50:00",
+    "cancelledAt" : null,
+    "estimatedDurationMinutes" : 60,
+    "notes" : "Tough but good",
+    "createdAt" : "2025-11-04T20:00:00"
+  } ],
+  "2025-11-07" : [ {
+    "id" : "workout-004",
+    "name" : "Full Body Circuit",
+    "description" : "High intensity circuit training",
+    "exercises" : [ {
+      "id" : "we-005",
+      "exerciseId" : "ex-pushups",
+      "sets" : 3,
+      "reps" : 15,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 45,
+      "notes" : "Bodyweight",
+      "orderIndex" : 0,
+      "completedSets" : [ {
+        "setNumber" : 1,
+        "repsCompleted" : 15,
+        "weightUsed" : 0.0,
+        "completedAt" : "2025-11-07T10:05:00"
+      }, {
+        "setNumber" : 2,
+        "repsCompleted" : 15,
+        "weightUsed" : 0.0,
+        "completedAt" : "2025-11-07T10:10:00"
+      }, {
+        "setNumber" : 3,
+        "repsCompleted" : 12,
+        "weightUsed" : 0.0,
+        "completedAt" : "2025-11-07T10:15:00"
+      } ]
+    } ],
+    "scheduledDate" : "2025-11-07",
+    "scheduledTime" : "10:00:00",
+    "status" : "COMPLETED",
+    "completedAt" : "2025-11-07T10:45:00",
+    "cancelledAt" : null,
+    "estimatedDurationMinutes" : 40,
+    "notes" : "Good energy today",
+    "createdAt" : "2025-11-06T20:00:00"
+  } ],
+  "2025-11-09" : [ {
+    "id" : "workout-005",
+    "name" : "Strength Training",
+    "description" : "Back and shoulders",
+    "exercises" : [ {
+      "id" : "we-006",
+      "exerciseId" : "ex-deadlift",
+      "sets" : 4,
+      "reps" : 6,
+      "weight" : 120.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 150,
+      "notes" : "PR attempt",
+      "orderIndex" : 0,
+      "completedSets" : [ {
+        "setNumber" : 1,
+        "repsCompleted" : 6,
+        "weightUsed" : 120.0,
+        "completedAt" : "2025-11-09T15:10:00"
+      }, {
+        "setNumber" : 2,
+        "repsCompleted" : 6,
+        "weightUsed" : 120.0,
+        "completedAt" : "2025-11-09T15:15:00"
+      }, {
+        "setNumber" : 3,
+        "repsCompleted" : 5,
+        "weightUsed" : 120.0,
+        "completedAt" : "2025-11-09T15:20:00"
+      }, {
+        "setNumber" : 4,
+        "repsCompleted" : 5,
+        "weightUsed" : 120.0,
+        "completedAt" : "2025-11-09T15:25:00"
+      } ]
+    } ],
+    "scheduledDate" : "2025-11-09",
+    "scheduledTime" : "15:00:00",
+    "status" : "COMPLETED",
+    "completedAt" : "2025-11-09T15:55:00",
+    "cancelledAt" : null,
+    "estimatedDurationMinutes" : 50,
+    "notes" : "New PR!",
+    "createdAt" : "2025-11-08T20:00:00"
+  } ],
+  "2025-11-11" : [ {
+    "id" : "workout-006",
+    "name" : "Flexibility & Mobility",
+    "description" : "Yoga and stretching",
+    "exercises" : [ ],
+    "scheduledDate" : "2025-11-11",
+    "scheduledTime" : "08:00:00",
+    "status" : "COMPLETED",
+    "completedAt" : "2025-11-11T08:45:00",
+    "cancelledAt" : null,
+    "estimatedDurationMinutes" : 45,
+    "notes" : "Recovery day",
+    "createdAt" : "2025-11-10T20:00:00"
+  } ],
+  "2025-11-13" : [ {
+    "id" : "workout-007",
+    "name" : "Strength Training",
+    "description" : "Chest and arms",
+    "exercises" : [ {
+      "id" : "we-007",
+      "exerciseId" : "ex-dumbbell-press",
+      "sets" : 3,
+      "reps" : 12,
+      "weight" : 30.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 75,
+      "notes" : "Per arm",
+      "orderIndex" : 0,
+      "completedSets" : [ {
+        "setNumber" : 1,
+        "repsCompleted" : 12,
+        "weightUsed" : 30.0,
+        "completedAt" : "2025-11-13T17:10:00"
+      }, {
+        "setNumber" : 2,
+        "repsCompleted" : 12,
+        "weightUsed" : 30.0,
+        "completedAt" : "2025-11-13T17:15:00"
+      }, {
+        "setNumber" : 3,
+        "repsCompleted" : 10,
+        "weightUsed" : 30.0,
+        "completedAt" : "2025-11-13T17:20:00"
+      } ]
+    } ],
+    "scheduledDate" : "2025-11-13",
+    "scheduledTime" : "17:00:00",
+    "status" : "COMPLETED",
+    "completedAt" : "2025-11-13T17:50:00",
+    "cancelledAt" : null,
+    "estimatedDurationMinutes" : 55,
+    "notes" : "Solid workout",
+    "createdAt" : "2025-11-12T20:00:00"
+  } ],
+  "2025-11-15" : [ {
+    "id" : "workout-008",
+    "name" : "Cardio Interval Training",
+    "description" : "HIIT cardio session",
+    "exercises" : [ ],
+    "scheduledDate" : "2025-11-15",
+    "scheduledTime" : "06:30:00",
+    "status" : "COMPLETED",
+    "completedAt" : "2025-11-15T07:10:00",
+    "cancelledAt" : null,
+    "estimatedDurationMinutes" : 35,
+    "notes" : "High intensity",
+    "createdAt" : "2025-11-14T20:00:00"
+  } ],
+  "2025-12-01" : [ {
+    "id" : "16b1d692-410d-4c3c-9a93-9e105dcdc436",
+    "name" : "Upper Body Push - Week 1",
+    "description" : "Focus on chest, shoulders, and triceps with moderate reps to build endurance.",
+    "exercises" : [ {
+      "id" : "230ec9ea-1710-4314-9576-0972be92cc8c",
+      "exerciseId" : "8d2ec262-cfda-4ecf-b4f8-09d69d5bfe52",
+      "sets" : 3,
+      "reps" : 12,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Keep your core engaged and avoid arching your back.",
+      "orderIndex" : 0,
+      "completedSets" : [ ]
+    }, {
+      "id" : "13496959-c612-499f-8d83-b34dbfdf7821",
+      "exerciseId" : "fa1f0d3a-f5b4-4b58-a61f-df8f93145908",
+      "sets" : 3,
+      "reps" : 12,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Focus on squeezing the chest muscles at the top of the movement.",
+      "orderIndex" : 1,
+      "completedSets" : [ ]
+    }, {
+      "id" : "26995748-43ee-4e81-870c-e8d4eaf30618",
+      "exerciseId" : "ffec2b03-43fc-4949-8da6-3fa90857e47d",
+      "sets" : 3,
+      "reps" : 12,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Keep your elbows close to your body to maximize triceps activation.",
+      "orderIndex" : 2,
+      "completedSets" : [ ]
+    }, {
+      "id" : "a50e0648-34b9-46e7-a0ab-2040b10085bc",
+      "exerciseId" : "90ae5716-3bce-4944-b064-f397473936ea",
+      "sets" : 3,
+      "reps" : 15,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 45,
+      "notes" : "Use a lighter weight and focus on controlled movement.",
+      "orderIndex" : 3,
+      "completedSets" : [ ]
+    }, {
+      "id" : "2a2722bf-dba6-460d-9c3c-9904033509b8",
+      "exerciseId" : "52e23a70-d826-43ae-b535-f7c00d06811a",
+      "sets" : 3,
+      "reps" : 15,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 45,
+      "notes" : "Keep your elbows pointing straight ahead and avoid swinging the weight.",
+      "orderIndex" : 4,
+      "completedSets" : [ ]
+    } ],
+    "scheduledDate" : "2025-12-01",
+    "scheduledTime" : null,
+    "status" : "SCHEDULED",
+    "completedAt" : null,
+    "cancelledAt" : null,
+    "estimatedDurationMinutes" : 45,
+    "notes" : "Maintain good form and control throughout each exercise. Focus on squeezing the targeted muscle group during the concentric phase.",
+    "createdAt" : "2025-12-01T22:12:41.3545515"
+  } ],
+  "2025-12-03" : [ {
+    "id" : "5559ce1e-f032-4f71-9766-1357f30d8215",
+    "name" : "Lower Body - Week 1",
+    "description" : "Focus on quads, hamstrings, and glutes to build strength and endurance.",
+    "exercises" : [ {
+      "id" : "2d526cd7-6b52-4bcc-8e1b-6c7381d20e4c",
+      "exerciseId" : "618b2505-b49d-48db-84ad-497c8c0110ee",
+      "sets" : 3,
+      "reps" : 12,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Maintain a straight back and keep your core engaged.",
+      "orderIndex" : 0,
+      "completedSets" : [ ]
+    }, {
+      "id" : "319004dd-b7f4-4d85-970f-975bb64072cf",
+      "exerciseId" : "d019aac9-f1fd-4cc3-81d3-eeec186f8088",
+      "sets" : 3,
+      "reps" : 15,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Keep your back straight and hinge at your hips.",
+      "orderIndex" : 1,
+      "completedSets" : [ ]
+    }, {
+      "id" : "f0177e0c-61cd-439f-8791-6251d01ec847",
+      "exerciseId" : "1314d0ef-d1c6-4af0-9ab5-e430ef1f4caf",
+      "sets" : 3,
+      "reps" : 10,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Maintain a straight back and controlled movement.",
+      "orderIndex" : 2,
+      "completedSets" : [ ]
+    }, {
+      "id" : "8cd9aac7-fc56-4ee7-a162-6e42cb3abb2c",
+      "exerciseId" : "7a7e4a1c-2e5a-4965-b318-4914803af3f2",
+      "sets" : 3,
+      "reps" : 20,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 45,
+      "notes" : "Focus on squeezing your calf muscles at the top of the movement.",
+      "orderIndex" : 3,
+      "completedSets" : [ ]
+    }, {
+      "id" : "356fd7aa-71a8-437f-a225-b50b9f0f07c2",
+      "exerciseId" : "acf92616-0714-4f64-8a1c-c7f367bf09bc",
+      "sets" : 3,
+      "reps" : 15,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 45,
+      "notes" : "Engage your core and focus on proper form.",
+      "orderIndex" : 4,
+      "completedSets" : [ ]
+    } ],
+    "scheduledDate" : "2025-12-03",
+    "scheduledTime" : null,
+    "status" : "SCHEDULED",
+    "completedAt" : null,
+    "cancelledAt" : null,
+    "estimatedDurationMinutes" : 45,
+    "notes" : "Engage your core throughout each exercise to maintain stability. Maintain good posture and control.",
+    "createdAt" : "2025-12-01T22:12:41.3585537"
+  } ],
+  "2025-12-05" : [ {
+    "id" : "b7f84da0-c183-4e34-a7d3-c090f0bbb62f",
+    "name" : "Full Body - Week 1",
+    "description" : "Engage all major muscle groups with compound exercises to improve overall strength and endurance.",
+    "exercises" : [ {
+      "id" : "b91d7ed7-48bc-4286-8f98-d10348cf0684",
+      "exerciseId" : "6318ef36-cb9d-45a5-933e-74c16ff308a1",
+      "sets" : 3,
+      "reps" : 10,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Keep your body in a straight line from head to heels.",
+      "orderIndex" : 0,
+      "completedSets" : [ ]
+    }, {
+      "id" : "e4dc246d-14d3-498b-a64e-8758056857e7",
+      "exerciseId" : "bc5c94b2-19eb-49ed-a4b0-9129e3fffa4c",
+      "sets" : 3,
+      "reps" : 12,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Keep your back straight and pull with your elbows.",
+      "orderIndex" : 1,
+      "completedSets" : [ ]
+    }, {
+      "id" : "67fe5f02-1af4-4dc3-b523-57e93602c762",
+      "exerciseId" : "b1d6631b-cce8-4b2e-8315-9671768e7f29",
+      "sets" : 3,
+      "reps" : 10,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Engage your core and keep your back straight.",
+      "orderIndex" : 2,
+      "completedSets" : [ ]
+    }, {
+      "id" : "c8e718cc-353f-4b3a-849c-d9b33a310d61",
+      "exerciseId" : "437d1ea7-b9e5-474f-a536-76c7905613f9",
+      "sets" : 3,
+      "reps" : 15,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 45,
+      "notes" : "Keep your back straight and push through your heels.",
+      "orderIndex" : 3,
+      "completedSets" : [ ]
+    }, {
+      "id" : "419e6c69-a3fb-469f-99b9-82cb5136d57b",
+      "exerciseId" : "b68e85d8-5572-4cbd-a719-1e3a68a6a506",
+      "sets" : 3,
+      "reps" : 0,
+      "weight" : 0.0,
+      "durationSeconds" : 30,
+      "restSeconds" : 45,
+      "notes" : "Maintain a straight line from head to heels.",
+      "orderIndex" : 4,
+      "completedSets" : [ ]
+    } ],
+    "scheduledDate" : "2025-12-05",
+    "scheduledTime" : null,
+    "status" : "SCHEDULED",
+    "completedAt" : null,
+    "cancelledAt" : null,
+    "estimatedDurationMinutes" : 45,
+    "notes" : "Focus on compound movements to maximize calorie burn and muscle activation. Maintain good form throughout.",
+    "createdAt" : "2025-12-01T22:12:41.3617152"
+  } ],
+  "2025-12-08" : [ {
+    "id" : "dc581e47-9287-45e8-ad9f-730a033ae7d4",
+    "name" : "Upper Body Push - Week 2",
+    "description" : "Increase the intensity by adding weight or reps to the exercises.",
+    "exercises" : [ {
+      "id" : "c3d27239-fcba-467b-8080-98740bd74036",
+      "exerciseId" : "8d2ec262-cfda-4ecf-b4f8-09d69d5bfe52",
+      "sets" : 3,
+      "reps" : 15,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Maintain good form.",
+      "orderIndex" : 0,
+      "completedSets" : [ ]
+    }, {
+      "id" : "f8a78bfe-cb45-47ae-b10a-de8d63e4679c",
+      "exerciseId" : "fa1f0d3a-f5b4-4b58-a61f-df8f93145908",
+      "sets" : 3,
+      "reps" : 15,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Focus on squeezing chest muscles.",
+      "orderIndex" : 1,
+      "completedSets" : [ ]
+    }, {
+      "id" : "7cf83776-d85e-4aa4-8fb0-ee2fed604ce0",
+      "exerciseId" : "ffec2b03-43fc-4949-8da6-3fa90857e47d",
+      "sets" : 3,
+      "reps" : 15,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Maintain elbow position.",
+      "orderIndex" : 2,
+      "completedSets" : [ ]
+    }, {
+      "id" : "dc67adc8-4a65-4678-ae81-4f88c643fff9",
+      "exerciseId" : "90ae5716-3bce-4944-b064-f397473936ea",
+      "sets" : 3,
+      "reps" : 15,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 45,
+      "notes" : "Controlled movement.",
+      "orderIndex" : 3,
+      "completedSets" : [ ]
+    }, {
+      "id" : "e6fa3405-534f-4053-827d-745157379bb5",
+      "exerciseId" : "52e23a70-d826-43ae-b535-f7c00d06811a",
+      "sets" : 3,
+      "reps" : 15,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 45,
+      "notes" : "Maintain elbow position.",
+      "orderIndex" : 4,
+      "completedSets" : [ ]
+    } ],
+    "scheduledDate" : "2025-12-08",
+    "scheduledTime" : null,
+    "status" : "SCHEDULED",
+    "completedAt" : null,
+    "cancelledAt" : null,
+    "estimatedDurationMinutes" : 45,
+    "notes" : "Continue to prioritize form and control. Focus on feeling the muscles working.",
+    "createdAt" : "2025-12-01T22:12:41.3617152"
+  } ],
+  "2025-12-10" : [ {
+    "id" : "58842396-c4ef-4ce0-b98d-ac9a64e645a7",
+    "name" : "Lower Body - Week 2",
+    "description" : "Increase the weight or reps on the exercises to challenge your muscles.",
+    "exercises" : [ {
+      "id" : "022bb8a3-20e1-431f-ae4f-766db0b7d6e2",
+      "exerciseId" : "618b2505-b49d-48db-84ad-497c8c0110ee",
+      "sets" : 3,
+      "reps" : 10,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Maintain good form.",
+      "orderIndex" : 0,
+      "completedSets" : [ ]
+    }, {
+      "id" : "d2ba544e-f9ec-4ee9-b490-bb914e7f1828",
+      "exerciseId" : "d019aac9-f1fd-4cc3-81d3-eeec186f8088",
+      "sets" : 3,
+      "reps" : 12,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Maintain straight back.",
+      "orderIndex" : 1,
+      "completedSets" : [ ]
+    }, {
+      "id" : "21ef0323-214f-4f99-bea6-57163723b2aa",
+      "exerciseId" : "1314d0ef-d1c6-4af0-9ab5-e430ef1f4caf",
+      "sets" : 3,
+      "reps" : 12,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Controlled movement.",
+      "orderIndex" : 2,
+      "completedSets" : [ ]
+    }, {
+      "id" : "493c19bc-4d9e-4e15-8901-3cd54b7bd958",
+      "exerciseId" : "7a7e4a1c-2e5a-4965-b318-4914803af3f2",
+      "sets" : 3,
+      "reps" : 25,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 45,
+      "notes" : "Squeeze calf muscles.",
+      "orderIndex" : 3,
+      "completedSets" : [ ]
+    }, {
+      "id" : "d476432a-f637-4955-912a-47213657c244",
+      "exerciseId" : "acf92616-0714-4f64-8a1c-c7f367bf09bc",
+      "sets" : 3,
+      "reps" : 20,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 45,
+      "notes" : "Engage core and focus on proper form.",
+      "orderIndex" : 4,
+      "completedSets" : [ ]
+    } ],
+    "scheduledDate" : "2025-12-10",
+    "scheduledTime" : null,
+    "status" : "SCHEDULED",
+    "completedAt" : null,
+    "cancelledAt" : null,
+    "estimatedDurationMinutes" : 45,
+    "notes" : "Focus on proper form before adding weight. Listen to your body and adjust accordingly.",
+    "createdAt" : "2025-12-01T22:12:41.3627151"
+  } ],
+  "2025-12-12" : [ {
+    "id" : "7d31baf0-a449-460c-9c6a-5e19486c0446",
+    "name" : "Full Body - Week 2",
+    "description" : "Increase the reps or sets, or choose a more challenging variation of each exercise.",
+    "exercises" : [ {
+      "id" : "b9a7eb68-851d-4e07-a360-302f4f5b5678",
+      "exerciseId" : "6318ef36-cb9d-45a5-933e-74c16ff308a1",
+      "sets" : 3,
+      "reps" : 12,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Keep body in a straight line.",
+      "orderIndex" : 0,
+      "completedSets" : [ ]
+    }, {
+      "id" : "1f0b0848-0ccc-47a1-adc0-a3f9a8b67ddb",
+      "exerciseId" : "bc5c94b2-19eb-49ed-a4b0-9129e3fffa4c",
+      "sets" : 3,
+      "reps" : 15,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Keep back straight.",
+      "orderIndex" : 1,
+      "completedSets" : [ ]
+    }, {
+      "id" : "f37a5d3e-7ddd-41c5-aee2-5b2f35410ba3",
+      "exerciseId" : "b1d6631b-cce8-4b2e-8315-9671768e7f29",
+      "sets" : 3,
+      "reps" : 12,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Engage core and keep back straight.",
+      "orderIndex" : 2,
+      "completedSets" : [ ]
+    }, {
+      "id" : "eac3d3af-17a2-401f-9e42-c9e7f6afc8f8",
+      "exerciseId" : "437d1ea7-b9e5-474f-a536-76c7905613f9",
+      "sets" : 3,
+      "reps" : 20,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 45,
+      "notes" : "Keep back straight and push through heels.",
+      "orderIndex" : 3,
+      "completedSets" : [ ]
+    }, {
+      "id" : "c29057ff-8618-48d2-a103-638955e7376f",
+      "exerciseId" : "b68e85d8-5572-4cbd-a719-1e3a68a6a506",
+      "sets" : 3,
+      "reps" : 0,
+      "weight" : 0.0,
+      "durationSeconds" : 45,
+      "restSeconds" : 45,
+      "notes" : "Maintain a straight line from head to heels.",
+      "orderIndex" : 4,
+      "completedSets" : [ ]
+    } ],
+    "scheduledDate" : "2025-12-12",
+    "scheduledTime" : null,
+    "status" : "SCHEDULED",
+    "completedAt" : null,
+    "cancelledAt" : null,
+    "estimatedDurationMinutes" : 45,
+    "notes" : "Listen to your body and ensure you are recovering properly between sets. Stay hydrated.",
+    "createdAt" : "2025-12-01T22:12:41.3627151"
+  } ],
+  "2025-12-15" : [ {
+    "id" : "682e69f5-ce2c-4aa6-8b88-911f90592736",
+    "name" : "Upper Body Push - Week 3",
+    "description" : "Further increase the intensity by adding more weight or resistance.",
+    "exercises" : [ {
+      "id" : "bbf5f8a4-766c-47e7-b9f1-c82aa3efe232",
+      "exerciseId" : "8d2ec262-cfda-4ecf-b4f8-09d69d5bfe52",
+      "sets" : 4,
+      "reps" : 12,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Maintain good form.",
+      "orderIndex" : 0,
+      "completedSets" : [ ]
+    }, {
+      "id" : "ff103bbd-118c-4742-8b7e-d8d1112fcc83",
+      "exerciseId" : "fa1f0d3a-f5b4-4b58-a61f-df8f93145908",
+      "sets" : 4,
+      "reps" : 12,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Focus on squeezing chest muscles.",
+      "orderIndex" : 1,
+      "completedSets" : [ ]
+    }, {
+      "id" : "1ad4daa9-75bf-42bb-b848-450fe1c4cf67",
+      "exerciseId" : "ffec2b03-43fc-4949-8da6-3fa90857e47d",
+      "sets" : 4,
+      "reps" : 12,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Maintain elbow position.",
+      "orderIndex" : 2,
+      "completedSets" : [ ]
+    }, {
+      "id" : "1105ed71-4fab-41d7-985e-0b082daefb34",
+      "exerciseId" : "90ae5716-3bce-4944-b064-f397473936ea",
+      "sets" : 4,
+      "reps" : 15,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 45,
+      "notes" : "Controlled movement.",
+      "orderIndex" : 3,
+      "completedSets" : [ ]
+    }, {
+      "id" : "68e918e4-4215-461e-abd3-f1408bb17549",
+      "exerciseId" : "52e23a70-d826-43ae-b535-f7c00d06811a",
+      "sets" : 4,
+      "reps" : 15,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 45,
+      "notes" : "Maintain elbow position.",
+      "orderIndex" : 4,
+      "completedSets" : [ ]
+    } ],
+    "scheduledDate" : "2025-12-15",
+    "scheduledTime" : null,
+    "status" : "SCHEDULED",
+    "completedAt" : null,
+    "cancelledAt" : null,
+    "estimatedDurationMinutes" : 45,
+    "notes" : "Focus on controlled movements and maintaining good form throughout.",
+    "createdAt" : "2025-12-01T22:12:41.3627151"
+  } ],
+  "2025-12-17" : [ {
+    "id" : "7dd09f2a-1e0c-4029-967e-1170c0ade984",
+    "name" : "Lower Body - Week 3",
+    "description" : "Increase the weight and focus on explosive movements during the exercises.",
+    "exercises" : [ {
+      "id" : "8deead5d-1a8a-418e-a550-1ade6619dc04",
+      "exerciseId" : "618b2505-b49d-48db-84ad-497c8c0110ee",
+      "sets" : 4,
+      "reps" : 8,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Maintain good form.",
+      "orderIndex" : 0,
+      "completedSets" : [ ]
+    }, {
+      "id" : "adb882ea-00cb-44fd-b000-d24bf2ef35ea",
+      "exerciseId" : "d019aac9-f1fd-4cc3-81d3-eeec186f8088",
+      "sets" : 4,
+      "reps" : 10,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Maintain straight back.",
+      "orderIndex" : 1,
+      "completedSets" : [ ]
+    }, {
+      "id" : "68742552-c618-4ae3-ad6d-4d289ae4d83d",
+      "exerciseId" : "1314d0ef-d1c6-4af0-9ab5-e430ef1f4caf",
+      "sets" : 4,
+      "reps" : 10,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Controlled movement.",
+      "orderIndex" : 2,
+      "completedSets" : [ ]
+    }, {
+      "id" : "092e1e07-2d3e-41cd-be7c-e8787e8d140d",
+      "exerciseId" : "7a7e4a1c-2e5a-4965-b318-4914803af3f2",
+      "sets" : 4,
+      "reps" : 20,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 45,
+      "notes" : "Squeeze calf muscles.",
+      "orderIndex" : 3,
+      "completedSets" : [ ]
+    }, {
+      "id" : "08504e4a-5669-4fee-a381-1dac0a19410a",
+      "exerciseId" : "acf92616-0714-4f64-8a1c-c7f367bf09bc",
+      "sets" : 4,
+      "reps" : 15,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 45,
+      "notes" : "Engage core and focus on proper form.",
+      "orderIndex" : 4,
+      "completedSets" : [ ]
+    } ],
+    "scheduledDate" : "2025-12-17",
+    "scheduledTime" : null,
+    "status" : "SCHEDULED",
+    "completedAt" : null,
+    "cancelledAt" : null,
+    "estimatedDurationMinutes" : 45,
+    "notes" : "Proper warm-up is crucial. Don't sacrifice form for weight.",
+    "createdAt" : "2025-12-01T22:12:41.3627151"
+  } ],
+  "2025-12-19" : [ {
+    "id" : "1aa07e5a-1c56-4985-b526-2d579671ac4e",
+    "name" : "Full Body - Week 3",
+    "description" : "Challenge your body further by increasing sets or reps and focusing on explosive movements.",
+    "exercises" : [ {
+      "id" : "e3c5d5d7-5ca5-4fc2-bfa5-eeb7c442d3fd",
+      "exerciseId" : "6318ef36-cb9d-45a5-933e-74c16ff308a1",
+      "sets" : 4,
+      "reps" : 10,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Keep body in a straight line.",
+      "orderIndex" : 0,
+      "completedSets" : [ ]
+    }, {
+      "id" : "6aa5c866-29f3-4bde-8311-7cf16e12832d",
+      "exerciseId" : "bc5c94b2-19eb-49ed-a4b0-9129e3fffa4c",
+      "sets" : 4,
+      "reps" : 12,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Keep back straight.",
+      "orderIndex" : 1,
+      "completedSets" : [ ]
+    }, {
+      "id" : "4513c8a9-af5b-46dc-869c-c15d0aafce50",
+      "exerciseId" : "b1d6631b-cce8-4b2e-8315-9671768e7f29",
+      "sets" : 4,
+      "reps" : 10,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Engage core and keep back straight.",
+      "orderIndex" : 2,
+      "completedSets" : [ ]
+    }, {
+      "id" : "0613f2eb-587a-4ce0-98c6-6d007aeb714d",
+      "exerciseId" : "437d1ea7-b9e5-474f-a536-76c7905613f9",
+      "sets" : 4,
+      "reps" : 15,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 45,
+      "notes" : "Keep back straight and push through heels.",
+      "orderIndex" : 3,
+      "completedSets" : [ ]
+    }, {
+      "id" : "57e2dccd-77ec-4a53-8b93-3099490a80eb",
+      "exerciseId" : "b68e85d8-5572-4cbd-a719-1e3a68a6a506",
+      "sets" : 4,
+      "reps" : 0,
+      "weight" : 0.0,
+      "durationSeconds" : 40,
+      "restSeconds" : 45,
+      "notes" : "Maintain a straight line from head to heels.",
+      "orderIndex" : 4,
+      "completedSets" : [ ]
+    } ],
+    "scheduledDate" : "2025-12-19",
+    "scheduledTime" : null,
+    "status" : "SCHEDULED",
+    "completedAt" : null,
+    "cancelledAt" : null,
+    "estimatedDurationMinutes" : 45,
+    "notes" : "Cool down and stretch after each workout to aid in muscle recovery.",
+    "createdAt" : "2025-12-01T22:12:41.3637108"
+  } ],
+  "2025-12-22" : [ {
+    "id" : "bbf23a3f-e4aa-4312-ae0a-9d16c22bc980",
+    "name" : "Upper Body Push - Week 4",
+    "description" : "Final push with maximum weight while maintaining good form.",
+    "exercises" : [ {
+      "id" : "10ab942c-bd23-43d9-a57c-f0709def993a",
+      "exerciseId" : "8d2ec262-cfda-4ecf-b4f8-09d69d5bfe52",
+      "sets" : 4,
+      "reps" : 10,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Maintain good form.",
+      "orderIndex" : 0,
+      "completedSets" : [ ]
+    }, {
+      "id" : "fb9143a6-7fb1-4fb0-944a-6a11d6eeeb20",
+      "exerciseId" : "fa1f0d3a-f5b4-4b58-a61f-df8f93145908",
+      "sets" : 4,
+      "reps" : 10,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Focus on squeezing chest muscles.",
+      "orderIndex" : 1,
+      "completedSets" : [ ]
+    }, {
+      "id" : "84424d33-f433-4180-bd0c-a157c951def8",
+      "exerciseId" : "ffec2b03-43fc-4949-8da6-3fa90857e47d",
+      "sets" : 4,
+      "reps" : 10,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Maintain elbow position.",
+      "orderIndex" : 2,
+      "completedSets" : [ ]
+    }, {
+      "id" : "5c54798e-fe8e-458b-ac7b-8cc7cf8b60fc",
+      "exerciseId" : "90ae5716-3bce-4944-b064-f397473936ea",
+      "sets" : 4,
+      "reps" : 12,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 45,
+      "notes" : "Controlled movement.",
+      "orderIndex" : 3,
+      "completedSets" : [ ]
+    }, {
+      "id" : "8503f4a9-e098-48d1-9bda-b70c758eed24",
+      "exerciseId" : "52e23a70-d826-43ae-b535-f7c00d06811a",
+      "sets" : 4,
+      "reps" : 12,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 45,
+      "notes" : "Maintain elbow position.",
+      "orderIndex" : 4,
+      "completedSets" : [ ]
+    } ],
+    "scheduledDate" : "2025-12-22",
+    "scheduledTime" : null,
+    "status" : "SCHEDULED",
+    "completedAt" : null,
+    "cancelledAt" : null,
+    "estimatedDurationMinutes" : 45,
+    "notes" : "Listen to your body. If you feel any pain, stop and adjust the weight or reps.",
+    "createdAt" : "2025-12-01T22:12:41.3637108"
+  } ],
+  "2025-12-24" : [ {
+    "id" : "b6a7897f-d48c-4366-8854-9f8cf97bd951",
+    "name" : "Lower Body - Week 4",
+    "description" : "Maximize your effort by pushing your limits in the final week.",
+    "exercises" : [ {
+      "id" : "65c3592d-f0ce-4072-83dd-b97e94b296de",
+      "exerciseId" : "618b2505-b49d-48db-84ad-497c8c0110ee",
+      "sets" : 4,
+      "reps" : 6,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Maintain good form.",
+      "orderIndex" : 0,
+      "completedSets" : [ ]
+    }, {
+      "id" : "c7b0726d-1e85-4cd3-904e-6394ac89b170",
+      "exerciseId" : "d019aac9-f1fd-4cc3-81d3-eeec186f8088",
+      "sets" : 4,
+      "reps" : 8,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Maintain straight back.",
+      "orderIndex" : 1,
+      "completedSets" : [ ]
+    }, {
+      "id" : "7af3cf90-733d-4b2e-8e2c-ebf1cc7bc46b",
+      "exerciseId" : "1314d0ef-d1c6-4af0-9ab5-e430ef1f4caf",
+      "sets" : 4,
+      "reps" : 8,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Controlled movement.",
+      "orderIndex" : 2,
+      "completedSets" : [ ]
+    }, {
+      "id" : "7d33d9a3-e25d-4894-9f65-18de225067d2",
+      "exerciseId" : "7a7e4a1c-2e5a-4965-b318-4914803af3f2",
+      "sets" : 4,
+      "reps" : 15,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 45,
+      "notes" : "Squeeze calf muscles.",
+      "orderIndex" : 3,
+      "completedSets" : [ ]
+    }, {
+      "id" : "95ef5e8e-78b0-4b0d-82d1-f3f6e27e5815",
+      "exerciseId" : "acf92616-0714-4f64-8a1c-c7f367bf09bc",
+      "sets" : 4,
+      "reps" : 12,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 45,
+      "notes" : "Engage core and focus on proper form.",
+      "orderIndex" : 4,
+      "completedSets" : [ ]
+    } ],
+    "scheduledDate" : "2025-12-24",
+    "scheduledTime" : null,
+    "status" : "SCHEDULED",
+    "completedAt" : null,
+    "cancelledAt" : null,
+    "estimatedDurationMinutes" : 45,
+    "notes" : "Ensure proper form and hydration to prevent injury.",
+    "createdAt" : "2025-12-01T22:12:41.3637108"
+  } ],
+  "2025-12-26" : [ {
+    "id" : "9f513f9b-7391-4da5-b141-9f9d649cdf24",
+    "name" : "Full Body - Week 4",
+    "description" : "Final push with maximum intensity.",
+    "exercises" : [ {
+      "id" : "e7b6ab6c-c696-4fa1-abbd-7fed0905ef4c",
+      "exerciseId" : "6318ef36-cb9d-45a5-933e-74c16ff308a1",
+      "sets" : 4,
+      "reps" : 8,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Keep body in a straight line.",
+      "orderIndex" : 0,
+      "completedSets" : [ ]
+    }, {
+      "id" : "53eea00f-0e35-4b04-a142-73bd5f6d2d5d",
+      "exerciseId" : "bc5c94b2-19eb-49ed-a4b0-9129e3fffa4c",
+      "sets" : 4,
+      "reps" : 10,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Keep back straight.",
+      "orderIndex" : 1,
+      "completedSets" : [ ]
+    }, {
+      "id" : "8823b8f6-85c6-4cd9-9d06-0ffca7dc4e59",
+      "exerciseId" : "b1d6631b-cce8-4b2e-8315-9671768e7f29",
+      "sets" : 4,
+      "reps" : 8,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Engage core and keep back straight.",
+      "orderIndex" : 2,
+      "completedSets" : [ ]
+    }, {
+      "id" : "1849a7c9-66f2-4dcd-adb1-2ca9c15e7c3c",
+      "exerciseId" : "437d1ea7-b9e5-474f-a536-76c7905613f9",
+      "sets" : 4,
+      "reps" : 12,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 45,
+      "notes" : "Keep back straight and push through heels.",
+      "orderIndex" : 3,
+      "completedSets" : [ ]
+    }, {
+      "id" : "bd6aa373-9124-47ae-8d8b-159779df5ee8",
+      "exerciseId" : "b68e85d8-5572-4cbd-a719-1e3a68a6a506",
+      "sets" : 4,
+      "reps" : 0,
+      "weight" : 0.0,
+      "durationSeconds" : 35,
+      "restSeconds" : 45,
+      "notes" : "Maintain a straight line from head to heels.",
+      "orderIndex" : 4,
+      "completedSets" : [ ]
+    } ],
+    "scheduledDate" : "2025-12-26",
+    "scheduledTime" : null,
+    "status" : "SCHEDULED",
+    "completedAt" : null,
+    "cancelledAt" : null,
+    "estimatedDurationMinutes" : 45,
+    "notes" : "Rest and recovery are crucial after this week.",
+    "createdAt" : "2025-12-01T22:12:41.3637108"
+  } ]
 }

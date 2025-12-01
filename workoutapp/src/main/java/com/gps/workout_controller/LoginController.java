@@ -12,6 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.Collectors; // Added for saveUser method
 
 public class LoginController {
 
@@ -55,6 +56,22 @@ public class LoginController {
      */
     private void saveUsers(List<User> users) throws IOException {
         mapper.writerWithDefaultPrettyPrinter().writeValue(new File(USERS_FILE), users);
+    }
+
+    /**
+     * Updates an existing user's data in the users.json file.
+     * Used for saving settings (US10).
+     */
+    public void saveUser(User userToSave) throws IOException {
+        List<User> users = loadUsers();
+
+        // Remove the old version of the user and add the new one
+        users = users.stream()
+                .filter(u -> !u.getId().equals(userToSave.getId()))
+                .collect(Collectors.toList());
+
+        users.add(userToSave);
+        saveUsers(users);
     }
 
     /**
