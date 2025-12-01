@@ -19,7 +19,6 @@ import java.time.format.DateTimeFormatter;
 public class NotificationService {
 
     private final WorkoutCalendar workoutCalendar;
-    // User is needed to read notification preferences
     private User currentUser;
 
     public NotificationService(WorkoutCalendar workoutCalendar) {
@@ -32,8 +31,7 @@ public class NotificationService {
 
     /**
      * Checks for upcoming workouts and "sends" notifications if the current time
-     * is within the reminder window.
-     * This method is designed to be run periodically or upon app launch (Criteria 5).
+     * is within the reminder window. (Criteria 5).
      */
     public void checkAndTriggerNotifications() {
         if (currentUser == null || !currentUser.isNotificationsEnabled()) {
