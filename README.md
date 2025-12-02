@@ -2,45 +2,45 @@
 
 ## Contents
 
-- [1. Team](#team)
-- [2. Vision and Scope](#vision-and-scope)
-    - [2.1 Problem Statement](#problem-statement)
+- [Team](#team)
+- [Vision and Scope](#vision-and-scope)
+    - [Problem Statement](#problem-statement)
         - [Project Background](#project-background)
         - [Stakeholders](#stakeholders)
         - [Users](#users)
-    - [2.2 Vision and Scope of the solution](#vision-and-scope-of-the-solution)
+    - [Vision and Scope of the solution](#vision-and-scope-of-the-solution)
         - [Vision Statement](#vision-statement)
         - [List of Features](#list-of-features)
         - [Features that will not be developed](#features-that-will-not-be-developed)
         - [Assumptions](#assumptions)
-- [3. Requirements](#requirements)
-    - [3.1 Use Cases](#use-cases)
-    - [3.2 Mockups](#mockups)
-- [4. Definition of Done](#dod)
-- [5. Architecture and Design](#architecture-and-design)
+- [Requirements](#requirements)
+    - [Use Cases](#use-cases)
+    - [Mockups](#mockups)
+- [Definition of Done](#dod)
+- [Architecture and Design](#architecture-and-design)
     - [Domain Model](#domain-model)
     - [Sequence Diagram](#sequence-diagram)
-- [7. Pre-Game](#pre-game)
-    - [7.1 Sprint 0](#sprint-0)
-- [8. Release Plan](#8-release-plan)
-  - [8.1 Release 1](#81-release-1)
-  - [8.2 Release 2](#82-release-2)
-- [9. Increments](#9-increments)
-  - [9.1 Sprint 1](#91-sprint-1)
-  - [9.2 Sprint 2](#92-sprint-2)
-  - [9.3 Sprint 3](#93-sprint-3)
-  - [9.4 Sprint 4](#94-sprint-4)
-
+- [Pre-Game](#pre-game)
+    - [Sprint 0](#sprint-0)
+- [Release Plan](#release-plan)
+  - [Release 1](#release-1)
+  - [ Release 2](#release-2)
+- [Increments](#increments)
+  - [Sprint 1](#sprint-1)
+  - [Sprint 2](#sprint-2)
+  - [Sprint 3](#sprint-3)
+  - [Sprint 4](#sprint-4)
 
 ## Team
 
 | Name | Email |
 |------|------------|
-| Eylül Ates | a2025114252@isec.pt |
-| Eduardo Jesus | a2023112187@isec.pt |
+| Eylül Ateş | a2025114252@isec.pt |
 | José Tôco | a2023141186@isec.pt |
 | David Santos | a2022135712@isec.pt |
 | Duarte Góis | a2022136610@isec.pt |
+
+***
 
 ## Vision and Scope
 
@@ -91,13 +91,16 @@ Additionally, the application should feature informative graphs to help the user
  - Users are motivated to track their workouts consistently
  - Users will provide accurate personal information for personalized recommendations
 
-## 3. Requirements
+***
 
-### 3.1 Use Cases
+## Requirements
+
+### Use Cases
 ![Use Case Diagram](img/usecase.jpg)
 
+***
 
-## 4. Definition of done
+## Definition of done
 
 In order to complete a User Story:
 1. All tasks done:
@@ -108,7 +111,6 @@ In order to complete a User Story:
 3. Accepted by the QA
 4. Code merged to main
 
-
 ### Mockups
 ![Mockup 1](img/mockup.jpeg)
 ![Mockup 2](img/mockup1.jpeg)
@@ -116,95 +118,165 @@ In order to complete a User Story:
 ![Mockup 4](img/mockup3.jpeg)
 ![Mockup 5](img/mockup4.jpeg)
 
-## 5. Architecture and Design
+***
+
+## Architecture and Design
 
 ### Domain Model
 ![Domain Model](img/domainDiagram.jpg)
 
-### 4. Sequence Diagram
+### Sequence Diagram
 
 An example sequence diagram for one of the use cases mentioned in the use case diagram.
 
 ![Create Workout](img/sequenceDiagram.png)
 
-## 7. Pre-Game
+***
+
+## Pre-Game
 
 ### Sprint 0 Plan
 - **Goal:** Setup the project foundation to start delivering value from Sprint 1
-- Dates: from 07/Oct to 22/Oct, 2 weeks
+- Dates: from 07/Oct to 20/Oct, 2 weeks
+- Roles:
+  - Product Owner: Eduardo Jesus
+  - Scrum Master: Duarte Gois​
+  - QA Engineer: José Tôco
+  - Developers: David Santos / Eylül Ateş
+
 - Sprint 0 Backlog:
-    - Task1 - Define SCRUM roles for sprint 0/1
-    - Task2 - Consolidate Architecture and Design
-    - Task3 - Write a couple of working prototypes for the intended app
-    - Task4 - Write User Stories
-    - Task5 - Write DoD
-    - Task6 - Plan Sprint 1
+  - [Task1 - Define SCRUM roles for sprint 0/1](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/3 "Define SCRUM roles for sprint 0/1")
+  - [Task2 - Consolidate Architecture and Design](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/4 "Consolidate Architecture and Design")
+  - [Task3 - Write a couple of working prototypes for the intended app](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/5 "Write a couple of working prototypes for the intended app")
+  - [Task4 - Write User Stories](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/16 "Write User Stories")
+  - [Task5 - Write DoD](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/9 "Write DoD")
+  - [Task6 - Plan Sprint 1](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/10 "Plan Sprint 1")
 
-## 8. Release Plan
+***
 
-### 8.1 Release 1
+## Release Plan
+
+### Release 1
 - **Goal**: MVP 
 - Date: 03/Nov
 - Release: V1.0
 
 
-### 8.2 Release 2
+### Release 2
 - **Goal**: Final Release
 - Date: 22/Dec
 - Release: V2.0
 
-## 9. Increments
-
-    ### 9.1 Sprint 1
-    ##### Sprint Plan
-
-    - Goal: Implement data model
-    - Dates: from 20/Oct to 03/Nov, 2 weeks
-    - Team capacity = 40 hours (2 Weeks * 5 Team Elements * 4 Hours/Week)
-    - Roles:
-      - Product Owner: José Tôco
-      - Scrum Master: Eduardo Jesus
-      - QA Engineer: David Santos
-
-    - To do: 
-     
-    - Story Points: 
-    - Analysis: 
-    - Sprint plan: 
-    
-    ### 9.2 Sprint 2
-    ##### Sprint Plan
-
-    - Goal: MVP Release
-    - Dates: from 04/nov to 17/nov, 2 weeks
-    - Team capacity = 40 hours (2 Weeks * 5 Team Elements * 4 Hours/Week)
-    - Roles:
-      - Product Owner: 
-      - Scrum Master: 
-      - QA Engineer: 
-
-    - To do: 
-         
-    - Story Points: 
-    - Analysis: 
-    - Sprint plan: 
-    
-    ### 9.3 Sprint 3
-    ##### Sprint Plan
-
-    - Goal: Unit Testing, Risk Plan
-    - Dates: from 17/nov to 01/Dec, 2 weeks
-    - Team capacity = 40 hours (2 Weeks * 5 Team Elements * 4 Hours/Week)
-    - Roles:
-      - Product Owner: 
-      - Scrum Master: 
-      - QA Engineer: 
-
-    - To do: 
-         
-    - Story Points: 
-    - Analysis: 
-    - Sprint plan: 
-    
 ***
 
+## Increments
+
+### Sprint 1
+
+##### Sprint Plan
+
+- Goal: Implement data model
+- Dates: from 20/Oct to 03/Nov, 2 weeks
+- Team capacity = 40 hours (2 Weeks * 5 Team Elements * 4 Hours/Week)
+- Roles:
+  - Product Owner: José Tôco
+  - Scrum Master: Eduardo Jesus
+  - QA Engineer: David Santos
+  - Developers: Eylül Ateş / Duarte Gois
+
+- Sprint 1 Backlog:
+  - [US02 - Add exercise to library](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/26 "Add exercise to library")
+  - [Task 8 - Implement data model](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/37 "Implement data model")
+  - [Task 12 - Fix Product Backlog](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/42 "Fix Product Backlog")
+  - [Task 14 - View - Exercise Library](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/48 "View - Exercise Library")
+  
+- Story Points: 
+- Analysis: 
+
+### Sprint 2
+
+##### Sprint Plan
+
+- Goal: MVP Release
+- Dates: from 03/nov to 17/nov, 2 weeks
+- Team capacity = 40 hours (2 Weeks * 5 Team Elements * 4 Hours/Week)
+- Roles:
+  - Product Owner: David Santos
+  - Scrum Master: José Tôco​
+  - QA Engineer: Eduardo Jesus​
+  - Developers: Eylül Ateş / Duarte Gois
+
+- Sprint 2 Backlog: 
+  - [US01 - Add new workout](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/24 "Add new workout")
+  - [US03 - Mark workout as complete](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/27 "Mark workout as complete")
+  - [US05 - View workout history/calendar](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/29 "View workout history/calendar")
+  - [US06 - LLM API Request](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/30 "LLM API Request")
+  - [US14 - View progress](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/25 "View progress")
+  - [Task 13 - View - Workout Calendar](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/49 "View - Workout Calendar")
+  - [Task 16 - View - Display Statistics](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/50 "TView - Display Statistics")
+  - [Task 20 - AI Plan not added to Workout Calendar](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/52 "AI Plan not added to Workout Calendar")
+  - [Task 21 - Remove multiple threads working at the same time](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/53 "Remove multiple threads working at the same time")
+  - [Task 22 - View - navigation on the calendar](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/54 "View - navigation on the calendar")
+  - [Task 23 - Get a better prompt, to avoid crashes](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/55 "Get a better prompt, to avoid crashes")
+  - [Task 24 - Turn time exercises in seconds and not reps]( "Turn time exercises in seconds and not reps")
+      
+- Story Points: 
+- Analysis: 
+
+### Sprint 3
+
+##### Sprint Plan
+
+- Goal: Unit Testing, Risk Plan
+- Dates: from 17/nov to 01/Dec, 2 weeks
+- Team capacity = 40 hours (2 Weeks * 5 Team Elements * 4 Hours/Week)
+- Roles:
+  - Product Owner: Duarte Gois
+  - Scrum Master: David Santos
+  - QA Engineer: Eylül Ateş
+  - Developers: José Tôco​ / Eduardo Jesus​
+
+- Sprint 3 Backlog: 
+  - [US08 - Set goals](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/32 "Set goals")
+  - [US09 - Cancel a workout](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/33 "Cancel a workout")
+  - [US10 - Notifications of upcoming workouts](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/34 "Notifications of upcoming workouts")
+  - [US13 - Multiple User Support](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/58 "Multiple User Support")
+  - [Task 25 - Create a user login/regitration](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/59 "Create a user login/regitration")
+  - [Task 26 - Fix Calendar Date Picker Localization](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/60 "Fix Calendar Date Picker Localization")
+  - [Task 27 - Fix Application UI Blocking Behavior](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/61 "Fix Application UI Blocking Behavior")
+  - [Task 28 - Update Application Startup Flow, create "Home" Page](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/62 "Update Application Startup Flow, create Home page")
+  - [Task 29 - Add Alphabetical Sorting to Exercise Library](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/63 "Add Alphabetical Sorting to Exercise Library")
+  - [Task 30 - Implement Exercise Deletion with Confirmation](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/64 "Implement Exercise Deletion with Confirmation")
+  - [Task 31 - Create Settings Page Skeleton](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/65 "Create Settings Page Skeleton")
+  - [Task 33 - Unit Testing](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/67 "Unit Testing")
+  - [Task 34 - Develop Risk Plan](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/68 "Develop Risk Plan")
+  - [Task 37 - Update ReadMe](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/71 "Update ReadMe")
+      
+- Story Points: 
+- Analysis: 
+
+### Sprint 3
+
+##### Sprint Plan
+
+- Goal: Empower users to visualize their fitness evolution with advanced analytics and exercise charts, while granting full control over their personal profile, app settings, and data privacy.
+- Dates: from 01/nov to 15/Dec, 2 weeks
+- Team capacity = 32 hours (2 Weeks * 4 Team Elements * 4 Hours/Week)
+- Roles:
+  - Product Owner: José Tôco
+  - Scrum Master: Eylül Ateş
+  - QA Engineer: Duarte Gois
+  - Developers: ​​David Santos
+
+- Sprint 4 Backlog: 
+  - [US07 - Edit previously logged workout](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/31 "Edit previously logged workout")
+  - [US11 - Mark exercises as favorite](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/35 "Mark exercises as favorite")
+  - [US12 - Add notes to completed workout](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/36 "Add notes to completed workout")
+  - [US15 - Sophisticated Progress Tracking](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/57 "Sophisticated Progress Tracking")
+  - [US16 - User Profile Management (Backend Integration)](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/72 "User Profile Management (Backend Integration)")
+  - [US17 - Data Management & Privacy (Delete Account)](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/74 "Data Management & Privacy (Delete Account)")
+  - [Task 32 - Improve Application Responsiveness and Calendar Layout](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/66 "Improve Application Responsiveness and Calendar Layout")
+  - [Task 33 - Implement Settings Persistence](https://gitlab.com/gps2526_g15/gps-2526-assignment/-/issues/73 "Implement Settings Persistence")
+      
+- Story Points: 
+- Analysis: 
