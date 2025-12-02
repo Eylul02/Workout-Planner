@@ -24,7 +24,7 @@
     - [Sprint 0](#sprint-0)
 - [Release Plan](#release-plan)
   - [Release 1](#release-1)
-  - [ Release 2](#release-2)
+  - [Release 2](#release-2)
 - [Increments](#increments)
   - [Sprint 1](#sprint-1)
   - [Sprint 2](#sprint-2)
