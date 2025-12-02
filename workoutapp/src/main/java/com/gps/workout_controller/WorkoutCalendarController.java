@@ -7,17 +7,17 @@ import java.time.temporal.TemporalAdjusters;
 import java.util.List;
 import java.time.DayOfWeek;
 import com.gps.workout_view.WorkoutCalendarPanel;
+import java.util.Optional;
 
 public class WorkoutCalendarController {
     private final WorkoutCalendar workoutCalendar;
     private WorkoutCalendarPanel view;
-    private GoalController goalController; // <-- Faltava esta variável
+    private GoalController goalController;
 
     public WorkoutCalendarController(WorkoutCalendar workoutCalendar) {
         this.workoutCalendar = workoutCalendar;
     }
 
-    // --- ESTE É O MÉTODO QUE FALTA E QUE DÁ O ERRO ---
     public void setGoalController(GoalController goalController) {
         this.goalController = goalController;
     }
@@ -32,6 +32,14 @@ public class WorkoutCalendarController {
         return workoutCalendar.getCompletedWorkouts();
     }
 
+    public List<Workout> getHistoryWorkouts() {
+        java.util.List<Workout> history = new java.util.ArrayList<>();
+        history.addAll(workoutCalendar.getCompletedWorkouts());
+        history.addAll(workoutCalendar.getCancelledWorkouts());
+        history.sort(java.util.Comparator.comparing(Workout::getScheduledDate).reversed());
+        return history;
+    }
+
     public void addWorkout(Workout workout) {
         workoutCalendar.addWorkout(workout);
         if (view != null) {
@@ -41,6 +49,25 @@ public class WorkoutCalendarController {
         }
     }
 
+    public void cancelWorkout(Workout workout, String reason) {
+        if (workout.getStatus() == com.gps.workout_data.WorkoutStatus.COMPLETED) {
+            throw new IllegalStateException("Cannot cancel completed workout");
+        }
+        workout.cancel(reason);
+        notifyUpdate();
+    }
+
+    /**
+     * Finds the first workout that contains the specified exercise.
+     * Used to prevent deletion of exercises that are currently in use.
+     */
+    public Optional<Workout> findFirstWorkoutUsingExercise(String exerciseId) {
+        return workoutCalendar.getAllWorkouts().stream()
+            .filter(w -> w.getExercises().stream()
+                    .anyMatch(we -> we.getExerciseId().equals(exerciseId)))
+            .findFirst();
+    }
+
     public void setView(WorkoutCalendarPanel view) {
         this.view = view;
     }
@@ -48,8 +75,6 @@ public class WorkoutCalendarController {
     public void notifyUpdate() {
         workoutCalendar.saveToFile();
 
-        // Atualiza os objetivos quando um treino é completado
-        // (Se não tiveres o GoalController aqui, os objetivos nunca avançam)
         if (goalController != null) {
             goalController.updateAllGoalsProgress();
         }

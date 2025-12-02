@@ -5,9 +5,7 @@ import com.gps.workout_data.Workout;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
+import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -19,160 +17,116 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import javafx.scene.layout.Region;
+import java.util.Optional;
 
-// Imports Adicionados (DOCUMENTAÇÃO)
-import javafx.scene.control.Button; // Necessário para os botões < e >
-import java.time.format.DateTimeFormatter; // Para formatar a data no título (ex: "11 Nov")
-import java.time.DayOfWeek; // Para garantir que a semana começa na Segunda-feira
-
+import javafx.scene.control.Button;
+import java.time.format.DateTimeFormatter;
+import java.time.DayOfWeek;
 
 import com.gps.workout_controller.ExerciseLibraryController;
 import com.gps.workout_data.Exercise;
-import com.gps.workout_data.ExerciseLibrary;
 import com.gps.workout_data.WorkoutExercise;
 import com.gps.workout_data.WorkoutStatus;
 import com.gps.workout_data.SetCompletion;
 
-import javafx.scene.control.Dialog;
-import javafx.scene.control.ButtonType;
-import javafx.scene.control.ButtonBar;
-import javafx.scene.control.Spinner;
 import java.util.ArrayList;
 
 public class WorkoutCalendarPanel {
 
-    // Dias da semana (Segunda a Domingo)
     private static final java.time.DayOfWeek[] DAYS_OF_WEEK = java.time.DayOfWeek.values();
-
-    // (DOCUMENTAÇÃO) Formato para o título da semana (ex: 11 Nov)
     private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("d MMM", Locale.getDefault());
 
     private final ExerciseLibraryController exerciseLibraryController;
-
     private final WorkoutCalendarController workoutCalendarController;
-    private LocalDate currentWeek; // Para saber que semana estamos a ver
+    private LocalDate currentWeek;
 
-    private HBox daysContainer; // O novo container (HBox)
-    private Map<java.time.DayOfWeek, VBox> dayColumns; // Mapa para encontrar a VBox de cada dia
-
-    // (DOCUMENTAÇÃO) Label do título (agora uma variável de instância)
-    // Isto permite-nos alterar o texto do título quando navegamos nas semanas.
+    private HBox daysContainer;
+    private VBox historyContainer;
+    private Map<java.time.DayOfWeek, VBox> dayColumns;
     private Label weekTitleLabel;
 
     public WorkoutCalendarPanel(WorkoutCalendarController workoutCalendarController, ExerciseLibraryController exerciseLibraryController) {
         this.workoutCalendarController = workoutCalendarController;
         this.exerciseLibraryController = exerciseLibraryController;
-
-        // (DOCUMENTAÇÃO) Garantimos que a 'currentWeek' começa sempre na Segunda-feira
-        // da semana atual. Isto torna a lógica de 'plusWeeks' mais simples.
         this.currentWeek = LocalDate.now().with(DayOfWeek.MONDAY);
         this.dayColumns = new HashMap<>();
-
         this.workoutCalendarController.setView(this);
     }
 
-    /**
-     * Retorna o nó principal da UI (agora um VBox) para ser adicionado à cena.
-     */
     public VBox getView() {
-        VBox container = new VBox(10);
+        VBox container = new VBox(15);
         container.setPadding(new Insets(20));
         container.setStyle("-fx-background-color: #FAFAFA;");
 
-        // (DOCUMENTAÇÃO) Em vez de um título estático, criamos o cabeçalho de navegação
-        // que contém os botões < e > e o título dinâmico.
+        // 1. Calendar Section
         HBox navigationHeader = createNavigationHeader();
-
         this.daysContainer = createWeeklyView();
 
-        // Carrega os treinos na nova vista
-        loadWorkoutsForWeek(currentWeek);
+        // 2. History Section (AC 5)
+        Label historyLabel = new Label("Workout History");
+        historyLabel.setFont(Font.font("System", FontWeight.BOLD, 18));
+        historyLabel.setPadding(new Insets(10, 0, 0, 0));
 
-        // (DOCUMENTAÇÃO) Adicionamos o novo cabeçalho de navegação
-        container.getChildren().addAll(navigationHeader, daysContainer);
+        this.historyContainer = new VBox(10);
+        this.historyContainer.setStyle("-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 5; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 0);");
+
+        loadWorkoutsForWeek(currentWeek);
+        refreshHistory();
+
+        container.getChildren().addAll(navigationHeader, daysContainer, historyLabel, historyContainer);
         VBox.setVgrow(daysContainer, Priority.ALWAYS);
 
         return container;
     }
 
-    /**
-     * (DOCUMENTAÇÃO) NOVO MÉTODO
-     * Cria o cabeçalho de navegação com os botões < e > e o título da semana.
-     * Este HBox substitui o antigo Label de título estático.
-     */
     private HBox createNavigationHeader() {
         HBox navigationBox = new HBox(10);
         navigationBox.setAlignment(Pos.CENTER);
 
-        // Botão Semana Anterior
         Button prevButton = new Button("<");
         prevButton.setFont(Font.font("System", FontWeight.BOLD, 18));
         prevButton.setStyle("-fx-cursor: hand; -fx-background-color: transparent; -fx-padding: 0 10;");
-        // (DOCUMENTAÇÃO) Define a ação para subtrair uma semana e recarregar
         prevButton.setOnAction(e -> changeWeek(-1));
 
-        // Título da Semana (agora é o weekTitleLabel)
-        weekTitleLabel = new Label(); // O Label agora é uma variável de instância
+        weekTitleLabel = new Label();
         weekTitleLabel.setFont(Font.font("System", FontWeight.BOLD, 18));
         weekTitleLabel.setAlignment(Pos.CENTER);
         weekTitleLabel.setMaxWidth(Double.MAX_VALUE);
-        HBox.setHgrow(weekTitleLabel, Priority.ALWAYS); // Faz o título ocupar o espaço
+        HBox.setHgrow(weekTitleLabel, Priority.ALWAYS);
 
-        // Botão Próxima Semana
         Button nextButton = new Button(">");
         nextButton.setFont(Font.font("System", FontWeight.BOLD, 18));
         nextButton.setStyle("-fx-cursor: hand; -fx-background-color: transparent; -fx-padding: 0 10;");
-        // (DOCUMENTAÇÃO) Define a ação para adicionar uma semana e recarregar
         nextButton.setOnAction(e -> changeWeek(1));
 
         navigationBox.getChildren().addAll(prevButton, weekTitleLabel, nextButton);
         return navigationBox;
     }
 
-    /**
-     * (DOCUMENTAÇÃO) NOVO MÉTODO
-     * Atualiza a data da semana atual (currentWeek) e recarrega a vista.
-     * @param weeksToAdd -1 para semana anterior, 1 para semana seguinte.
-     */
     private void changeWeek(int weeksToAdd) {
         this.currentWeek = this.currentWeek.plusWeeks(weeksToAdd);
-        // (DOCUMENTAÇÃO) Apenas recarregamos a vista. O loadWorkouts irá chamar o updateTitleLabel.
         refreshView();
     }
 
-    /**
-     * (DOCUMENTAÇÃO) NOVO MÉTODO
-     * Atualiza o texto do Label do título com a semana atual.
-     * (Ex: "Semana de 11 Nov a 17 Nov")
-     */
     private void updateTitleLabel() {
-        // A currentWeek é sempre segunda-feira (garantido no construtor e em loadWorkouts)
         LocalDate startOfWeek = this.currentWeek;
-        LocalDate endOfWeek = this.currentWeek.plusDays(6); // Domingo
-
-        // Formata o título
+        LocalDate endOfWeek = this.currentWeek.plusDays(6);
         String title = String.format("Week from %s to %s",
                 startOfWeek.format(DATE_FORMATTER),
                 endOfWeek.format(DATE_FORMATTER)
         );
-
         if(weekTitleLabel != null) {
             weekTitleLabel.setText(title);
         }
     }
 
-
-    /**
-     * Cria a nova vista: um HBox com 7 VBox (uma para cada dia).
-     */
     private HBox createWeeklyView() {
-        HBox hbox = new HBox(10); // 10px de espaçamento entre as colunas
+        HBox hbox = new HBox(10);
         hbox.setPadding(new Insets(10));
         hbox.setStyle("-fx-background-color: #E0E0E0; -fx-border-radius: 5; -fx-background-radius: 5;");
 
         for (int i = 0; i < 7; i++) {
             java.time.DayOfWeek day = DAYS_OF_WEEK[i];
-
             VBox dayColumn = new VBox(10);
             dayColumn.setPadding(new Insets(10));
             dayColumn.setStyle("-fx-background-color: #FFFFFF; -fx-border-radius: 5; -fx-background-radius: 5;");
@@ -186,29 +140,20 @@ public class WorkoutCalendarPanel {
             dayLabel.setStyle("-fx-border-color: #BDBDBD; -fx-border-width: 0 0 1 0; -fx-padding: 5;");
 
             dayColumn.getChildren().add(dayLabel);
-
             hbox.getChildren().add(dayColumn);
             HBox.setHgrow(dayColumn, Priority.ALWAYS);
-
             dayColumns.put(day, dayColumn);
         }
-
         return hbox;
     }
 
-    /**
-     * Limpa e recarrega a vista do calendário.
-     * Chamado pelo controlador quando os dados mudam ou quando navegamos na semana.
-     */
     public void refreshView() {
-        System.out.println(">>> WorkoutCalendarPanel: Refreshing view (List Style)...");
+        System.out.println(">>> WorkoutCalendarPanel: Refreshing view...");
         clearWorkoutBlocks();
         loadWorkoutsForWeek(currentWeek);
+        refreshHistory();
     }
 
-    /**
-     * Limpa todos os blocos de workout da grelha.
-     */
     private void clearWorkoutBlocks() {
         for (VBox dayColumn : dayColumns.values()) {
             if (dayColumn.getChildren().size() > 1) {
@@ -217,14 +162,8 @@ public class WorkoutCalendarPanel {
         }
     }
 
-    /**
-     * Carrega os treinos e preenche as colunas VBox.
-     */
     public void loadWorkoutsForWeek(LocalDate dateInWeek) {
-        // (DOCUMENTAÇÃO) Garante que a data é sempre a segunda-feira dessa semana
         this.currentWeek = dateInWeek.with(DayOfWeek.MONDAY);
-
-        // (DOCUMENTAÇÃO) Atualiza o título (ex: "Semana de 11 Nov...")
         updateTitleLabel();
 
         List<Workout> workouts = workoutCalendarController.getWorkoutsForWeek(this.currentWeek);
@@ -240,17 +179,79 @@ public class WorkoutCalendarPanel {
         }
     }
 
-    /**
-     * Cria um "bloco" de VBox para um treino.
-     */
+    private void refreshHistory() {
+        if (historyContainer == null) return;
+        historyContainer.getChildren().clear();
+
+        List<Workout> history = workoutCalendarController.getHistoryWorkouts();
+
+        if (history.isEmpty()) {
+            Label emptyLabel = new Label("No completed or cancelled workouts yet.");
+            emptyLabel.setTextFill(Color.GRAY);
+            historyContainer.getChildren().add(emptyLabel);
+            return;
+        }
+
+        for (Workout w : history) {
+            HBox row = new HBox(10);
+            row.setAlignment(Pos.CENTER_LEFT);
+            row.setPadding(new Insets(5));
+            row.setStyle("-fx-border-color: #EEE; -fx-border-width: 0 0 1 0;");
+
+            Label statusLabel = new Label(w.getStatus().toString());
+            statusLabel.setPrefWidth(100);
+            statusLabel.setFont(Font.font("System", FontWeight.BOLD, 12));
+
+            if (w.getStatus() == WorkoutStatus.CANCELLED) {
+                statusLabel.setTextFill(Color.RED);
+                statusLabel.setText("✖ CANCELLED");
+            } else {
+                statusLabel.setTextFill(Color.GREEN);
+                statusLabel.setText("✓ COMPLETED");
+            }
+
+            VBox infoBox = new VBox(2);
+            Label nameLabel = new Label(w.getName());
+            nameLabel.setFont(Font.font("System", FontWeight.BOLD, 14));
+
+            Label dateLabel = new Label(w.getScheduledDate().toString());
+            dateLabel.setTextFill(Color.GRAY);
+
+            infoBox.getChildren().addAll(nameLabel, dateLabel);
+
+            if (w.getStatus() == WorkoutStatus.CANCELLED && w.getCancellationReason() != null && !w.getCancellationReason().isEmpty()) {
+                Label reasonLabel = new Label("Reason: " + w.getCancellationReason());
+                reasonLabel.setTextFill(Color.web("#D32F2F"));
+                reasonLabel.setFont(Font.font("System", 11));
+                infoBox.getChildren().add(reasonLabel);
+            }
+
+            row.getChildren().addAll(statusLabel, infoBox);
+            historyContainer.getChildren().add(row);
+        }
+    }
+
     private VBox createWorkoutBlock(Workout workout) {
         VBox block = new VBox(5);
         block.setPadding(new Insets(8));
-        block.setStyle("-fx-background-color: #2196F3; -fx-background-radius: 5; -fx-cursor: hand;");
+
+        // Style based on status
+        String color = "#2196F3"; // Blue for scheduled
+        if (workout.getStatus() == WorkoutStatus.COMPLETED) {
+            color = "#4CAF50"; // Green
+        } else if (workout.getStatus() == WorkoutStatus.CANCELLED) {
+            color = "#9E9E9E"; // Grey for cancelled
+        }
+
+        block.setStyle("-fx-background-color: " + color + "; -fx-background-radius: 5; -fx-cursor: hand;");
 
         Label nameLabel = new Label(workout.getName());
         nameLabel.setTextFill(Color.WHITE);
         nameLabel.setFont(Font.font("System", FontWeight.BOLD, 12));
+
+        if (workout.getStatus() == WorkoutStatus.CANCELLED) {
+            nameLabel.setStyle("-fx-strikethrough: true;");
+        }
 
         if (workout.getScheduledTime() != null) {
             Label timeLabel = new Label(workout.getScheduledTime().toString());
@@ -261,80 +262,15 @@ public class WorkoutCalendarPanel {
             block.getChildren().add(nameLabel);
         }
 
-        block.setOnMouseClicked(event -> {
-            showWorkoutDetailsPopup(workout);
-        });
-
+        block.setOnMouseClicked(event -> showWorkoutDetailsPopup(workout));
         return block;
     }
 
-    /**
-     * Mostra um pop-up com os detalhes do treino,
-     * incluindo a lista de exercícios.
-     */
-    /**
-     * Mostra um pop-up com os detalhes do treino,
-     * incluindo a lista de exercícios.
-     */
-
-    /// Workout Details Popup - original
-    /*
     private void showWorkoutDetailsPopup(Workout workout) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Workout Details");
-        alert.setHeaderText(workout.getName());
-
-        StringBuilder content = new StringBuilder();
-        content.append("Date: ").append(workout.getScheduledDate()).append("\n");
-        if (workout.getScheduledTime() != null) {
-            content.append("Time: ").append(workout.getScheduledTime()).append("\n");
-        }
-        content.append("Status: ").append(workout.getStatus()).append("\n\n");
-
-        content.append("Exercises:\n");
-
-        List<WorkoutExercise> exercises = workout.getExercises();
-        if (exercises.isEmpty()) {
-            content.append(" - No exercises added.");
-        } else {
-            for (WorkoutExercise we : exercises) {
-                Exercise exercise = exerciseLibraryController.getExerciseById(we.getExerciseId());
-                String exName = (exercise != null) ? exercise.getName() : "Unknown Exercise";
-
-                // --- INÍCIO DA CORREÇÃO ---
-                // Verifica se o exercício é baseado em tempo (duration) ou repetições (reps)
-
-                if (we.getDurationSeconds() > 0) {
-                    // Se for baseado em tempo (ex: Plank)
-                    content.append(String.format(" - %s: %d sets x %d seconds\n",
-                            exName,
-                            we.getSets(),
-                            we.getDurationSeconds())); // <-- Usa getDurationSeconds()
-                } else {
-                    // Se for baseado em repetições (ex: Pushup)
-                    content.append(String.format(" - %s: %d sets x %d reps\n",
-                            exName,
-                            we.getSets(),
-                            we.getReps())); // <-- Usa getReps()
-                }
-                // --- FIM DA CORREÇÃO ---
-            }
-        }
-
-        alert.setContentText(content.toString());
-        alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);
-        alert.showAndWait();
-    }
-    */
-    /// Workout Details Popup - com "Complete Workout"
-
-    private void showWorkoutDetailsPopup(Workout workout) {
-        // Use a Dialog instead of Alert for custom buttons
         Dialog<ButtonType> dialog = new Dialog<>();
         dialog.setTitle("Workout Details");
         dialog.setHeaderText(workout.getName());
 
-        // --- Set up content ---
         VBox contentVBox = new VBox(10);
         contentVBox.setPadding(new Insets(10));
 
@@ -343,8 +279,13 @@ public class WorkoutCalendarPanel {
         if (workout.getScheduledTime() != null) {
             content.append("Time: ").append(workout.getScheduledTime()).append("\n");
         }
-        content.append("Status: ").append(workout.getStatus()).append("\n\n");
-        content.append("Exercises:\n");
+        content.append("Status: ").append(workout.getStatus()).append("\n");
+
+        if (workout.getStatus() == WorkoutStatus.CANCELLED && workout.getCancellationReason() != null) {
+            content.append("Reason: ").append(workout.getCancellationReason()).append("\n");
+        }
+
+        content.append("\nExercises:\n");
 
         List<WorkoutExercise> exercises = workout.getExercises();
         if (exercises.isEmpty()) {
@@ -355,14 +296,9 @@ public class WorkoutCalendarPanel {
                 String exName = (exercise != null) ? exercise.getName() : "Unknown Exercise";
                 content.append(String.format(" • %s\n", exName));
 
-                // --- THIS IS THE NEW LOGIC ---
-                // Check if completion data exists
                 if (we.getCompletedSets() == null || we.getCompletedSets().isEmpty()) {
-                    // Show PLANNED sets/reps
-                    content.append(String.format("   (Planned: %d sets x %d reps)\n",
-                            we.getSets(), we.getReps()));
+                    content.append(String.format("   (Planned: %d sets x %d reps)\n", we.getSets(), we.getReps()));
                 } else {
-                    // Show COMPLETED sets/reps
                     for (com.gps.workout_data.SetCompletion set : we.getCompletedSets()) {
                         content.append(String.format("   - Set %d: %d reps - %.1f kg\n",
                                 set.getSetNumber(), set.getRepsCompleted(), set.getWeightUsed()));
@@ -381,51 +317,77 @@ public class WorkoutCalendarPanel {
         scrollPane.setPrefWidth(400);
 
         dialog.getDialogPane().setContent(scrollPane);
-
-        // --- Add Buttons ---
         dialog.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
 
-        // Only show "Complete" button if the workout is not already completed
-        if (workout.getStatus() == com.gps.workout_data.WorkoutStatus.SCHEDULED) {
+        if (workout.getStatus() == WorkoutStatus.SCHEDULED) {
             ButtonType completeButtonType = new ButtonType("Complete Workout", ButtonBar.ButtonData.OK_DONE);
             dialog.getDialogPane().getButtonTypes().add(completeButtonType);
+
+            ButtonType cancelButtonType = new ButtonType("Cancel Workout", ButtonBar.ButtonData.LEFT);
+            dialog.getDialogPane().getButtonTypes().add(cancelButtonType);
         }
 
-        // Show a "Re-log Workout" button if it IS completed
-        if (workout.getStatus() == com.gps.workout_data.WorkoutStatus.COMPLETED) {
+        if (workout.getStatus() == WorkoutStatus.COMPLETED) {
             ButtonType relogButtonType = new ButtonType("Re-log Workout", ButtonBar.ButtonData.OK_DONE);
             dialog.getDialogPane().getButtonTypes().add(relogButtonType);
         }
 
-        // --- Handle Button Clicks ---
-        dialog.setResultConverter(buttonType -> buttonType);
-
         java.util.Optional<ButtonType> result = dialog.showAndWait();
 
         if (result.isPresent()) {
-            if (result.get().getButtonData() == ButtonBar.ButtonData.OK_DONE) {
-                // This was the "Complete" or "Re-log" button
+            ButtonType type = result.get();
+            if (type.getText().equals("Complete Workout") || type.getText().equals("Re-log Workout")) {
                 showLogCompletionDialog(workout);
+            } else if (type.getText().equals("Cancel Workout")) {
+                showCancelConfirmationDialog(workout);
             }
         }
     }
 
-    /**
-     * Shows a dialog to log the sets/reps/weight for each exercise in a workout.
-     */
+    private void showCancelConfirmationDialog(Workout workout) {
+        Dialog<ButtonType> dialog = new Dialog<>();
+        dialog.setTitle("Cancel Workout");
+        dialog.setHeaderText("Are you sure you want to cancel this workout?");
+
+        VBox content = new VBox(10);
+        content.setPadding(new Insets(10));
+
+        Label reasonLabel = new Label("Reason (Optional):");
+        TextArea reasonArea = new TextArea();
+        reasonArea.setPromptText("Enter reason for cancellation...");
+        reasonArea.setPrefRowCount(3);
+        reasonArea.setWrapText(true);
+
+        content.getChildren().addAll(reasonLabel, reasonArea);
+        dialog.getDialogPane().setContent(content);
+
+        ButtonType confirmButtonType = new ButtonType("Confirm", ButtonBar.ButtonData.OK_DONE);
+        dialog.getDialogPane().getButtonTypes().addAll(confirmButtonType, ButtonType.CANCEL);
+
+        Optional<ButtonType> result = dialog.showAndWait();
+
+        if (result.isPresent() && result.get() == confirmButtonType) {
+            String reason = reasonArea.getText().trim();
+            workoutCalendarController.cancelWorkout(workout, reason.isEmpty() ? null : reason);
+
+            Alert confirmation = new Alert(Alert.AlertType.INFORMATION);
+            confirmation.setTitle("Success");
+            confirmation.setHeaderText(null);
+            confirmation.setContentText("Workout cancelled");
+            confirmation.showAndWait();
+        }
+    }
+
     private void showLogCompletionDialog(Workout workout) {
         Dialog<ButtonType> dialog = new Dialog<>();
         dialog.setTitle("Log Workout Completion");
         dialog.setHeaderText("Log results for: " + workout.getName());
 
-        // This map will hold all the spinners to read their values on save
         Map<WorkoutExercise, List<Spinners>> exerciseSpinners = new HashMap<>();
-
         VBox content = new VBox(15);
         content.setPadding(new Insets(10));
 
-        // If re-logging, clear old data first
-        if (workout.getStatus() == com.gps.workout_data.WorkoutStatus.COMPLETED) {
+        if (workout.getStatus() == WorkoutStatus.COMPLETED) {
             workout.clearCompletion();
         }
 
@@ -437,24 +399,21 @@ public class WorkoutCalendarPanel {
             exLabel.setFont(Font.font("System", FontWeight.BOLD, 14));
 
             VBox setsBox = new VBox(5);
-            setsBox.setPadding(new Insets(0, 0, 0, 10)); // Indent sets
+            setsBox.setPadding(new Insets(0, 0, 0, 10));
 
             List<Spinners> setSpinners = new ArrayList<>();
             exerciseSpinners.put(we, setSpinners);
 
             for (int i = 1; i <= we.getSets(); i++) {
                 Label setLabel = new Label("Set " + i);
-
                 Spinner<Integer> repsSpinner = new Spinner<>(0, 100, we.getReps());
                 repsSpinner.setPrefWidth(70);
-
                 Spinner<Double> weightSpinner = new Spinner<>(0.0, 500.0, we.getWeight(), 0.5);
                 weightSpinner.setEditable(true);
                 weightSpinner.setPrefWidth(80);
 
                 HBox row = new HBox(10, setLabel, new Label("Reps:"), repsSpinner, new Label("Weight:"), weightSpinner);
                 row.setAlignment(Pos.CENTER_LEFT);
-
                 setsBox.getChildren().add(row);
                 setSpinners.add(new Spinners(repsSpinner, weightSpinner));
             }
@@ -469,29 +428,18 @@ public class WorkoutCalendarPanel {
         dialog.getDialogPane().setContent(scrollPane);
         dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
 
-        // --- Handle Save (OK button) ---
         dialog.setResultConverter(buttonType -> {
             if (buttonType == ButtonType.OK) {
-                // Save the data
                 for (Map.Entry<WorkoutExercise, List<Spinners>> entry : exerciseSpinners.entrySet()) {
                     WorkoutExercise we = entry.getKey();
                     List<Spinners> spinners = entry.getValue();
-
                     int setNumber = 1;
                     for (Spinners s : spinners) {
-                        int reps = s.repsSpinner.getValue();
-                        double weight = s.weightSpinner.getValue();
-
-                        // Use the data model method to record the set
-                        we.recordSetCompletion(setNumber, reps, weight);
+                        we.recordSetCompletion(setNumber, s.repsSpinner.getValue(), s.weightSpinner.getValue());
                         setNumber++;
                     }
                 }
-
-                // Mark the whole workout as complete
                 workout.markAsComplete();
-
-                // Notify the controller to save and refresh
                 workoutCalendarController.notifyUpdate();
             }
             return buttonType;
@@ -500,9 +448,6 @@ public class WorkoutCalendarPanel {
         dialog.showAndWait();
     }
 
-    /**
-     * Helper inner class to hold a pair of spinners for the log dialog.
-     */
     private static class Spinners {
         final Spinner<Integer> repsSpinner;
         final Spinner<Double> weightSpinner;
