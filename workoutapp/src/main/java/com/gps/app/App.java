@@ -7,10 +7,17 @@ import com.gps.workout_controller.UserStatisticsController;
 import com.gps.workout_controller.WorkoutTemplateLibraryController;
 import com.gps.workout_controller.GoalController;
 import com.gps.workout_controller.LoginController;
-// --- ADDED ---
 import com.gps.workout_controller.NotificationService;
-// -------------
+import com.gps.workout_view.ExerciseLibraryPanel;
+import com.gps.workout_view.GoalPanel;
+import com.gps.workout_view.HomePanel;
+import com.gps.workout_view.LoginPanel;
+import com.gps.workout_view.SettingsPanel;
+import com.gps.workout_view.TrainingPlanPanel;
+import com.gps.workout_view.UserStatisticsPanel;
 import com.gps.workout_view.WorkoutApp;
+import com.gps.workout_view.WorkoutCalendarPanel;
+import com.gps.workout_view.WorkoutTemplateLibraryPanel;
 
 import javafx.application.Application;
 import com.gps.workout_data.AITrainingPlan;
@@ -30,9 +37,7 @@ public class App {
     private static WorkoutTemplateLibraryController workoutTemplateLibraryController;
     private static GoalController goalController;
     private static LoginController loginController;
-    // --- ADDED ---
     private static NotificationService notificationService;
-    // -------------
 
     public static void main(String[] args) {
         Locale.setDefault(Locale.ENGLISH);
@@ -46,14 +51,12 @@ public class App {
         WorkoutCalendar workoutCalendar = new WorkoutCalendar("user");
         ExerciseLibrary exerciseLibrary = new ExerciseLibrary();
         UserStatistics userStatistics = new UserStatistics(exerciseLibrary, workoutCalendar);
-        GoalLibrary goalLibrary = new GoalLibrary("user"); // Inicializa a biblioteca de objetivos
+        GoalLibrary goalLibrary = new GoalLibrary("user");
 
         AITrainingPlan aiTrainingPlan = new AITrainingPlan(exerciseLibrary);
 
-        // 1. Inicializar Login (Tua parte)
         loginController = new LoginController();
 
-        // 2. Inicializar Outros Controladores
         exerciseLibraryController = new ExerciseLibraryController(exerciseLibrary);
 
         userStatisticsController = new UserStatisticsController(userStatistics, exerciseLibrary, workoutCalendar);
@@ -64,7 +67,6 @@ public class App {
 
         workoutTemplateLibraryController = new WorkoutTemplateLibraryController(exerciseLibraryController);
 
-        // 3. Inicializar Goals (Parte do colega)
         goalController = new GoalController(
                 goalLibrary,
                 userStatisticsController,
@@ -72,12 +74,9 @@ public class App {
                 exerciseLibraryController
         );
 
-        // Ligar o GoalController ao Calendar (CRÍTICO: sem isto o progresso não atualiza)
         workoutCalendarController.setGoalController(goalController);
 
-        // --- ADDED: Initialize NotificationService ---
         notificationService = new NotificationService(workoutCalendar);
-        // ---------------------------------------------
 
         System.out.println("Controllers initialized successfully.");
     }
@@ -90,7 +89,9 @@ public class App {
     public static WorkoutTemplateLibraryController getWorkoutTemplateLibraryController() { return workoutTemplateLibraryController; }
     public static GoalController getGoalController() { return goalController; }
     public static LoginController getLoginController() { return loginController; }
-    // --- ADDED ---
     public static NotificationService getNotificationService() { return notificationService; }
-    // -------------
+
+    public static ExerciseLibraryPanel createExerciseLibraryPanel() {
+        return new ExerciseLibraryPanel(exerciseLibraryController, workoutCalendarController);
+    }
 }

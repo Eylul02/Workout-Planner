@@ -2,6 +2,7 @@ package com.gps.workout_view;
 
 import com.gps.workout_data.*;
 import com.gps.workout_controller.ExerciseLibraryController;
+import com.gps.workout_controller.WorkoutCalendarController;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
@@ -21,11 +22,13 @@ import javafx.scene.Scene;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.io.File;
+import java.util.Optional;
 
 public class ExerciseLibraryPanel {
     
     private BorderPane view;
     private ExerciseLibraryController controller;
+    private WorkoutCalendarController workoutCalendarController; // Added dependency
     private ListView<ExerciseDisplayData> exerciseListView;
     private VBox detailsContainer;
     private TextField searchField;
@@ -41,18 +44,12 @@ public class ExerciseLibraryPanel {
     private static final String ACCENT_COLOR = "#1976D2";
     private static final String TEXT_COLOR = "#212121";
     private static final String LIGHT_GRAY = "#F5F5F5";
-    
-   // public ExerciseLibraryPanel() {
-   //     controller = new ExerciseLibraryController();
-   //     view = new BorderPane();
-   //     view.setStyle("-fx-background-color: " + PRIMARY_COLOR + ";");
-   //     
-   //     initializeComponents();
-   //     refreshExerciseList();
-   // }
-    
-    public ExerciseLibraryPanel(ExerciseLibraryController controller) {
+    private static final String DELETE_COLOR = "#F44336"; // Red for delete action
+
+    // Updated constructor to accept WorkoutCalendarController
+    public ExerciseLibraryPanel(ExerciseLibraryController controller, WorkoutCalendarController workoutCalendarController) {
         this.controller = controller;
+        this.workoutCalendarController = workoutCalendarController;
         view = new BorderPane();
         view.setStyle("-fx-background-color: " + PRIMARY_COLOR + ";");
         
@@ -185,7 +182,7 @@ public class ExerciseLibraryPanel {
 
         sortFilter = new ComboBox<>();
         sortFilter.getItems().addAll("Default", "Name (A-Z)", "Name (Z-A)");
-        sortFilter.setValue("Name (A-Z)"); // Podes definir A-Z como padrão se preferires
+        sortFilter.setValue("Name (A-Z)");
         sortFilter.setMaxWidth(Double.MAX_VALUE);
         sortFilter.setStyle("-fx-background-color: white; -fx-border-color: " + SECONDARY_COLOR + ";");
         sortFilter.setOnAction(e -> filterExercises());
@@ -412,14 +409,67 @@ public class ExerciseLibraryPanel {
         
         idBox.getChildren().addAll(idLabel, idValue);
         contentBox.getChildren().add(idBox);
-        
-        // Add all to parent
+
+        // --- NEW DELETE BUTTON ---
+        Button deleteButton = new Button("Delete Exercise");
+        deleteButton.setStyle(
+                "-fx-background-color: " + DELETE_COLOR + ";" +
+                        "-fx-text-fill: white;" +
+                        "-fx-padding: 8 20;" +
+                        "-fx-background-radius: 5;" +
+                        "-fx-cursor: hand;"
+        );
+        deleteButton.setOnAction(e -> confirmAndDeleteExercise(data));
+
+        HBox buttonContainer = new HBox(deleteButton);
+        buttonContainer.setAlignment(Pos.CENTER_LEFT);
+        buttonContainer.setPadding(new Insets(20, 0, 0, 0));
+
+        contentBox.getChildren().add(buttonContainer);
+        // -------------------------
+
         parent.getChildren().addAll(nameLabel, separator1, contentBox);
     }
-    
-    /**
-     * Create a styled field box for displaying exercise details
-     */
+
+    private void confirmAndDeleteExercise(ExerciseDisplayData data) {
+        // 1. Check if exercise is used in any workout
+        Optional<Workout> usage = workoutCalendarController.findFirstWorkoutUsingExercise(data.id);
+
+        if (usage.isPresent()) {
+            Workout w = usage.get();
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Cannot Delete Exercise");
+            alert.setHeaderText("Exercise is currently in use");
+            alert.setContentText(String.format("This exercise is used in the workout '%s' scheduled for %s.\nYou cannot delete it.",
+                    w.getName(), w.getScheduledDate().toString()));
+            alert.showAndWait();
+            return;
+        }
+
+        // 2. Show confirmation dialog
+        Alert confirmAlert = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmAlert.setTitle("Confirm Deletion");
+        confirmAlert.setHeaderText("Delete Exercise");
+        confirmAlert.setContentText("Are you sure you want to remove this exercise?");
+
+        Optional<ButtonType> result = confirmAlert.showAndWait();
+        if (result.isPresent() && result.get() == ButtonType.OK) {
+            // 3. Perform deletion
+            boolean removed = controller.removeExercise(data.id);
+            if (removed) {
+                // 4. Refresh UI
+                refreshExerciseList();
+                displayExerciseDetails(null); // Clear details view
+                showSuccessMessage("Exercise deleted successfully.");
+            } else {
+                Alert errorAlert = new Alert(Alert.AlertType.ERROR);
+                errorAlert.setTitle("Error");
+                errorAlert.setContentText("Could not delete the exercise.");
+                errorAlert.showAndWait();
+            }
+        }
+    }
+
     private VBox createFieldBox(String fieldName, String fieldValue) {
         VBox fieldBox = new VBox(8);
         fieldBox.setStyle(
@@ -451,7 +501,7 @@ public class ExerciseLibraryPanel {
             
             // Try to load as URL first
             if (imagePath.startsWith("http://") || imagePath.startsWith("https://")) {
-                image = new Image(imagePath, true); // background loading
+                image = new Image(imagePath, true);
             } else {
                 // Try as file path
                 File imageFile = new File(imagePath);

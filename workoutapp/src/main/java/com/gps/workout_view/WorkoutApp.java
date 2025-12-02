@@ -20,9 +20,7 @@ import com.gps.workout_controller.TrainingPlanController;
 import com.gps.workout_controller.UserStatisticsController;
 import com.gps.workout_controller.LoginController;
 import com.gps.workout_controller.GoalController;
-// --- ADDED ---
 import com.gps.workout_controller.NotificationService;
-// -------------
 
 public class WorkoutApp extends Application {
 
@@ -42,7 +40,7 @@ public class WorkoutApp extends Application {
     public void start(Stage primaryStage) {
         this.primaryStage = primaryStage;
         primaryStage.setTitle("Workout Application");
-        showLoginScreen(); // Inicia com o Login
+        showLoginScreen();
         primaryStage.show();
     }
 
@@ -55,11 +53,8 @@ public class WorkoutApp extends Application {
 
     private void onLoginSuccess(User user) {
         this.currentUser = user;
-        // --- ADDED: Set current user for Notification Service ---
         App.getNotificationService().setCurrentUser(user);
-        // --- ADDED: Check for immediate notifications on login (CRITERIA 5 hook) ---
         App.getNotificationService().checkAndTriggerNotifications();
-        // --------------------------------------------------------------------------
         showMainApplication();
     }
 
@@ -109,7 +104,7 @@ public class WorkoutApp extends Application {
         Button exerciseLibraryBtn = createMenuButton("Exercise Library");
         Button workoutPlansBtn = createMenuButton("Workout Plans");
         Button trainingPlanBtn = createMenuButton("Training Plan");
-        Button goalsBtn = createMenuButton("Goals"); // NOVO BOTÃO
+        Button goalsBtn = createMenuButton("Goals");
         Button progressBtn = createMenuButton("Progress");
         Button settingsBtn = createMenuButton("Settings");
 
@@ -120,7 +115,7 @@ public class WorkoutApp extends Application {
         exerciseLibraryBtn.setOnAction(e -> showExerciseLibrary());
         workoutPlansBtn.setOnAction(e -> showWorkoutPlans());
         trainingPlanBtn.setOnAction(e -> showTrainingPlan());
-        goalsBtn.setOnAction(e -> showGoals()); // NOVA AÇÃO
+        goalsBtn.setOnAction(e -> showGoals());
         progressBtn.setOnAction(e -> showProgress());
         settingsBtn.setOnAction(e -> showSettings());
 
@@ -170,9 +165,9 @@ public class WorkoutApp extends Application {
                 currentUser,
                 App.getGoalController(),
                 App.getUserStatisticsController(),
-                this::showTrainingPlan, // <--- "My Calendar" agora abre o TrainingPlanPanel (que tem o calendário)
-                this::showProgress,     // Botão Statistics
-                this::showGoals         // Botão Goals
+                this::showTrainingPlan,
+                this::showProgress,
+                this::showGoals
         );
 
         contentArea.getChildren().add(homePanel.getView());
@@ -180,7 +175,8 @@ public class WorkoutApp extends Application {
 
     private void showExerciseLibrary() {
         contentArea.getChildren().clear();
-        contentArea.getChildren().add(new ExerciseLibraryPanel(App.getExerciseLibraryController()).getView());
+        // Updated to use the factory method in App
+        contentArea.getChildren().add(App.createExerciseLibraryPanel().getView());
     }
 
     private void showWorkoutPlans() {
@@ -205,7 +201,6 @@ public class WorkoutApp extends Application {
 
     private void showGoals() {
         contentArea.getChildren().clear();
-        // Carrega o painel de objetivos
         contentArea.getChildren().add(new GoalPanel(App.getGoalController()).getView());
     }
 
@@ -216,7 +211,6 @@ public class WorkoutApp extends Application {
 
     private void showSettings() {
         contentArea.getChildren().clear();
-        // --- MODIFIED: Pass the actual currentUser and LoginController ---
         SettingsPanel panel = new SettingsPanel(
                 this.currentUser,
                 App.getLoginController()
