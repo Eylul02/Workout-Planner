@@ -112,10 +112,20 @@ In order to complete a User Story:
 4. Code merged to main
 
 ### Mockups
+
+##### Dashboard
 ![Mockup 1](img/mockup.jpeg)
+
+##### Workout Library
 ![Mockup 2](img/mockup1.jpeg)
+
+##### Workout History
 ![Mockup 3](img/mockup2.jpeg)
+
+##### Progress/Goals
 ![Mockup 4](img/mockup3.jpeg)
+
+##### Profile
 ![Mockup 5](img/mockup4.jpeg)
 
 ***
