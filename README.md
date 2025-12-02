@@ -113,19 +113,27 @@ In order to complete a User Story:
 
 ### Mockups
 
-##### Dashboard
+#### Dashboard
 ![Mockup 1](img/mockup.jpeg)
 
-##### Workout Library
+***
+
+#### Workout Library
 ![Mockup 2](img/mockup1.jpeg)
 
-##### Workout History
+***
+
+#### Workout History
 ![Mockup 3](img/mockup2.jpeg)
 
-##### Progress/Goals
+***
+
+#### Progress/Goals
 ![Mockup 4](img/mockup3.jpeg)
 
-##### Profile
+***
+
+#### Profile
 ![Mockup 5](img/mockup4.jpeg)
 
 ***
