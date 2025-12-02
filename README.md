@@ -20,6 +20,7 @@
 - [Architecture and Design](#architecture-and-design)
     - [Domain Model](#domain-model)
     - [Sequence Diagram](#sequence-diagram)
+- [Risk Plan](#risk-plan)
 - [Pre-Game](#pre-game)
     - [Sprint 0](#sprint-0)
 - [Release Plan](#release-plan)
@@ -148,6 +149,66 @@ In order to complete a User Story:
 An example sequence diagram for one of the use cases mentioned in the use case diagram.
 
 ![Create Workout](img/sequenceDiagram.png)
+
+***
+
+## Risk Plan
+
+### Success Threshold
+
+The project will be considered a failure if:
+
+- The essential functionalities (e.g., User Login, Exercise Library, Workout Logging) classified as “Must” features are not completed or crash during the final presentation.
+- The data persistence system (JSON files) fails, causing loss of user data or application state during the demo.
+- The application cannot be built or run on the evaluation machine due to dependency or environment issues.
+
+The project will be considered a success if:
+
+- By the final delivery date, all "Must" and most "Should" features (like Statistics and Goals) are fully implemented and integrated.
+- The application runs smoothly without critical bugs (e.g., UI freezes, crashes) during the demonstration.
+- The "AI" Training Plan generator produces logical and valid workout routines.
+- The team manages to merge all individual branches into dev/main successfully without losing code.
+
+
+### Risk List
+
+- RSK1 – PxI: 5x5 = 25
+  - Risk: Merge conflicts and version control issues might lead to code loss and integration delays Since the team is working on separate features (Login, Goals, Statistics) simultaneously and modifying common files (like App.java or User.java), there is a very high risk of complex merge conflicts. This can lead to lost work, broken builds, and significant time spent fixing Git issues instead of developing features.
+  - Impact: 5
+  - Probability: 5
+  - Risk Score: 25
+
+- RSK2 - PxI: 3x5 = 15
+  - Risk: Data persistence via local JSON files might result in data corruption or inconsistencies The application relies on local JSON files (users.json, workouts.json) instead of a database. If the application crashes while writing, or if concurrent controllers try to access the files, the data might become corrupted or unreadable, rendering the app unusable.
+  - Impact: 5
+  - Probability: 3
+  - Risk Score: 15
+
+- RSK3 - PxI: 3x4 = 12
+  - Risk: JavaFX UI complexity might cause delays in delivering a responsive interface The team might face difficulties with JavaFX specificities, such as updating the UI dynamically (e.g., refreshing the Goal list after a workout) or managing Scene transitions. This could result in a "stale" interface that requires restarting to show updates, negatively affecting the user experience.
+  - Impact: 4
+  - Probability: 3
+  - Risk Score: 12
+
+- RSK4 – PxI: 2x4 = 8
+  - Risk: The "AI" Training Plan logic might be too complex to implement within the timeframe Creating a truly intelligent training plan generator that considers all user parameters (fitness level, equipment, goals) might be algorithmically challenging. There is a risk of spending too much time on this feature and ending up with a basic randomizer that doesn't add value.
+  - Impact: 4
+  - Probability: 2
+  - Risk Score: 8
+
+### Mitigation Actions (For risks >= 15)
+
+- RSK2 – Git Conflicts
+
+    - Minimization Strategy – Strict Branching Policy: Implement a strict Git Flow where work is done in feature branches (feature/xxx). No direct commits to dev.
+
+    - Contingency Plan – Manual Backup Routine: Before any major merge (like the one we just did), team members must create a physical backup (copy/paste) of their working directory. If a merge destroys the code, the team can revert to the backup and perform a manual integration file-by-file.
+
+- RSK3 - Data Persistence
+
+    - Minimization Strategy – Singleton Data Manager: Ensure that all file read/write operations go through a single synchronized Controller or Data Access Object (e.g., JacksonSingleton or a specific DataManager) to prevent concurrent access issues.
+
+    - Contingency Plan – Load-On-Startup / Save-On-Change: Load all data into memory (Lists/Maps) at application startup and rewrite the full JSON file only when specific actions occur (like "Save" or "Finish Workout"), rather than keeping file streams open.
 
 ***
 
