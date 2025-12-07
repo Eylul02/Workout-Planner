@@ -350,6 +350,15 @@
   "imagePath" : null,
   "createdAt" : "2025-11-20T16:16:55.8176385"
 }, {
+  "id" : "69594799-5277-4424-b5b3-7735da4c31d4",
+  "name" : "test",
+  "description" : "",
+  "category" : "FLEXIBILITY",
+  "targetMuscles" : [ "SHOULDERS" ],
+  "equipment" : null,
+  "imagePath" : null,
+  "createdAt" : "2025-12-07T00:26:31.6045148"
+}, {
   "id" : "48dd48e7-b4c3-4f44-930b-60fcec342960",
   "name" : "Dumbbell Pullovers",
   "description" : "Lie on a bench and lower a dumbbell behind your head, keeping a slight bend in your elbows. Pull back to starting position, engaging your chest and lats.",

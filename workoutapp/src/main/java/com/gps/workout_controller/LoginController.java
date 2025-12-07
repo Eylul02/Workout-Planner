@@ -19,6 +19,9 @@ public class LoginController {
     private static final String USERS_FILE = "users.json";
     private final ObjectMapper mapper;
 
+    // Static field to hold the currently logged-in user (AC 5, 6)
+    private static User currentUser = null;
+
     public LoginController() {
         // Initializes the Mapper and registers the date module (for LocalDate to work properly)
         this.mapper = new ObjectMapper();
@@ -27,6 +30,25 @@ public class LoginController {
         // Ensures the file exists (creates an empty list if it doesn't)
         initFile();
     }
+
+    /**
+     * AC 5, 6: Provides access to the currently logged-in User instance.
+     * This is essential for controllers to manage user-specific data like favorites.
+     * @return The currently logged-in User object, or null.
+     */
+    public static User getCurrentUser() {
+        return currentUser;
+    }
+
+    /**
+     * Helper to set the current user (e.g., used by the main application class after login).
+     * This method must be called successfully after the login operation.
+     * @param user The user object to set as current.
+     */
+    public static void setCurrentUser(User user) {
+        currentUser = user;
+    }
+
 
     private void initFile() {
         File file = new File(USERS_FILE);
@@ -59,8 +81,9 @@ public class LoginController {
     }
 
     /**
-     * Updates an existing user's data in the users.json file.
-     * Used for saving settings (US10 persistence - Criteria 5).
+     * AC 6: Updates an existing user's data in the users.json file.
+     * This method is used by other controllers (like ExerciseLibraryController) to persist
+     * user changes (e.g., saving favorite status).
      */
     public void saveUser(User userToSave) throws IOException {
         List<User> users = loadUsers();
@@ -76,6 +99,7 @@ public class LoginController {
 
     /**
      * Attempts to log in by searching for the user in the list.
+     * Returns the User object upon success, but does NOT set the static currentUser field.
      */
     public User login(String username, String password) throws IllegalArgumentException, IOException {
         if (username == null || username.isBlank() || password == null || password.isBlank()) {
@@ -97,6 +121,8 @@ public class LoginController {
         if (!user.verifyPassword(password)) {
             throw new IllegalArgumentException("Invalid password.");
         }
+
+        // IMPORTANT: The main application must call setCurrentUser(user) after this succeeds.
 
         return user;
     }
