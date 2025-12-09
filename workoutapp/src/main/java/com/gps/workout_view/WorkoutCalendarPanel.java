@@ -57,10 +57,18 @@ public class WorkoutCalendarPanel {
         VBox container = new VBox(15);
         container.setPadding(new Insets(20));
         container.setStyle("-fx-background-color: #FAFAFA;");
+        // FIX TASK 32: Ensure main container fills width
+        container.setFillWidth(true);
 
         // 1. Calendar Section
         HBox navigationHeader = createNavigationHeader();
+
+        // FIX TASK 32: Wrap calendar in a container that allows centering if window is huge
+        VBox calendarWrapper = new VBox();
+        calendarWrapper.setAlignment(Pos.CENTER);
         this.daysContainer = createWeeklyView();
+        calendarWrapper.getChildren().add(this.daysContainer);
+        VBox.setVgrow(calendarWrapper, Priority.ALWAYS);
 
         // 2. History Section (AC 5)
         Label historyLabel = new Label("Workout History");
@@ -73,8 +81,9 @@ public class WorkoutCalendarPanel {
         loadWorkoutsForWeek(currentWeek);
         refreshHistory();
 
-        container.getChildren().addAll(navigationHeader, daysContainer, historyLabel, historyContainer);
-        VBox.setVgrow(daysContainer, Priority.ALWAYS);
+        container.getChildren().addAll(navigationHeader, calendarWrapper, historyLabel, historyContainer);
+        // Ensure calendar takes available space but respects its own constraints
+        VBox.setVgrow(calendarWrapper, Priority.ALWAYS);
 
         return container;
     }
@@ -125,12 +134,19 @@ public class WorkoutCalendarPanel {
         hbox.setPadding(new Insets(10));
         hbox.setStyle("-fx-background-color: #E0E0E0; -fx-border-radius: 5; -fx-background-radius: 5;");
 
+        // FIX TASK 32: Center the columns when window is very large
+        hbox.setAlignment(Pos.CENTER);
+
         for (int i = 0; i < 7; i++) {
             java.time.DayOfWeek day = DAYS_OF_WEEK[i];
             VBox dayColumn = new VBox(10);
             dayColumn.setPadding(new Insets(10));
             dayColumn.setStyle("-fx-background-color: #FFFFFF; -fx-border-radius: 5; -fx-background-radius: 5;");
-            dayColumn.setMinWidth(140);
+
+            // FIX TASK 32: Define strict constraints for column width
+            dayColumn.setMinWidth(120);
+            dayColumn.setPrefWidth(150);
+            dayColumn.setMaxWidth(220); // Prevent infinite stretching
             dayColumn.setPrefHeight(400);
 
             Label dayLabel = new Label(day.getDisplayName(TextStyle.SHORT, Locale.getDefault()));
@@ -141,7 +157,10 @@ public class WorkoutCalendarPanel {
 
             dayColumn.getChildren().add(dayLabel);
             hbox.getChildren().add(dayColumn);
-            HBox.setHgrow(dayColumn, Priority.ALWAYS);
+
+            // FIX TASK 32: Use SOMETIMES instead of ALWAYS so it respects MaxWidth
+            HBox.setHgrow(dayColumn, Priority.SOMETIMES);
+
             dayColumns.put(day, dayColumn);
         }
         return hbox;
@@ -245,9 +264,14 @@ public class WorkoutCalendarPanel {
 
         block.setStyle("-fx-background-color: " + color + "; -fx-background-radius: 5; -fx-cursor: hand;");
 
+        // FIX TASK 32: Ensure block fills the column width
+        block.setMaxWidth(Double.MAX_VALUE);
+
         Label nameLabel = new Label(workout.getName());
         nameLabel.setTextFill(Color.WHITE);
         nameLabel.setFont(Font.font("System", FontWeight.BOLD, 12));
+        // FIX TASK 32: Wrap text if workout name is too long for the column
+        nameLabel.setWrapText(true);
 
         if (workout.getStatus() == WorkoutStatus.CANCELLED) {
             nameLabel.setStyle("-fx-strikethrough: true;");
