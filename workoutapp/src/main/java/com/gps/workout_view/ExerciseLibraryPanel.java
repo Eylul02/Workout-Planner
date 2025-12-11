@@ -81,7 +81,6 @@ public class ExerciseLibraryPanel extends VBox { // Extend VBox for easier cente
         view.setCenter(centerPanel);
 
         // AC 4: Add the empty favorites message to the center/bottom area
-        // YENİLİK: Mesajdaki yıldız simgesi kalp ile değiştirildi.
         emptyFavoritesLabel = new Label("No favorite exercises yet. Click the ❤️ icon next to an exercise to add it!");
         emptyFavoritesLabel.setFont(Font.font("System", 16));
         emptyFavoritesLabel.setTextFill(Color.GRAY);
@@ -199,7 +198,6 @@ public class ExerciseLibraryPanel extends VBox { // Extend VBox for easier cente
         muscleGroupFilter.setOnAction(e -> filterExercises());
 
         // AC 4: Favorites Filter Toggle
-
         favoriteFilterToggle = new ToggleButton("❤ Favorites");
         favoriteFilterToggle.setTooltip(new Tooltip("Show only exercises marked as favorite (AC 4)"));
         favoriteFilterToggle.setMaxWidth(Double.MAX_VALUE);
@@ -875,6 +873,18 @@ public class ExerciseLibraryPanel extends VBox { // Extend VBox for easier cente
             contentBox.setPadding(new Insets(8));
             contentBox.setAlignment(Pos.CENTER_LEFT);
 
+            // UZUN METİNLER İÇİN: satır kaydırmayı aç
+            nameLabel.setWrapText(true);
+            categoryLabel.setWrapText(true);
+
+            // Label'ların max genişliğini ListView genişliğine bağla
+            nameLabel.maxWidthProperty().bind(
+                    ExerciseLibraryPanel.this.exerciseListView.widthProperty().subtract(80)
+            );
+            categoryLabel.maxWidthProperty().bind(
+                    ExerciseLibraryPanel.this.exerciseListView.widthProperty().subtract(80)
+            );
+
             VBox textContent = new VBox(5);
             textContent.getChildren().addAll(nameLabel, categoryLabel);
 
@@ -887,8 +897,12 @@ public class ExerciseLibraryPanel extends VBox { // Extend VBox for easier cente
             favoriteButton.setPrefSize(30, 30);
 
             contentBox.getChildren().addAll(textContent, spacer, favoriteButton);
-        }
 
+
+            prefWidthProperty().bind(
+                    ExerciseLibraryPanel.this.exerciseListView.widthProperty().subtract(20)
+            );
+        }
 
         @Override
         protected void updateItem(ExerciseDisplayData data, boolean empty) {
@@ -982,10 +996,15 @@ public class ExerciseLibraryPanel extends VBox { // Extend VBox for easier cente
             Tooltip tooltip = new Tooltip(message);
             // Temporarily show a tooltip near the button as a brief confirmation
             favoriteButton.setTooltip(tooltip);
-            tooltip.show(favoriteButton.getScene().getWindow(), favoriteButton.localToScreen(0, 0).getX(), favoriteButton.localToScreen(0, 0).getY() - 30);
+            tooltip.show(favoriteButton.getScene().getWindow(),
+                    favoriteButton.localToScreen(0, 0).getX(),
+                    favoriteButton.localToScreen(0, 0).getY() - 30);
 
             // Hide after a short delay
-            javafx.animation.KeyFrame frame = new javafx.animation.KeyFrame(javafx.util.Duration.seconds(1.5), event -> tooltip.hide());
+            javafx.animation.KeyFrame frame = new javafx.animation.KeyFrame(
+                    javafx.util.Duration.seconds(1.5),
+                    event -> tooltip.hide()
+            );
             javafx.animation.Timeline timeline = new javafx.animation.Timeline(frame);
             timeline.play();
         }

@@ -6,6 +6,7 @@ import java.io.*;
 import com.fasterxml.jackson.core.type.TypeReference;
 
 
+
 public class WorkoutCalendar {
     private Map<LocalDate, List<Workout>> workoutsByDate;
     private String filePath;
@@ -18,10 +19,54 @@ public class WorkoutCalendar {
         loadFromFile();
     }
 
+    public WorkoutCalendar(String userId, String customFilePath) {
+        this.userId = userId;
+        this.workoutsByDate = new HashMap<>();
+        this.filePath = customFilePath;
+        loadFromFile();
+    }
+
+    // New private helper for update
+    private void updateWorkoutIndex(Workout workout) {
+        LocalDate oldDate = null;
+        for (Map.Entry<LocalDate, List<Workout>> entry : workoutsByDate.entrySet()) {
+            // Remove the old instance from the date map, if it exists, and re-add the updated one.
+            if (entry.getValue().removeIf(w -> w.getId().equals(workout.getId()))) {
+                oldDate = entry.getKey();
+                break;
+            }
+        }
+
+        // Add the updated workout to its scheduled date list
+        workoutsByDate.computeIfAbsent(workout.getScheduledDate(),
+                k -> new ArrayList<>()).add(workout);
+    }
+
     public void addWorkout(Workout workout) {
         workoutsByDate.computeIfAbsent(workout.getScheduledDate(),
                 k -> new ArrayList<>()).add(workout);
         saveToFile();
+    }
+
+    // AC 4: New method to update existing workout
+    public void updateWorkout(Workout workout) {
+        updateWorkoutIndex(workout);
+        workout.markAsModified(); // AC 7: Update timestamp
+        saveToFile();
+    }
+
+    // AC 5: New method to delete a workout
+    public void deleteWorkout(Workout workout) {
+        LocalDate date = workout.getScheduledDate();
+        if (workoutsByDate.containsKey(date)) {
+            workoutsByDate.get(date).removeIf(w -> w.getId().equals(workout.getId()));
+
+            // Cleanup: remove date entry if list is empty
+            if (workoutsByDate.get(date).isEmpty()) {
+                workoutsByDate.remove(date);
+            }
+            saveToFile();
+        }
     }
 
     public List<Workout> getWorkoutsForDate(LocalDate date) {

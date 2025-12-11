@@ -1,17 +1,4 @@
 [ {
-  "id" : "bf5c1293-bb9c-4757-ab82-0500be30b9d1",
-  "username" : "Admin",
-  "password" : "Admin",
-  "dateOfBirth" : null,
-  "weight" : 0.0,
-  "height" : 0.0,
-  "fitnessGoals" : [ ],
-  "notificationsEnabled" : true,
-  "notificationReminderMinutes" : 30,
-  "notificationSoundEnabled" : true,
-  "vibrationEnabled" : true,
-  "favoriteExerciseIds" : [ ]
-}, {
   "id" : "a1793df0-3d53-4366-80f4-5ad2ba045ad6",
   "username" : "joao",
   "password" : "1234",
@@ -75,5 +62,18 @@
   "notificationReminderMinutes" : 45,
   "notificationSoundEnabled" : true,
   "vibrationEnabled" : true,
-  "favoriteExerciseIds" : [ "081829e6-3742-4083-a9b8-0dabed54d931", "618b2505-b49d-48db-84ad-497c8c0110ee", "010c6274-e219-4a2c-ab0c-801fc47a69a5" ]
+  "favoriteExerciseIds" : [ "081829e6-3742-4083-a9b8-0dabed54d931", "618b2505-b49d-48db-84ad-497c8c0110ee" ]
+}, {
+  "id" : "bf5c1293-bb9c-4757-ab82-0500be30b9d1",
+  "username" : "Admin",
+  "password" : "Admin",
+  "dateOfBirth" : null,
+  "weight" : 0.0,
+  "height" : 0.0,
+  "fitnessGoals" : [ ],
+  "notificationsEnabled" : true,
+  "notificationReminderMinutes" : 30,
+  "notificationSoundEnabled" : true,
+  "vibrationEnabled" : true,
+  "favoriteExerciseIds" : [ "081829e6-3742-4083-a9b8-0dabed54d931", "618b2505-b49d-48db-84ad-497c8c0110ee" ]
 } ]

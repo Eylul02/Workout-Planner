@@ -31,6 +31,12 @@ import com.gps.workout_data.SetCompletion;
 
 import java.util.ArrayList;
 
+// AC 8 Imports for Auto-Dismissing Message
+import javafx.stage.Stage;
+import javafx.stage.Popup;
+import javafx.animation.PauseTransition;
+import javafx.util.Duration;
+
 public class WorkoutCalendarPanel {
 
     private static final java.time.DayOfWeek[] DAYS_OF_WEEK = java.time.DayOfWeek.values();
@@ -57,10 +63,18 @@ public class WorkoutCalendarPanel {
         VBox container = new VBox(15);
         container.setPadding(new Insets(20));
         container.setStyle("-fx-background-color: #FAFAFA;");
+        // FIX TASK 32: Ensure main container fills width
+        container.setFillWidth(true);
 
         // 1. Calendar Section
         HBox navigationHeader = createNavigationHeader();
+
+        // FIX TASK 32: Wrap calendar in a container that allows centering if window is huge
+        VBox calendarWrapper = new VBox();
+        calendarWrapper.setAlignment(Pos.CENTER);
         this.daysContainer = createWeeklyView();
+        calendarWrapper.getChildren().add(this.daysContainer);
+        VBox.setVgrow(calendarWrapper, Priority.ALWAYS);
 
         // 2. History Section (AC 5)
         Label historyLabel = new Label("Workout History");
@@ -73,8 +87,9 @@ public class WorkoutCalendarPanel {
         loadWorkoutsForWeek(currentWeek);
         refreshHistory();
 
-        container.getChildren().addAll(navigationHeader, daysContainer, historyLabel, historyContainer);
-        VBox.setVgrow(daysContainer, Priority.ALWAYS);
+        container.getChildren().addAll(navigationHeader, calendarWrapper, historyLabel, historyContainer);
+        // Ensure calendar takes available space but respects its own constraints
+        VBox.setVgrow(calendarWrapper, Priority.ALWAYS);
 
         return container;
     }
@@ -125,12 +140,19 @@ public class WorkoutCalendarPanel {
         hbox.setPadding(new Insets(10));
         hbox.setStyle("-fx-background-color: #E0E0E0; -fx-border-radius: 5; -fx-background-radius: 5;");
 
+        // FIX TASK 32: Center the columns when window is very large
+        hbox.setAlignment(Pos.CENTER);
+
         for (int i = 0; i < 7; i++) {
             java.time.DayOfWeek day = DAYS_OF_WEEK[i];
             VBox dayColumn = new VBox(10);
             dayColumn.setPadding(new Insets(10));
             dayColumn.setStyle("-fx-background-color: #FFFFFF; -fx-border-radius: 5; -fx-background-radius: 5;");
-            dayColumn.setMinWidth(140);
+
+            // FIX TASK 32: Define strict constraints for column width
+            dayColumn.setMinWidth(120);
+            dayColumn.setPrefWidth(150);
+            dayColumn.setMaxWidth(220); // Prevent infinite stretching
             dayColumn.setPrefHeight(400);
 
             Label dayLabel = new Label(day.getDisplayName(TextStyle.SHORT, Locale.getDefault()));
@@ -141,7 +163,10 @@ public class WorkoutCalendarPanel {
 
             dayColumn.getChildren().add(dayLabel);
             hbox.getChildren().add(dayColumn);
-            HBox.setHgrow(dayColumn, Priority.ALWAYS);
+
+            // FIX TASK 32: Use SOMETIMES instead of ALWAYS so it respects MaxWidth
+            HBox.setHgrow(dayColumn, Priority.SOMETIMES);
+
             dayColumns.put(day, dayColumn);
         }
         return hbox;
@@ -198,6 +223,14 @@ public class WorkoutCalendarPanel {
             row.setPadding(new Insets(5));
             row.setStyle("-fx-border-color: #EEE; -fx-border-width: 0 0 1 0;");
 
+            // AC 1: History workouts clickable for edit/details
+            row.setOnMouseClicked(event -> showWorkoutDetailsPopup(w));
+            if (w.getStatus() == WorkoutStatus.COMPLETED) {
+                row.setStyle(row.getStyle() + " -fx-background-color: #f5fff5; -fx-cursor: hand;");
+            } else {
+                row.setStyle(row.getStyle() + " -fx-background-color: #f7f7f7; -fx-cursor: hand;");
+            }
+
             Label statusLabel = new Label(w.getStatus().toString());
             statusLabel.setPrefWidth(100);
             statusLabel.setFont(Font.font("System", FontWeight.BOLD, 12));
@@ -214,7 +247,13 @@ public class WorkoutCalendarPanel {
             Label nameLabel = new Label(w.getName());
             nameLabel.setFont(Font.font("System", FontWeight.BOLD, 14));
 
-            Label dateLabel = new Label(w.getScheduledDate().toString());
+            // AC 7: Display last modified timestamp (optional indicator)
+            String dateText = w.getScheduledDate().toString();
+            if (w.getLastModifiedAt() != null && !w.getLastModifiedAt().toLocalDate().isEqual(w.getScheduledDate())) {
+                dateText += " (Modified: " + w.getLastModifiedAt().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")) + ")";
+            }
+
+            Label dateLabel = new Label(dateText);
             dateLabel.setTextFill(Color.GRAY);
 
             infoBox.getChildren().addAll(nameLabel, dateLabel);
@@ -245,9 +284,14 @@ public class WorkoutCalendarPanel {
 
         block.setStyle("-fx-background-color: " + color + "; -fx-background-radius: 5; -fx-cursor: hand;");
 
+        // FIX TASK 32: Ensure block fills the column width
+        block.setMaxWidth(Double.MAX_VALUE);
+
         Label nameLabel = new Label(workout.getName());
         nameLabel.setTextFill(Color.WHITE);
         nameLabel.setFont(Font.font("System", FontWeight.BOLD, 12));
+        // FIX TASK 32: Wrap text if workout name is too long for the column
+        nameLabel.setWrapText(true);
 
         if (workout.getStatus() == WorkoutStatus.CANCELLED) {
             nameLabel.setStyle("-fx-strikethrough: true;");
@@ -264,6 +308,41 @@ public class WorkoutCalendarPanel {
 
         block.setOnMouseClicked(event -> showWorkoutDetailsPopup(workout));
         return block;
+    }
+
+    // AC 8: Helper method for auto-dismissing confirmation messages
+    private void showAutoDismissingConfirmation(String title, String content) {
+        // Fallback in case view is not yet initialized or parent is missing
+        if (daysContainer == null || daysContainer.getScene() == null) {
+            Alert fallback = new Alert(Alert.AlertType.INFORMATION);
+            fallback.setTitle(title);
+            fallback.setHeaderText(null);
+            fallback.setContentText(content);
+            fallback.show();
+            return;
+        }
+
+        Stage stage = (Stage) daysContainer.getScene().getWindow();
+
+        Label messageLabel = new Label(content);
+        messageLabel.setFont(Font.font("System", FontWeight.BOLD, 14));
+        messageLabel.setTextFill(Color.WHITE);
+
+        StackPane popupLayout = new StackPane(messageLabel);
+        popupLayout.setStyle("-fx-background-color: rgba(50, 200, 50, 0.9); -fx-padding: 15; -fx-background-radius: 5; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 5, 0, 0, 0);");
+
+        final Popup popup = new Popup();
+        popup.getContent().add(popupLayout);
+
+        // Position the popup near the center-bottom of the primary stage
+        popup.show(stage,
+                stage.getX() + (stage.getWidth() - popupLayout.prefWidth(-1)) / 2,
+                stage.getY() + stage.getHeight() - 100);
+
+        // Close the popup after 3 seconds
+        PauseTransition delay = new PauseTransition(Duration.seconds(3));
+        delay.setOnFinished(e -> popup.hide());
+        delay.play();
     }
 
     private void showWorkoutDetailsPopup(Workout workout) {
@@ -285,6 +364,11 @@ public class WorkoutCalendarPanel {
             content.append("Reason: ").append(workout.getCancellationReason()).append("\n");
         }
 
+        // AC 7: Display modified timestamp
+        if (workout.getLastModifiedAt() != null) {
+            content.append("Last Modified: ").append(workout.getLastModifiedAt().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"))).append("\n");
+        }
+
         content.append("\nExercises:\n");
 
         List<WorkoutExercise> exercises = workout.getExercises();
@@ -300,8 +384,9 @@ public class WorkoutCalendarPanel {
                     content.append(String.format("   (Planned: %d sets x %d reps)\n", we.getSets(), we.getReps()));
                 } else {
                     for (com.gps.workout_data.SetCompletion set : we.getCompletedSets()) {
-                        content.append(String.format("   - Set %d: %d reps - %.1f kg\n",
-                                set.getSetNumber(), set.getRepsCompleted(), set.getWeightUsed()));
+                        String durationInfo = set.getDurationSeconds() > 0 ? String.format(" - %d s", set.getDurationSeconds()) : "";
+                        content.append(String.format("   - Set %d: %d reps - %.1f kg%s\n",
+                                set.getSetNumber(), set.getRepsCompleted(), set.getWeightUsed(), durationInfo));
                     }
                 }
             }
@@ -327,19 +412,29 @@ public class WorkoutCalendarPanel {
             dialog.getDialogPane().getButtonTypes().add(cancelButtonType);
         }
 
+        // AC 1: Edit option is accessible from workout details view (for COMPLETED workouts)
         if (workout.getStatus() == WorkoutStatus.COMPLETED) {
-            ButtonType relogButtonType = new ButtonType("Re-log Workout", ButtonBar.ButtonData.OK_DONE);
-            dialog.getDialogPane().getButtonTypes().add(relogButtonType);
+            ButtonType editButtonType = new ButtonType("Edit Log", ButtonBar.ButtonData.OK_DONE); // AC 1
+            dialog.getDialogPane().getButtonTypes().add(editButtonType);
         }
+
+        // AC 5: Delete option for all workouts
+        ButtonType deleteButtonType = new ButtonType("Delete Workout", ButtonBar.ButtonData.OTHER); // AC 5
+        dialog.getDialogPane().getButtonTypes().add(deleteButtonType);
+
 
         java.util.Optional<ButtonType> result = dialog.showAndWait();
 
         if (result.isPresent()) {
             ButtonType type = result.get();
-            if (type.getText().equals("Complete Workout") || type.getText().equals("Re-log Workout")) {
-                showLogCompletionDialog(workout);
+            if (type.getText().equals("Complete Workout")) {
+                showLogScheduledWorkoutDialog(workout);
+            } else if (type.getText().equals("Edit Log")) { // AC 1, 2, 3, 4
+                showEditWorkoutDialog(workout);
             } else if (type.getText().equals("Cancel Workout")) {
                 showCancelConfirmationDialog(workout);
+            } else if (type.getText().equals("Delete Workout")) { // AC 5
+                showDeleteConfirmationDialog(workout);
             }
         }
     }
@@ -370,15 +465,31 @@ public class WorkoutCalendarPanel {
             String reason = reasonArea.getText().trim();
             workoutCalendarController.cancelWorkout(workout, reason.isEmpty() ? null : reason);
 
-            Alert confirmation = new Alert(Alert.AlertType.INFORMATION);
-            confirmation.setTitle("Success");
-            confirmation.setHeaderText(null);
-            confirmation.setContentText("Workout cancelled");
-            confirmation.showAndWait();
+            // AC 8: Confirmation using auto-dismissing helper
+            showAutoDismissingConfirmation("Success", "Workout cancelled");
         }
     }
 
-    private void showLogCompletionDialog(Workout workout) {
+    // AC 5: Method to handle workout deletion
+    private void showDeleteConfirmationDialog(Workout workout) {
+        Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmation.setTitle("Confirm Deletion");
+        // AC 5: Confirmation message
+        confirmation.setHeaderText("Are you sure you want to delete this workout?");
+        confirmation.setContentText("This action cannot be undone. The workout will be permanently removed from your calendar and history.");
+
+        Optional<ButtonType> result = confirmation.showAndWait();
+
+        if (result.isPresent() && result.get() == ButtonType.OK) {
+            workoutCalendarController.deleteWorkout(workout);
+
+            // AC 8: Confirmation using auto-dismissing helper
+            showAutoDismissingConfirmation("Success", "Workout deleted successfully.");
+        }
+    }
+
+    // Renamed original method for logging a *scheduled* workout
+    private void showLogScheduledWorkoutDialog(Workout workout) {
         Dialog<ButtonType> dialog = new Dialog<>();
         dialog.setTitle("Log Workout Completion");
         dialog.setHeaderText("Log results for: " + workout.getName());
@@ -406,16 +517,32 @@ public class WorkoutCalendarPanel {
 
             for (int i = 1; i <= we.getSets(); i++) {
                 Label setLabel = new Label("Set " + i);
+
+                // Spinners initialization
                 Spinner<Integer> repsSpinner = new Spinner<>(0, 100, we.getReps());
                 repsSpinner.setPrefWidth(70);
                 Spinner<Double> weightSpinner = new Spinner<>(0.0, 500.0, we.getWeight(), 0.5);
                 weightSpinner.setEditable(true);
                 weightSpinner.setPrefWidth(80);
 
-                HBox row = new HBox(10, setLabel, new Label("Reps:"), repsSpinner, new Label("Weight:"), weightSpinner);
+                // AC 2: Duration Spinner
+                Spinner<Integer> durationSpinner = new Spinner<>(0, 999, we.getDurationSeconds());
+                durationSpinner.setPrefWidth(80);
+
+                HBox row = new HBox(10, setLabel,
+                        new Label("Reps:"), repsSpinner,
+                        new Label("Weight:"), weightSpinner);
+
+                // Only show duration for exercises with non-zero planned duration
+                if (we.getDurationSeconds() > 0 || we.getReps() == 0) {
+                    row.getChildren().addAll(new Label("Duration (s):"), durationSpinner);
+                }
+
                 row.setAlignment(Pos.CENTER_LEFT);
                 setsBox.getChildren().add(row);
-                setSpinners.add(new Spinners(repsSpinner, weightSpinner));
+
+                // Store all spinners
+                setSpinners.add(new Spinners(repsSpinner, weightSpinner, durationSpinner));
             }
             content.getChildren().addAll(exLabel, setsBox);
         }
@@ -435,7 +562,11 @@ public class WorkoutCalendarPanel {
                     List<Spinners> spinners = entry.getValue();
                     int setNumber = 1;
                     for (Spinners s : spinners) {
-                        we.recordSetCompletion(setNumber, s.repsSpinner.getValue(), s.weightSpinner.getValue());
+                        // Use the new recordSetCompletion method with duration
+                        we.recordSetCompletion(setNumber,
+                                s.repsSpinner.getValue(),
+                                s.weightSpinner.getValue(),
+                                s.durationSpinner.getValue());
                         setNumber++;
                     }
                 }
@@ -448,13 +579,266 @@ public class WorkoutCalendarPanel {
         dialog.showAndWait();
     }
 
+    // AC 1, 2, 3, 4, 7: Method to handle editing a completed workout
+    private void showEditWorkoutDialog(Workout workout) {
+        Dialog<ButtonType> dialog = new Dialog<>();
+        dialog.setTitle("Edit Logged Workout");
+        dialog.setHeaderText("Editing results for: " + workout.getName());
+
+        VBox content = new VBox(15);
+        content.setPadding(new Insets(10));
+
+        VBox exercisesContainer = new VBox(10);
+        content.getChildren().add(exercisesContainer);
+
+        // This map tracks the current state of exercises and their spinners in the dialog
+        Map<WorkoutExercise, List<Spinners>> exerciseSpinners = new HashMap<>();
+
+        // Utility Function to build an exercise row (AC 2)
+        java.util.function.Consumer<WorkoutExercise> addExerciseRow = we -> {
+            VBox exerciseRow = new VBox(5);
+
+            HBox header = new HBox(10);
+            header.setAlignment(Pos.CENTER_LEFT);
+
+            Exercise exercise = exerciseLibraryController.getExerciseById(we.getExerciseId());
+            String exName = (exercise != null) ? exercise.getName() : "Unknown Exercise";
+
+            Label exLabel = new Label(exName);
+            exLabel.setFont(Font.font("System", FontWeight.BOLD, 14));
+            HBox.setHgrow(exLabel, Priority.ALWAYS);
+
+            Button removeButton = new Button("Remove"); // AC 3: Remove exercises
+            removeButton.setStyle("-fx-text-fill: red; -fx-background-color: transparent; -fx-cursor: hand;");
+
+            header.getChildren().addAll(exLabel, removeButton);
+            exerciseRow.getChildren().add(header);
+
+            VBox setsBox = new VBox(5);
+            setsBox.setPadding(new Insets(0, 0, 0, 10));
+            exerciseRow.getChildren().add(setsBox);
+
+            List<Spinners> setSpinners = new ArrayList<>();
+            exerciseSpinners.put(we, setSpinners);
+
+            // Use the *completed* sets as the source of truth for editing (AC 2)
+            List<SetCompletion> completedSets = we.getCompletedSets();
+
+            if (completedSets == null || completedSets.isEmpty()) {
+                // If completed sets are missing (e.g., from a newly added exercise), initialize them
+                completedSets = new ArrayList<>();
+                for (int i = 1; i <= we.getSets(); i++) {
+                    completedSets.add(new SetCompletion(i, we.getReps(), we.getWeight(), we.getDurationSeconds()));
+                }
+            }
+
+            int setNumber = 1;
+            for (SetCompletion set : completedSets) {
+                Label setLabel = new Label("Set " + setNumber);
+
+                // AC 2: Reps/Weight/Duration modification
+                Spinner<Integer> repsSpinner = new Spinner<>(0, 100, set.getRepsCompleted());
+                repsSpinner.setPrefWidth(70);
+
+                Spinner<Double> weightSpinner = new Spinner<>(0.0, 500.0, set.getWeightUsed(), 0.5);
+                weightSpinner.setEditable(true);
+                weightSpinner.setPrefWidth(80);
+
+                // AC 2: Duration Spinner - read from SetCompletion
+                Spinner<Integer> durationSpinner = new Spinner<>(0, 999, set.getDurationSeconds());
+                durationSpinner.setPrefWidth(80);
+
+                HBox row = new HBox(10, setLabel,
+                        new Label("Reps:"), repsSpinner,
+                        new Label("Weight:"), weightSpinner);
+
+                // Only show duration if the logged set has duration or if it's a planned duration exercise (reps == 0)
+                if (set.getDurationSeconds() > 0 || we.getReps() == 0) {
+                    row.getChildren().addAll(new Label("Duration (s):"), durationSpinner);
+                }
+
+                row.setAlignment(Pos.CENTER_LEFT);
+                setsBox.getChildren().add(row);
+
+                // Store all spinners
+                setSpinners.add(new Spinners(repsSpinner, weightSpinner, durationSpinner));
+                setNumber++;
+            }
+
+            // AC 3: Remove button action
+            removeButton.setOnAction(e -> {
+                Alert confirmRemove = new Alert(Alert.AlertType.CONFIRMATION);
+                confirmRemove.setTitle("Confirm Removal");
+                confirmRemove.setHeaderText("Remove Exercise: " + exName + "?");
+                confirmRemove.setContentText("This will remove all logged results for this exercise from the workout. This action cannot be undone on 'Cancel'."); // AC 3 Confirmation
+
+                Optional<ButtonType> removeResult = confirmRemove.showAndWait();
+                if (removeResult.isPresent() && removeResult.get() == ButtonType.OK) {
+                    exercisesContainer.getChildren().remove(exerciseRow);
+                    exerciseSpinners.remove(we); // Exclude from saving
+                }
+            });
+
+            exercisesContainer.getChildren().add(exerciseRow);
+        };
+
+        // Populate the dialog with existing exercises
+        workout.getExercises().forEach(addExerciseRow);
+
+        // Add new exercise button (AC 3)
+        Button addExerciseButton = new Button("+ Add Exercise");
+        addExerciseButton.setOnAction(e -> {
+            showAddExerciseDialog(newExercise -> {
+
+                WorkoutExercise newWe = new WorkoutExercise(newExercise.getExerciseId(), newExercise.getSets(), newExercise.getReps());
+                newWe.setWeight(newExercise.getWeight());
+                newWe.setDurationSeconds(newExercise.getDurationSeconds()); // Preserve planned duration
+
+                // Create the initial completed sets based on planned sets for editing
+                for (int i = 1; i <= newExercise.getSets(); i++) {
+                    newWe.recordSetCompletion(i, newExercise.getReps(), newExercise.getWeight(), newExercise.getDurationSeconds());
+                }
+
+                // Add the new row to the dialog (AC 3)
+                addExerciseRow.accept(newWe);
+            });
+        });
+
+        content.getChildren().add(addExerciseButton);
+
+        ScrollPane scrollPane = new ScrollPane(content);
+        scrollPane.setFitToWidth(true);
+        scrollPane.setPrefWidth(500);
+        scrollPane.setPrefHeight(450);
+
+        dialog.getDialogPane().setContent(scrollPane);
+
+        ButtonType saveButtonType = new ButtonType("Save Changes", ButtonBar.ButtonData.OK_DONE); // AC 4
+        ButtonType cancelButtonType = new ButtonType("Cancel", ButtonBar.ButtonData.CANCEL_CLOSE); // AC 4
+        dialog.getDialogPane().getButtonTypes().addAll(saveButtonType, cancelButtonType);
+
+        dialog.setResultConverter(buttonType -> {
+            if (buttonType == saveButtonType) {
+                // AC 4: Save Changes logic
+                List<WorkoutExercise> updatedExercises = new ArrayList<>();
+
+                for (Map.Entry<WorkoutExercise, List<Spinners>> entry : exerciseSpinners.entrySet()) {
+                    WorkoutExercise we = entry.getKey();
+                    List<Spinners> spinners = entry.getValue();
+
+                    // Clear old set completions before recording new ones
+                    if (we.getCompletedSets() != null) {
+                        we.getCompletedSets().clear();
+                    }
+
+                    int setNumber = 1;
+                    for (Spinners s : spinners) {
+                        // AC 2: Record the new modified values, including duration
+                        we.recordSetCompletion(setNumber,
+                                s.repsSpinner.getValue(),
+                                s.weightSpinner.getValue(),
+                                s.durationSpinner.getValue());
+                        setNumber++;
+                    }
+
+                    // Update the planned sets to reflect the number of logged sets
+                    we.setSets(spinners.size());
+
+                    // Re-calculate orderIndex and add to the new list
+                    we.setOrderIndex(updatedExercises.size());
+                    updatedExercises.add(we);
+                }
+
+                // Final update on the workout object
+                workout.setExercises(updatedExercises);
+
+                // AC 4, 6: Persist changes and update statistics
+                workoutCalendarController.updateWorkout(workout);
+
+                // AC 8: Confirmation using auto-dismissing helper
+                showAutoDismissingConfirmation("Success", "Workout updated successfully.");
+            }
+            return buttonType;
+        });
+
+        dialog.showAndWait();
+    }
+
+    // AC 3: Helper method for selecting and setting up a new exercise in the edit dialog
+    private void showAddExerciseDialog(java.util.function.Consumer<WorkoutExercise> onExerciseAdded) {
+        Dialog<WorkoutExercise> dialog = new Dialog<>();
+        dialog.setTitle("Add Exercise");
+        dialog.setHeaderText("Enter details for the new exercise.");
+
+        GridPane grid = new GridPane();
+        grid.setHgap(10);
+        grid.setVgap(10);
+        grid.setPadding(new Insets(20, 150, 10, 10));
+
+        TextField exerciseIdField = new TextField();
+        exerciseIdField.setPromptText("Enter Exercise ID (e.g., squat)");
+
+        Spinner<Integer> setsSpinner = new Spinner<>(1, 20, 3);
+        Spinner<Integer> repsSpinner = new Spinner<>(0, 100, 10);
+        Spinner<Double> weightSpinner = new Spinner<>(0.0, 500.0, 0.0, 5.0);
+        weightSpinner.setEditable(true);
+        Spinner<Integer> durationSpinner = new Spinner<>(0, 999, 0); // New duration input
+
+        grid.add(new Label("Exercise ID:"), 0, 0);
+        grid.add(exerciseIdField, 1, 0);
+        grid.add(new Label("Planned Sets:"), 0, 1);
+        grid.add(setsSpinner, 1, 1);
+        grid.add(new Label("Planned Reps:"), 0, 2);
+        grid.add(repsSpinner, 1, 2);
+        grid.add(new Label("Start Weight (kg):"), 0, 3);
+        grid.add(weightSpinner, 1, 3);
+        grid.add(new Label("Duration (s):"), 0, 4); // New duration input
+        grid.add(durationSpinner, 1, 4);
+
+        dialog.getDialogPane().setContent(grid);
+        dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+
+        dialog.setResultConverter(dialogButton -> {
+            if (dialogButton == ButtonType.OK) {
+                String exerciseId = exerciseIdField.getText();
+                int sets = setsSpinner.getValue();
+                int reps = repsSpinner.getValue();
+                double weight = weightSpinner.getValue();
+                int duration = durationSpinner.getValue();
+
+                if (exerciseId.trim().isEmpty() /*|| exerciseLibraryController.getExerciseById(exerciseId) == null*/) {
+                    Alert error = new Alert(Alert.AlertType.ERROR, "Invalid or unknown Exercise ID. Please enter a valid ID.", ButtonType.OK);
+                    error.showAndWait();
+                    return null;
+                }
+
+                // Create a temporary WorkoutExercise object holding the *planned* values
+                WorkoutExercise we = new WorkoutExercise(exerciseId, sets, reps);
+                we.setWeight(weight);
+                we.setDurationSeconds(duration); // Store planned duration
+                return we;
+            }
+            return null;
+        });
+
+        Optional<WorkoutExercise> result = dialog.showAndWait();
+        result.ifPresent(onExerciseAdded);
+    }
+
+
     private static class Spinners {
         final Spinner<Integer> repsSpinner;
         final Spinner<Double> weightSpinner;
+        final Spinner<Integer> durationSpinner; // AC 2: New field
 
         Spinners(Spinner<Integer> repsSpinner, Spinner<Double> weightSpinner) {
+            this(repsSpinner, weightSpinner, new Spinner<>(0, 999, 0));
+        }
+
+        Spinners(Spinner<Integer> repsSpinner, Spinner<Double> weightSpinner, Spinner<Integer> durationSpinner) {
             this.repsSpinner = repsSpinner;
             this.weightSpinner = weightSpinner;
+            this.durationSpinner = durationSpinner;
         }
     }
 }
