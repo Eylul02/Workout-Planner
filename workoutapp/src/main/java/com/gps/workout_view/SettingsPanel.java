@@ -1,6 +1,9 @@
 package com.gps.workout_view;
 
+import com.gps.workout_controller.GoalController;
 import com.gps.workout_controller.LoginController;
+import com.gps.workout_controller.UserStatisticsController;
+import com.gps.workout_controller.WorkoutCalendarController;
 import com.gps.workout_data.User;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -15,6 +18,7 @@ import javafx.scene.Scene;
 import javafx.stage.Modality;
 // -----------------------------------------
 import java.io.IOException;
+import java.util.Optional;
 
 /**
  * Task 31 - Settings Panel Skeleton
@@ -27,16 +31,28 @@ public class SettingsPanel extends VBox {
     private static final String ACCENT_COLOR = "#1976D2";
     private static final String TEXT_COLOR = "#212121";
     private static final String LIGHT_GRAY = "#F5F5F5";
+    private static final String DELETE_COLOR = "#F44336";
 
-    // --- ADDED/MODIFIED FIELDS ---
     private final User currentUser;
     private final LoginController loginController;
-    // -----------------------------
+    private final WorkoutCalendarController calendarController;
+    private final GoalController goalController;
+    private final UserStatisticsController statisticsController;
+    private final Runnable onLogout;
 
-    // MODIFIED CONSTRUCTOR: Now accepts User and LoginController
-    public SettingsPanel(User currentUser, LoginController loginController) {
+    // MODIFIED CONSTRUCTOR: Accepts all necessary controllers and logout callback
+    public SettingsPanel(User currentUser,
+                         LoginController loginController,
+                         WorkoutCalendarController calendarController,
+                         GoalController goalController,
+                         UserStatisticsController statisticsController,
+                         Runnable onLogout) {
         this.currentUser = currentUser;
         this.loginController = loginController;
+        this.calendarController = calendarController;
+        this.goalController = goalController;
+        this.statisticsController = statisticsController;
+        this.onLogout = onLogout;
 
         // Mobile-optimized spacing and padding
         this.setSpacing(0);
@@ -134,7 +150,7 @@ public class SettingsPanel extends VBox {
     }
 
     /**
-     * Settings Section Template - Following ExerciseLibraryPanel fieldBox pattern
+     * Settings Section Template
      */
     private VBox createSettingsSection(String title, String description, VBox content) {
         VBox section = new VBox(10);
@@ -158,7 +174,7 @@ public class SettingsPanel extends VBox {
         descLabel.setTextFill(Color.web("#666"));
         descLabel.setWrapText(true);
 
-        // Separator - Same as ExerciseLibraryPanel
+        // Separator
         Region separator = new Region();
         separator.setPrefHeight(2);
         separator.setStyle("-fx-background-color: " + LIGHT_GRAY + ";");
@@ -175,12 +191,9 @@ public class SettingsPanel extends VBox {
                 System.out.println("User settings saved: " + successMessage);
             } catch (IOException e) {
                 System.err.println("Error saving user settings: " + e.getMessage());
-                // In a real app, show an error alert here.
             }
         }
     }
-    // ----------------------------------------
-
 
     /**
      * Profile Settings - User profile editing (ATUALIZADO)
@@ -201,10 +214,8 @@ public class SettingsPanel extends VBox {
         heightBox.setOnMouseClicked(e -> showEditProfileDialog());
 
         // Profile actions
-        HBox changePhotoBox = createActionSetting("Change Profile Photo", "Change");
-
-        // Botão Edit Profile
-        HBox editProfileBox = createActionSetting("Edit Profile", "Edit");
+        HBox changePhotoBox = createActionSetting("Change Profile Photo", "Change", null);
+        HBox editProfileBox = createActionSetting("Edit Profile", "Edit", null);
 
         // Adicionar ação ao botão "Edit" dentro do HBox
         if (editProfileBox.getChildren().size() > 1 && editProfileBox.getChildren().get(1) instanceof Button) {
@@ -321,24 +332,23 @@ public class SettingsPanel extends VBox {
     }
 
     /**
-     * Notification Settings - Implements AC 1 (Enable/Disable) and AC 6 (Reminder Time)
+     * Notification Settings
      */
     private VBox createNotificationSettingsContent() {
         VBox content = new VBox(10);
         content.setPadding(new Insets(10, 0, 0, 0));
 
-        // AC 1: Enable/Disable Notifications
+        // Enable/Disable Notifications
         HBox enableNotificationsBox = createToggleSetting(
                 "Enable Workout Reminders",
-                currentUser.isNotificationsEnabled(), // Load current state
+                currentUser.isNotificationsEnabled(),
                 (ToggleSwitch toggle) -> {
                     currentUser.setNotificationsEnabled(toggle.isSelected());
-                    saveUser("Notifications enabled state updated."); // AC 5: Setting persists
+                    saveUser("Notifications enabled state updated.");
                 }
         );
 
-        // AC 6 (partial): Set reminder time
-        // The display value must be dynamically fetched and updated
+        // Set reminder time
         HBox reminderTimeBox = createEditableSettingRow(
                 "Reminder Time Before Workout",
                 String.valueOf(currentUser.getNotificationReminderMinutes()) + " minutes",
@@ -347,11 +357,10 @@ public class SettingsPanel extends VBox {
                 (newValue) -> {
                     try {
                         int minutes = Integer.parseInt(newValue.trim());
-                        if (minutes >= 5 && minutes <= 120) { // Set reasonable bounds
+                        if (minutes >= 5 && minutes <= 120) {
                             currentUser.setNotificationReminderMinutes(minutes);
-                            saveUser("Reminder minutes updated to " + minutes); // AC 5: Setting persists
+                            saveUser("Reminder minutes updated to " + minutes);
                         } else {
-                            // Show error message
                             Alert alert = new Alert(Alert.AlertType.ERROR);
                             alert.setTitle("Input Error");
                             alert.setHeaderText(null);
@@ -368,7 +377,6 @@ public class SettingsPanel extends VBox {
                 }
         );
 
-
         HBox soundBox = createToggleSetting("Notification Sound", true, null);
         HBox vibrationBox = createToggleSetting("Vibration", true, null);
 
@@ -377,7 +385,7 @@ public class SettingsPanel extends VBox {
     }
 
     /**
-     * Appearance Settings - Global UI preferences
+     * Appearance Settings
      */
     private VBox createAppearanceSettingsContent() {
         VBox content = new VBox(10);
@@ -392,7 +400,7 @@ public class SettingsPanel extends VBox {
     }
 
     /**
-     * Data Settings - Privacy and data management
+     * Data Settings - Includes Reset and Delete Account options
      */
     private VBox createDataSettingsContent() {
         VBox content = new VBox(10);
@@ -400,32 +408,86 @@ public class SettingsPanel extends VBox {
 
         HBox analyticsBox = createToggleSetting("Share Analytics", false, null);
         HBox backupBox = createToggleSetting("Auto Backup", true, null);
-        HBox exportBox = createActionSetting("Export All Data", "Export");
-        HBox resetBox = createActionSetting("Reset All Data", "Reset");
 
-        content.getChildren().addAll(analyticsBox, backupBox, exportBox, resetBox);
+        HBox exportBox = createActionSetting("Export All Data", "Export", null);
+
+        // Reset All Data button
+        HBox resetBox = createActionSetting("Reset All Data", "Reset", e -> handleResetData());
+
+        // Delete Account button
+        HBox deleteBox = createActionSetting("Delete Account", "Delete", e -> handleDeleteAccount());
+
+        // Style delete button to be red
+        // FIX: The button is at index 1 in the HBox (Index 0 is the label)
+        Button deleteBtn = (Button) deleteBox.getChildren().get(1);
+
+        deleteBtn.setStyle("-fx-background-color: " + DELETE_COLOR + "; -fx-text-fill: white; -fx-padding: 5 12; -fx-background-radius: 15; -fx-cursor: hand;");
+        deleteBtn.setOnMouseEntered(ev -> deleteBtn.setStyle("-fx-background-color: #D32F2F; -fx-text-fill: white; -fx-padding: 5 12; -fx-background-radius: 15; -fx-cursor: hand;"));
+        deleteBtn.setOnMouseExited(ev -> deleteBtn.setStyle("-fx-background-color: " + DELETE_COLOR + "; -fx-text-fill: white; -fx-padding: 5 12; -fx-background-radius: 15; -fx-cursor: hand;"));
+
+        content.getChildren().addAll(analyticsBox, backupBox, exportBox, resetBox, deleteBox);
         return content;
     }
 
     /**
-     * About Section - App info and support
+     * About Section
      */
     private VBox createAboutSettingsContent() {
         VBox content = new VBox(10);
         content.setPadding(new Insets(10, 0, 0, 0));
 
         HBox versionBox = createSettingRow("App Version", "1.0.0", false);
-        HBox helpBox = createActionSetting("Help & Support", "Contact");
-        HBox privacyBox = createActionSetting("Privacy Policy", "View");
-        HBox termsBox = createActionSetting("Terms of Service", "View");
+        HBox helpBox = createActionSetting("Help & Support", "Contact", null);
+        HBox privacyBox = createActionSetting("Privacy Policy", "View", null);
+        HBox termsBox = createActionSetting("Terms of Service", "View", null);
 
         content.getChildren().addAll(versionBox, helpBox, privacyBox, termsBox);
         return content;
     }
 
-    /**
-     * Setting Row with value - Similar to ExerciseLibraryPanel fieldBox
-     */
+    private void handleResetData() {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Reset All Data");
+        alert.setHeaderText("Are you sure you want to reset all your data?");
+        alert.setContentText("This will clear all workouts and goals. This action cannot be undone.");
+
+        Optional<ButtonType> result = alert.showAndWait();
+        if (result.isPresent() && result.get() == ButtonType.OK) {
+            calendarController.clearAllWorkouts();
+            goalController.clearAllGoals();
+            statisticsController.recalculateStatistics();
+
+            Alert success = new Alert(Alert.AlertType.INFORMATION);
+            success.setTitle("Success");
+            success.setHeaderText(null);
+            success.setContentText("All workout and goal data has been reset.");
+            success.showAndWait();
+        }
+    }
+
+    private void handleDeleteAccount() {
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setTitle("Delete Account");
+        alert.setHeaderText("Delete your account permanently?");
+        alert.setContentText("This will delete your account and ALL associated data files. This action cannot be undone.");
+
+        Optional<ButtonType> result = alert.showAndWait();
+        if (result.isPresent() && result.get() == ButtonType.OK) {
+            try {
+                loginController.deleteUser(currentUser);
+                if (onLogout != null) {
+                    onLogout.run();
+                }
+            } catch (IOException ex) {
+                Alert error = new Alert(Alert.AlertType.ERROR);
+                error.setTitle("Error");
+                error.setHeaderText("Could not delete account");
+                error.setContentText(ex.getMessage());
+                error.showAndWait();
+            }
+        }
+    }
+
     private HBox createSettingRow(String label, String value, boolean clickable) {
         HBox row = new HBox();
         row.setAlignment(Pos.CENTER_LEFT);
@@ -443,20 +505,16 @@ public class SettingsPanel extends VBox {
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
 
-        // Click indicator (like mobile settings)
         if (clickable) {
             Label arrowLabel = new Label("›");
             arrowLabel.setFont(Font.font("System", FontWeight.BOLD, 16));
             arrowLabel.setTextFill(Color.web("#999"));
             row.getChildren().addAll(nameLabel, spacer, valueLabel, arrowLabel);
-
-            // Placeholder click action (only for non-editable rows)
             row.setOnMouseClicked(e -> System.out.println("Clicked on " + label));
         } else {
             row.getChildren().addAll(nameLabel, spacer, valueLabel);
         }
 
-        // Mobile touch feedback
         if (clickable) {
             row.setStyle("-fx-cursor: hand;");
             row.setOnMouseEntered(e ->
@@ -470,9 +528,6 @@ public class SettingsPanel extends VBox {
         return row;
     }
 
-    /**
-     * Custom row for reminder time setting, allowing direct editing (simulated via dialog)
-     */
     private HBox createEditableSettingRow(String label, String displayValue, String initialValue, String unit, java.util.function.Consumer<String> onSave) {
         HBox row = new HBox();
         row.setAlignment(Pos.CENTER_LEFT);
@@ -487,7 +542,6 @@ public class SettingsPanel extends VBox {
         valueLabel.setFont(Font.font("System", 13));
         valueLabel.setTextFill(Color.web("#666"));
 
-        // This label will be updated by the dialog callback
         final Label finalValueLabel = valueLabel;
 
         Region spacer = new Region();
@@ -499,15 +553,12 @@ public class SettingsPanel extends VBox {
 
         row.getChildren().addAll(nameLabel, spacer, finalValueLabel, arrowLabel);
 
-        // Click handler to open editing dialog
         row.setStyle("-fx-cursor: hand;");
         row.setOnMouseClicked(e -> showEditSettingDialog(label, initialValue, unit, (String newValue) -> {
             onSave.accept(newValue);
-            // Update the displayed value after successful save
             finalValueLabel.setText(newValue + " " + unit);
         }));
 
-        // Mobile touch feedback
         row.setOnMouseEntered(e ->
                 row.setStyle("-fx-background-color: " + LIGHT_GRAY + "; -fx-cursor: hand; -fx-background-radius: 5;")
         );
@@ -518,9 +569,6 @@ public class SettingsPanel extends VBox {
         return row;
     }
 
-    /**
-     * Helper to show a generic setting edit dialog (used for reminder time)
-     */
     private void showEditSettingDialog(String title, String initialValue, String unit, java.util.function.Consumer<String> onSave) {
         Dialog<String> dialog = new Dialog<>();
         dialog.setTitle("Edit " + title);
@@ -534,7 +582,6 @@ public class SettingsPanel extends VBox {
         content.setAlignment(Pos.CENTER_LEFT);
 
         dialog.getDialogPane().setContent(content);
-
         dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
 
         dialog.setResultConverter(dialogButton -> {
@@ -547,9 +594,6 @@ public class SettingsPanel extends VBox {
         dialog.showAndWait().ifPresent(onSave);
     }
 
-    /**
-     * Toggle Setting - Mobile switch style with action handler.
-     */
     private HBox createToggleSetting(String label, boolean enabled, java.util.function.Consumer<ToggleSwitch> onToggle) {
         HBox row = new HBox();
         row.setAlignment(Pos.CENTER_LEFT);
@@ -562,7 +606,6 @@ public class SettingsPanel extends VBox {
 
         ToggleSwitch toggle = new ToggleSwitch(enabled);
 
-        // Add action listener
         if (onToggle != null) {
             toggle.selectedProperty().addListener((obs, oldVal, newVal) -> onToggle.accept(toggle));
         }
@@ -574,7 +617,7 @@ public class SettingsPanel extends VBox {
     /**
      * Action Setting - Button style
      */
-    private HBox createActionSetting(String label, String actionText) {
+    private HBox createActionSetting(String label, String actionText, javafx.event.EventHandler<javafx.scene.input.MouseEvent> action) {
         HBox row = new HBox();
         row.setAlignment(Pos.CENTER_LEFT);
         row.setPadding(new Insets(8, 0, 8, 0));
@@ -594,6 +637,11 @@ public class SettingsPanel extends VBox {
                         "-fx-cursor: hand;"
         );
 
+        if (action != null) {
+            actionBtn.setOnMouseClicked(action);
+        }
+
+        // Default Hover effects
         actionBtn.setOnMouseEntered(e ->
                 actionBtn.setStyle(
                         "-fx-background-color: " + SECONDARY_COLOR + ";" +
@@ -617,9 +665,6 @@ public class SettingsPanel extends VBox {
         return row;
     }
 
-    /**
-     * Custom Toggle Switch for mobile appearance
-     */
     private static class ToggleSwitch extends CheckBox {
         private static final String SECONDARY_COLOR = "#2196F3";
         public ToggleSwitch(boolean enabled) {
@@ -632,7 +677,6 @@ public class SettingsPanel extends VBox {
                             "-fx-min-height: 25;"
             );
 
-            // Selected state
             selectedProperty().addListener((obs, oldVal, newVal) -> {
                 if (newVal) {
                     setStyle(

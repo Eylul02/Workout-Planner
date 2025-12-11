@@ -12,7 +12,7 @@ import java.io.*;
 public class WorkoutTemplateLibrary {
     private HashMap<String, WorkoutTemplate> templates;
     private String filePath;
-    
+
     public WorkoutTemplateLibrary() {
         this.templates = new HashMap<>();
         this.filePath = "workout_template_library.json";
@@ -24,7 +24,7 @@ public class WorkoutTemplateLibrary {
         this.filePath = customFilePath;
         loadFromFile();
     }
-    
+
     /**
      * Add a template to the library
      */

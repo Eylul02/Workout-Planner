@@ -17,8 +17,6 @@ public class WorkoutTemplate {
     private String notes;
     private LocalDateTime createdAt;
 
-    public WorkoutTemplate() {}
-
     public WorkoutTemplate(String name) {
         if (name == null || name.trim().isEmpty()) {
             throw new IllegalArgumentException("Template name cannot be null or empty");

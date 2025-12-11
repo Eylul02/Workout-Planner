@@ -21,9 +21,10 @@ public class LoginPanel {
 
     private VBox view;
     private LoginController controller;
-    private Consumer<User> onLoginSuccess; // Callback para avisar a App que entrámos
+    // Callback to notify the main App upon successful login/registration
+    private Consumer<User> onLoginSuccess;
 
-    // Color scheme (consistente com o resto da app)
+    // Color scheme (consistent with the rest of the app)
     private static final String PRIMARY_COLOR = "#FFFFFF";
     private static final String SECONDARY_COLOR = "#2196F3";
     private static final String ACCENT_COLOR = "#1976D2";
@@ -39,7 +40,7 @@ public class LoginPanel {
         view.setAlignment(Pos.CENTER);
         view.setStyle("-fx-background-color: " + LIGHT_GRAY + ";");
 
-        // Começa por mostrar o formulário de Login
+        // Start by showing the Login form
         showLoginForm();
     }
 
@@ -48,7 +49,7 @@ public class LoginPanel {
     }
 
     /**
-     * Constrói e mostra o formulário de Login.
+     * Builds and displays the Login form.
      */
     private void showLoginForm() {
         view.getChildren().clear();
@@ -59,22 +60,22 @@ public class LoginPanel {
         titleLabel.setFont(Font.font("System", FontWeight.BOLD, 24));
         titleLabel.setTextFill(Color.web(SECONDARY_COLOR));
 
-        // Campo Username
+        // Username Field
         TextField userField = new TextField();
         userField.setPromptText("Username");
         styleField(userField);
 
-        // Campo Password
+        // Password Field
         PasswordField passField = new PasswordField();
         passField.setPromptText("Password");
         styleField(passField);
 
-        // Label de Erro
+        // Error Label
         Label errorLabel = new Label();
         errorLabel.setTextFill(Color.web(ERROR_COLOR));
         errorLabel.setVisible(false);
 
-        // Botão Login
+        // Login Button
         Button loginButton = new Button("Sign In");
         stylePrimaryButton(loginButton);
         loginButton.setMaxWidth(Double.MAX_VALUE);
@@ -82,7 +83,11 @@ public class LoginPanel {
         loginButton.setOnAction(e -> {
             try {
                 User user = controller.login(userField.getText(), passField.getText());
-                // Sucesso! Chama o callback da App
+
+                // FIX: Set the static user instance upon successful login
+                LoginController.setCurrentUser(user);
+
+                // Success! Call the App callback
                 if (onLoginSuccess != null) {
                     onLoginSuccess.accept(user);
                 }
@@ -92,7 +97,7 @@ public class LoginPanel {
             }
         });
 
-        // Link para Registar
+        // Link to Register
         Hyperlink registerLink = new Hyperlink("Don't have an account? Create one.");
         registerLink.setTextFill(Color.web(ACCENT_COLOR));
         registerLink.setOnAction(e -> showRegisterForm());
@@ -102,20 +107,20 @@ public class LoginPanel {
     }
 
     /**
-     * Constrói e mostra o formulário de Registo.
+     * Builds and displays the Registration form.
      */
     private void showRegisterForm() {
         view.getChildren().clear();
 
         VBox card = createCard();
-        // O cartão de registo precisa de ser um pouco mais largo
+        // The registration card needs to be slightly wider
         card.setPrefWidth(400);
 
         Label titleLabel = new Label("Create Account");
         titleLabel.setFont(Font.font("System", FontWeight.BOLD, 24));
         titleLabel.setTextFill(Color.web(SECONDARY_COLOR));
 
-        // --- Campos ---
+        // --- Fields ---
         TextField userField = new TextField();
         userField.setPromptText("Username *");
         styleField(userField);
@@ -154,7 +159,7 @@ public class LoginPanel {
 
         registerButton.setOnAction(e -> {
             try {
-                // Validação e Parsing simples
+                // Simple Validation and Parsing
                 double weight = 0;
                 if (!weightField.getText().isEmpty()) weight = Double.parseDouble(weightField.getText());
 
@@ -177,7 +182,10 @@ public class LoginPanel {
                         goals
                 );
 
-                // Sucesso! Chama o callback da App
+                // FIX: Set the static user instance upon successful registration
+                LoginController.setCurrentUser(newUser);
+
+                // Success! Call the App callback
                 if (onLoginSuccess != null) {
                     onLoginSuccess.accept(newUser);
                 }
@@ -195,7 +203,7 @@ public class LoginPanel {
         loginLink.setTextFill(Color.web(ACCENT_COLOR));
         loginLink.setOnAction(e -> showLoginForm());
 
-        // ScrollPane para o caso de o ecrã ser pequeno
+        // ScrollPane for case where screen is small
         VBox formContent = new VBox(10);
         formContent.getChildren().addAll(
                 titleLabel, new Label(" "),
@@ -215,7 +223,7 @@ public class LoginPanel {
         view.getChildren().add(card);
     }
 
-    // --- Helpers de Estilo ---
+    // --- Style Helpers ---
 
     private VBox createCard() {
         VBox card = new VBox(10);

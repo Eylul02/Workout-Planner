@@ -40,6 +40,11 @@ public class WorkoutApp extends Application {
     public void start(Stage primaryStage) {
         this.primaryStage = primaryStage;
         primaryStage.setTitle("Workout Application");
+
+        // FIX: Reduzi a altura mínima para 600 (antes era 700) para permitir janelas mais baixas
+        primaryStage.setMinWidth(1000);
+        primaryStage.setMinHeight(600);
+
         showLoginScreen();
         primaryStage.show();
     }
@@ -47,8 +52,18 @@ public class WorkoutApp extends Application {
     private void showLoginScreen() {
         LoginController controller = App.getLoginController();
         LoginPanel loginPanel = new LoginPanel(controller, this::onLoginSuccess);
-        Scene scene = new Scene(loginPanel.getView(), 1200, 700);
-        primaryStage.setScene(scene);
+
+        // FIX: Lógica para manter o tamanho da janela ao fazer logout
+        Scene scene = primaryStage.getScene();
+        if (scene == null) {
+            // Se for a primeira vez (App a iniciar), define o tamanho inicial
+            // FIX: Altura reduzida de 800 para 650
+            scene = new Scene(loginPanel.getView(), 1200, 650);
+            primaryStage.setScene(scene);
+        } else {
+            // Se já existir janela (Logout), aproveita a janela e o tamanho atual
+            scene.setRoot(loginPanel.getView());
+        }
     }
 
     private void onLoginSuccess(User user) {
@@ -67,13 +82,16 @@ public class WorkoutApp extends Application {
 
         contentArea = new VBox();
         contentArea.setStyle("-fx-background-color: " + PRIMARY_COLOR + ";");
+        // Ensure content area respects resizing constraints
+        contentArea.setFillWidth(true);
         mainLayout.setCenter(contentArea);
 
         showHome();
 
         Scene scene = primaryStage.getScene();
         if (scene == null) {
-            scene = new Scene(mainLayout, 1200, 700);
+            // FIX: Altura reduzida aqui também para consistência
+            scene = new Scene(mainLayout, 1200, 650);
             primaryStage.setScene(scene);
         } else {
             scene.setRoot(mainLayout);
@@ -87,6 +105,8 @@ public class WorkoutApp extends Application {
     private VBox createNavigationMenu() {
         VBox menu = new VBox();
         menu.setPrefWidth(200);
+        menu.setMinWidth(200);
+        menu.setMaxWidth(200);
         menu.setStyle("-fx-background-color: " + MENU_BG + ";");
 
         Label appTitle = new Label("WORKOUT");
@@ -175,7 +195,6 @@ public class WorkoutApp extends Application {
 
     private void showExerciseLibrary() {
         contentArea.getChildren().clear();
-        // Updated to use the factory method in App
         contentArea.getChildren().add(App.createExerciseLibraryPanel().getView());
     }
 
@@ -213,7 +232,14 @@ public class WorkoutApp extends Application {
         contentArea.getChildren().clear();
         SettingsPanel panel = new SettingsPanel(
                 this.currentUser,
-                App.getLoginController()
+                App.getLoginController(),
+                App.getWorkoutCalendarController(),
+                App.getGoalController(),
+                App.getUserStatisticsController(),
+                () -> {
+                    currentUser = null;
+                    showLoginScreen();
+                }
         );
         contentArea.getChildren().add(panel);
     }

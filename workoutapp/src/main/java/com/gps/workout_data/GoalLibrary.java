@@ -5,25 +5,16 @@ import java.util.*;
 import java.io.*;
 import java.util.stream.Collectors;
 
-/**
- * Library for managing user fitness goals with persistence
- */
 public class GoalLibrary {
     private HashMap<String, FitnessGoal> goals;
     private String filePath;
-    
-    public GoalLibrary() {
-        this.goals = new HashMap<>();
-        this.filePath = "goals_user.json";
-        loadFromFile();
-    }
-    
+
     public GoalLibrary(String userId) {
         this.goals = new HashMap<>();
         this.filePath = "goals_" + userId + ".json";
         loadFromFile();
     }
-    
+
     /**
      * Add a goal to the library
      */
@@ -34,7 +25,7 @@ public class GoalLibrary {
         goals.put(goal.getId(), goal);
         saveToFile();
     }
-    
+
     /**
      * Remove a goal from the library
      */
@@ -45,21 +36,21 @@ public class GoalLibrary {
         }
         return removed;
     }
-    
+
     /**
      * Get a goal by ID
      */
     public FitnessGoal getGoalById(String id) {
         return goals.get(id);
     }
-    
+
     /**
      * Get all goals
      */
     public List<FitnessGoal> getAllGoals() {
         return new ArrayList<>(goals.values());
     }
-    
+
     /**
      * Get active (incomplete) goals
      */
@@ -69,7 +60,7 @@ public class GoalLibrary {
                 .filter(g -> !g.isCompleted())
                 .collect(Collectors.toList());
     }
-    
+
     /**
      * Get completed goals
      */
@@ -79,7 +70,7 @@ public class GoalLibrary {
                 .filter(FitnessGoal::isCompleted)
                 .collect(Collectors.toList());
     }
-    
+
     /**
      * Get goals by timeframe
      */
@@ -89,7 +80,7 @@ public class GoalLibrary {
                 .filter(g -> g.getTimeframe() == timeframe)
                 .collect(Collectors.toList());
     }
-    
+
     /**
      * Get goals by type
      */
@@ -99,7 +90,7 @@ public class GoalLibrary {
                 .filter(g -> g.getGoalType() == type)
                 .collect(Collectors.toList());
     }
-    
+
     /**
      * Search goals by title
      */
@@ -108,11 +99,11 @@ public class GoalLibrary {
         return goals.values()
                 .stream()
                 .filter(g -> g.getTitle().toLowerCase().contains(lowerSearch) ||
-                           (g.getDescription() != null && 
-                            g.getDescription().toLowerCase().contains(lowerSearch)))
+                        (g.getDescription() != null &&
+                                g.getDescription().toLowerCase().contains(lowerSearch)))
                 .collect(Collectors.toList());
     }
-    
+
     /**
      * Get overdue goals
      */
@@ -122,7 +113,7 @@ public class GoalLibrary {
                 .filter(FitnessGoal::isOverdue)
                 .collect(Collectors.toList());
     }
-    
+
     /**
      * Update goal progress
      */
@@ -133,14 +124,22 @@ public class GoalLibrary {
             saveToFile();
         }
     }
-    
+
     /**
      * Get total count of goals
      */
     public int getGoalCount() {
         return goals.size();
     }
-    
+
+    /**
+     * Clears all goals and saves the empty state.
+     */
+    public void clear() {
+        goals.clear();
+        saveToFile();
+    }
+
     /**
      * Save to file
      */
@@ -153,7 +152,7 @@ public class GoalLibrary {
             e.printStackTrace();
         }
     }
-    
+
     /**
      * Load from file
      */
@@ -162,10 +161,10 @@ public class GoalLibrary {
         if (!file.exists()) {
             return;
         }
-        
+
         try {
             JsonNode root = JacksonSingleton.INSTANCE.readTree(file);
-            
+
             if (root.isArray()) {
                 for (JsonNode node : root) {
                     String json = node.toString();
@@ -178,7 +177,7 @@ public class GoalLibrary {
             e.printStackTrace();
         }
     }
-    
+
     /**
      * Get file path
      */

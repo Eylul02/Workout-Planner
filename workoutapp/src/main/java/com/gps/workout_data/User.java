@@ -2,8 +2,10 @@ package com.gps.workout_data;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
+import java.util.Set; // Required for Set
+import java.util.HashSet; // Required for HashSet
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -22,6 +24,9 @@ public class User {
     private boolean notificationSoundEnabled; // Criteria 5 & 6
     private boolean vibrationEnabled;         // Criteria 5 & 6
     // ----------------------
+
+    // AC 6: Field to store IDs of favorite exercises for persistence
+    private Set<String> favoriteExerciseIds = new HashSet<>();
 
     /**
      * Empty constructor required for Jackson (JSON library)
@@ -81,6 +86,15 @@ public class User {
         this.fitnessGoals = fitnessGoals;
     }
 
+    // AC 6: Getter and Setter for favoriteExerciseIds (used by Jackson)
+    public Set<String> getFavoriteExerciseIds() {
+        return favoriteExerciseIds;
+    }
+
+    public void setFavoriteExerciseIds(Set<String> favoriteExerciseIds) {
+        this.favoriteExerciseIds = favoriteExerciseIds;
+    }
+
     // --- US10 ADDITIONS Getters/Setters ---
     public boolean isNotificationsEnabled() { return notificationsEnabled; }
     public void setNotificationsEnabled(boolean notificationsEnabled) { this.notificationsEnabled = notificationsEnabled; }
@@ -117,6 +131,35 @@ public class User {
 
     public void removeFitnessGoal(String goal) {
         getFitnessGoals().remove(goal);
+    }
+
+    // AC 1, 2, 7: Utility methods to manage favorites
+    /**
+     * AC 2, 6: Checks if an exercise is marked as favorite.
+     * @param exerciseId The ID of the exercise.
+     * @return true if it is a favorite, false otherwise.
+     */
+    @JsonIgnore
+    public boolean isFavoriteExercise(String exerciseId) {
+        return this.favoriteExerciseIds.contains(exerciseId);
+    }
+
+    /**
+     * AC 1, 6: Marks an exercise as favorite.
+     * @param exerciseId The ID of the exercise.
+     */
+    @JsonIgnore
+    public void addFavoriteExercise(String exerciseId) {
+        this.favoriteExerciseIds.add(exerciseId);
+    }
+
+    /**
+     * AC 2, 6: Unmarks an exercise as favorite.
+     * @param exerciseId The ID of the exercise.
+     */
+    @JsonIgnore
+    public void removeFavoriteExercise(String exerciseId) {
+        this.favoriteExerciseIds.remove(exerciseId);
     }
 
     @Override
