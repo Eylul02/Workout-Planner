@@ -232,7 +232,14 @@ public class WorkoutApp extends Application {
         contentArea.getChildren().clear();
         SettingsPanel panel = new SettingsPanel(
                 this.currentUser,
-                App.getLoginController()
+                App.getLoginController(),
+                App.getWorkoutCalendarController(),
+                App.getGoalController(),
+                App.getUserStatisticsController(),
+                () -> {
+                    currentUser = null;
+                    showLoginScreen();
+                }
         );
         contentArea.getChildren().add(panel);
     }

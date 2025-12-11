@@ -111,7 +111,12 @@ public class WorkoutCalendar {
 
     public boolean hasWorkoutOnDate(LocalDate date) {
         return workoutsByDate.containsKey(date) &&
-               !workoutsByDate.get(date).isEmpty();
+                !workoutsByDate.get(date).isEmpty();
+    }
+
+    public void clear() {
+        workoutsByDate.clear();
+        saveToFile();
     }
 
     public void saveToFile() {
@@ -122,7 +127,7 @@ public class WorkoutCalendar {
             System.err.println("Error saving workout calendar to file: " + e.getMessage());
             e.printStackTrace();
         }
-     }
+    }
 
     public void loadFromFile()
     {
@@ -133,7 +138,7 @@ public class WorkoutCalendar {
 
         try {
             workoutsByDate = JacksonSingleton.INSTANCE.readValue(file,
-                new TypeReference<Map<LocalDate, List<Workout>>>() {});
+                    new TypeReference<Map<LocalDate, List<Workout>>>() {});
         } catch (Exception e) {
             System.err.println("Error loading workout calendar from file: " + e.getMessage());
             e.printStackTrace();
