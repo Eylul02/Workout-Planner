@@ -13,6 +13,7 @@ public class WorkoutCalendarController {
     private final WorkoutCalendar workoutCalendar;
     private WorkoutCalendarPanel view;
     private GoalController goalController;
+    private UserStatisticsController userStatisticsController; // AC 6: New field
 
     public WorkoutCalendarController(WorkoutCalendar workoutCalendar) {
         this.workoutCalendar = workoutCalendar;
@@ -20,6 +21,11 @@ public class WorkoutCalendarController {
 
     public void setGoalController(GoalController goalController) {
         this.goalController = goalController;
+    }
+
+    // AC 6: New setter for UserStatisticsController
+    public void setUserStatisticsController(UserStatisticsController userStatisticsController) {
+        this.userStatisticsController = userStatisticsController;
     }
 
     public List<Workout> getWorkoutsForWeek(LocalDate dateInWeek) {
@@ -57,6 +63,18 @@ public class WorkoutCalendarController {
         notifyUpdate();
     }
 
+    // AC 4: New method to update a workout
+    public void updateWorkout(Workout workout) {
+        workoutCalendar.updateWorkout(workout);
+        notifyUpdate();
+    }
+
+    // AC 5: New method to delete a workout
+    public void deleteWorkout(Workout workout) {
+        workoutCalendar.deleteWorkout(workout);
+        notifyUpdate();
+    }
+
     /**
      * Finds the first workout that contains the specified exercise.
      * Used to prevent deletion of exercises that are currently in use.
@@ -77,6 +95,11 @@ public class WorkoutCalendarController {
 
         if (goalController != null) {
             goalController.updateAllGoalsProgress();
+        }
+
+    // AC 6: Statistics recalculate after editing/deletion
+        if (userStatisticsController != null) {
+            userStatisticsController.recalculateStatistics();
         }
 
         if (view != null) {

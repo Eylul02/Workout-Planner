@@ -20,6 +20,7 @@ public class Workout {
     private int estimatedDurationMinutes;
     private String notes;
     private LocalDateTime createdAt;
+    private LocalDateTime lastModifiedAt; // AC 7: New field to track modifications
 
     public Workout() {}
 
@@ -30,6 +31,7 @@ public class Workout {
         this.status = WorkoutStatus.SCHEDULED;
         this.exercises = new ArrayList<>();
         this.createdAt = LocalDateTime.now();
+        this.lastModifiedAt = LocalDateTime.now(); // AC 7: Initialize
     }
 
     public Workout(String name, LocalDate scheduledDate, LocalTime scheduledTime) {
@@ -40,11 +42,13 @@ public class Workout {
     public void addExercise(WorkoutExercise exercise) {
         exercise.setOrderIndex(exercises.size());
         exercises.add(exercise);
+        this.lastModifiedAt = LocalDateTime.now(); // AC 7: Update on exercise change
     }
 
     public void markAsComplete() {
         this.status = WorkoutStatus.COMPLETED;
         this.completedAt = LocalDateTime.now();
+        this.lastModifiedAt = LocalDateTime.now(); // AC 7: Update on completion
     }
 
     // Updated cancel method to support reason
@@ -52,6 +56,7 @@ public class Workout {
         this.status = WorkoutStatus.CANCELLED;
         this.cancelledAt = LocalDateTime.now();
         this.cancellationReason = reason;
+        this.lastModifiedAt = LocalDateTime.now(); // AC 7: Update on cancel
     }
 
     public void cancel() {
@@ -68,6 +73,12 @@ public class Workout {
                 we.getCompletedSets().clear();
             }
         }
+        this.lastModifiedAt = LocalDateTime.now(); // AC 7: Update on clearing completion
+    }
+
+    // AC 7: New method to update timestamp on edit
+    public void markAsModified() {
+        this.lastModifiedAt = LocalDateTime.now();
     }
 
     @JsonIgnore
@@ -87,7 +98,10 @@ public class Workout {
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
     public List<WorkoutExercise> getExercises() { return exercises; }
-    public void setExercises(List<WorkoutExercise> exercises) { this.exercises = exercises; }
+    public void setExercises(List<WorkoutExercise> exercises) {
+        this.exercises = exercises;
+        this.lastModifiedAt = LocalDateTime.now(); // AC 7: Update on setting exercises (used during edit)
+    }
     public LocalDate getScheduledDate() { return scheduledDate; }
     public void setScheduledDate(LocalDate scheduledDate) { this.scheduledDate = scheduledDate; }
     public LocalTime getScheduledTime() { return scheduledTime; }
@@ -103,4 +117,6 @@ public class Workout {
     public String getNotes() { return notes; }
     public void setNotes(String notes) { this.notes = notes; }
     public LocalDateTime getCreatedAt() { return createdAt; }
+    public LocalDateTime getLastModifiedAt() { return lastModifiedAt; } // AC 7 Getter
+    public void setLastModifiedAt(LocalDateTime lastModifiedAt) { this.lastModifiedAt = lastModifiedAt; } // AC 7 Setter
 }
