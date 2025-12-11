@@ -63,9 +63,17 @@ public class WorkoutCalendarController {
      */
     public Optional<Workout> findFirstWorkoutUsingExercise(String exerciseId) {
         return workoutCalendar.getAllWorkouts().stream()
-            .filter(w -> w.getExercises().stream()
-                    .anyMatch(we -> we.getExerciseId().equals(exerciseId)))
-            .findFirst();
+                .filter(w -> w.getExercises().stream()
+                        .anyMatch(we -> we.getExerciseId().equals(exerciseId)))
+                .findFirst();
+    }
+
+    /**
+     * Clears all workouts from the calendar.
+     */
+    public void clearAllWorkouts() {
+        workoutCalendar.clear();
+        notifyUpdate();
     }
 
     public void setView(WorkoutCalendarPanel view) {

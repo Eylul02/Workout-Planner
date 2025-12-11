@@ -98,6 +98,33 @@ public class LoginController {
     }
 
     /**
+     * Deletes a user account and their associated data files.
+     * @param user The user to delete
+     * @throws IOException If file operations fail
+     */
+    public void deleteUser(User user) throws IOException {
+        if (user == null) return;
+
+        List<User> users = loadUsers();
+        boolean removed = users.removeIf(u -> u.getId().equals(user.getId()));
+
+        if (removed) {
+            saveUsers(users);
+
+            // Delete associated data files
+            File workoutsFile = new File("workouts_" + user.getId() + ".json");
+            if (workoutsFile.exists()) {
+                workoutsFile.delete();
+            }
+
+            File goalsFile = new File("goals_" + user.getId() + ".json");
+            if (goalsFile.exists()) {
+                goalsFile.delete();
+            }
+        }
+    }
+
+    /**
      * Attempts to log in by searching for the user in the list.
      * Returns the User object upon success, but does NOT set the static currentUser field.
      */
