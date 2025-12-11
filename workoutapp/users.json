@@ -51,7 +51,7 @@
   "username" : "Eylul",
   "password" : "1234",
   "dateOfBirth" : [ 2002, 9, 5 ],
-  "weight" : 55.0,
+  "weight" : 60.0,
   "height" : 170.0,
   "fitnessGoals" : [ ],
   "notificationsEnabled" : true,

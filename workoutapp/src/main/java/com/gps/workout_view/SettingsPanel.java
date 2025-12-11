@@ -9,6 +9,11 @@ import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
+// --- IMPORTS EM FALTA ADICIONADOS AQUI ---
+import javafx.stage.Stage;
+import javafx.scene.Scene;
+import javafx.stage.Modality;
+// -----------------------------------------
 import java.io.IOException;
 
 /**
@@ -178,23 +183,141 @@ public class SettingsPanel extends VBox {
 
 
     /**
-     * Profile Settings - User profile editing
+     * Profile Settings - User profile editing (ATUALIZADO)
      */
     private VBox createProfileSettingsContent() {
         VBox content = new VBox(10);
         content.setPadding(new Insets(10, 0, 0, 0));
 
-        // User profile information
-        HBox nameBox = createSettingRow("Full Name", currentUser.getUsername(), true);
-        HBox emailBox = createSettingRow("Email", "john@example.com (Mock)", true);
-        HBox usernameBox = createSettingRow("Username", currentUser.getUsername(), true);
+        // Username (Apenas leitura)
+        HBox usernameBox = createSettingRow("Username", currentUser.getUsername(), false);
+
+        // Peso (Weight) - Com dados reais
+        HBox weightBox = createSettingRow("Weight", String.format("%.1f kg", currentUser.getWeight()), true);
+        weightBox.setOnMouseClicked(e -> showEditProfileDialog());
+
+        // Altura (Height) - Com dados reais
+        HBox heightBox = createSettingRow("Height", String.format("%.1f cm", currentUser.getHeight()), true);
+        heightBox.setOnMouseClicked(e -> showEditProfileDialog());
 
         // Profile actions
         HBox changePhotoBox = createActionSetting("Change Profile Photo", "Change");
+
+        // Botão Edit Profile
         HBox editProfileBox = createActionSetting("Edit Profile", "Edit");
 
-        content.getChildren().addAll(nameBox, emailBox, usernameBox, changePhotoBox, editProfileBox);
+        // Adicionar ação ao botão "Edit" dentro do HBox
+        if (editProfileBox.getChildren().size() > 1 && editProfileBox.getChildren().get(1) instanceof Button) {
+            Button editBtn = (Button) editProfileBox.getChildren().get(1);
+            editBtn.setOnAction(e -> showEditProfileDialog());
+        }
+
+        content.getChildren().addAll(usernameBox, weightBox, heightBox, changePhotoBox, editProfileBox);
         return content;
+    }
+
+    private void refreshUI() {
+        // O índice 1 corresponde ao ScrollPane adicionado no construtor (0 é o header)
+        if (this.getChildren().size() > 1) {
+            ScrollPane newContent = createContentArea();
+            this.getChildren().set(1, newContent);
+            // Re-aplicar Vgrow para garantir que ocupa o espaço todo
+            VBox.setVgrow(newContent, Priority.ALWAYS);
+        }
+    }
+
+    /**
+     * Mostra o diálogo para editar o perfil (Peso e Altura).
+     * Inclui a lógica de persistência (US16).
+     */
+    private void showEditProfileDialog() {
+        Stage dialog = new Stage();
+        dialog.setTitle("Edit Profile");
+        dialog.initModality(Modality.APPLICATION_MODAL);
+
+        VBox dialogContent = new VBox(15);
+        dialogContent.setPadding(new Insets(20));
+        dialogContent.setStyle("-fx-background-color: white;");
+        dialogContent.setPrefWidth(350);
+
+        Label titleLabel = new Label("Update Body Metrics");
+        titleLabel.setFont(Font.font("System", FontWeight.BOLD, 18));
+        titleLabel.setTextFill(Color.web(TEXT_COLOR));
+
+        // Campo Peso
+        Label weightLabel = new Label("Weight (kg)");
+        weightLabel.setFont(Font.font("System", FontWeight.BOLD, 12));
+        TextField weightField = new TextField(String.valueOf(currentUser.getWeight()));
+        weightField.setStyle("-fx-border-color: " + SECONDARY_COLOR + "; -fx-border-radius: 3;");
+
+        // Campo Altura
+        Label heightLabel = new Label("Height (cm)");
+        heightLabel.setFont(Font.font("System", FontWeight.BOLD, 12));
+        TextField heightField = new TextField(String.valueOf(currentUser.getHeight()));
+        heightField.setStyle("-fx-border-color: " + SECONDARY_COLOR + "; -fx-border-radius: 3;");
+
+        Label errorLabel = new Label();
+        errorLabel.setTextFill(Color.RED);
+        errorLabel.setVisible(false);
+
+        // Botões
+        HBox buttonBox = new HBox(10);
+        buttonBox.setAlignment(Pos.CENTER_RIGHT);
+
+        Button cancelButton = new Button("Cancel");
+        cancelButton.setStyle("-fx-background-color: " + LIGHT_GRAY + "; -fx-text-fill: " + TEXT_COLOR + "; -fx-cursor: hand;");
+        cancelButton.setOnAction(e -> dialog.close());
+
+        Button saveButton = new Button("Save Changes");
+        saveButton.setStyle("-fx-background-color: " + SECONDARY_COLOR + "; -fx-text-fill: white; -fx-cursor: hand;");
+
+        // Lógica de Salvar (Passo 3 integrado aqui)
+        saveButton.setOnAction(e -> {
+            try {
+                double newWeight = Double.parseDouble(weightField.getText().replace(",", "."));
+                double newHeight = Double.parseDouble(heightField.getText().replace(",", "."));
+
+                if (newWeight <= 0 || newHeight <= 0) {
+                    errorLabel.setText("Values must be positive.");
+                    errorLabel.setVisible(true);
+                    return;
+                }
+
+                // 1. Atualizar o objeto em memória
+                currentUser.setWeight(newWeight);
+                currentUser.setHeight(newHeight);
+
+                // 2. Persistir no ficheiro (Backend)
+                loginController.saveUser(currentUser);
+
+                // 3. Atualizar a UI e fechar
+                refreshUI();
+                dialog.close();
+
+                System.out.println("Profile updated: " + newWeight + "kg, " + newHeight + "cm");
+
+            } catch (NumberFormatException ex) {
+                errorLabel.setText("Invalid number format.");
+                errorLabel.setVisible(true);
+            } catch (IOException ex) {
+                errorLabel.setText("Error saving profile: " + ex.getMessage());
+                errorLabel.setVisible(true);
+            }
+        });
+
+        buttonBox.getChildren().addAll(cancelButton, saveButton);
+
+        dialogContent.getChildren().addAll(
+                titleLabel,
+                weightLabel, weightField,
+                heightLabel, heightField,
+                errorLabel,
+                buttonBox
+        );
+
+        Scene scene = new Scene(dialogContent);
+        dialog.setScene(scene);
+        dialog.show();
     }
 
     /**
