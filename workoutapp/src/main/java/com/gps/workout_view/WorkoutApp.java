@@ -39,7 +39,7 @@ public class WorkoutApp extends Application {
     @Override
     public void start(Stage primaryStage) {
         this.primaryStage = primaryStage;
-        primaryStage.setTitle("Workout Application");
+        primaryStage.setTitle("FitTrack");
 
         // FIX: Reduzi a altura mínima para 600 (antes era 700) para permitir janelas mais baixas
         primaryStage.setMinWidth(1000);
