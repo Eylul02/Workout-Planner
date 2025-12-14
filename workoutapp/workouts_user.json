@@ -1112,5 +1112,62 @@
     "notes" : "Rest and recovery are crucial after this week.",
     "createdAt" : "2025-12-01T22:12:41.3637108",
     "lastModifiedAt" : "2025-12-11T01:45:21.8169173"
+  } ],
+  "2025-12-14" : [ {
+    "id" : "edd88377-18ab-4aa6-bde3-2bec53c1e133",
+    "name" : "test",
+    "description" : "",
+    "exercises" : [ {
+      "id" : "e337c937-1a4a-4f53-8822-5b9c1fd6f3d8",
+      "exerciseId" : "8d2ec262-cfda-4ecf-b4f8-09d69d5bfe52",
+      "sets" : 5,
+      "reps" : 12,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 0,
+      "notes" : null,
+      "orderIndex" : 0,
+      "completedSets" : [ {
+        "setNumber" : 1,
+        "repsCompleted" : 12,
+        "weightUsed" : 2.0,
+        "durationSeconds" : 0,
+        "completedAt" : "2025-12-14T08:37:18.6074346"
+      }, {
+        "setNumber" : 2,
+        "repsCompleted" : 12,
+        "weightUsed" : 2.0,
+        "durationSeconds" : 0,
+        "completedAt" : "2025-12-14T08:37:18.6074346"
+      }, {
+        "setNumber" : 3,
+        "repsCompleted" : 12,
+        "weightUsed" : 2.0,
+        "durationSeconds" : 0,
+        "completedAt" : "2025-12-14T08:37:18.6074346"
+      }, {
+        "setNumber" : 4,
+        "repsCompleted" : 12,
+        "weightUsed" : 2.0,
+        "durationSeconds" : 0,
+        "completedAt" : "2025-12-14T08:37:18.6074346"
+      }, {
+        "setNumber" : 5,
+        "repsCompleted" : 12,
+        "weightUsed" : 2.0,
+        "durationSeconds" : 0,
+        "completedAt" : "2025-12-14T08:37:18.6074346"
+      } ]
+    } ],
+    "scheduledDate" : "2025-12-14",
+    "scheduledTime" : "11:00:00",
+    "status" : "COMPLETED",
+    "completedAt" : "2025-12-14T08:37:18.6074346",
+    "cancelledAt" : null,
+    "cancellationReason" : null,
+    "estimatedDurationMinutes" : 60,
+    "notes" : "",
+    "createdAt" : "2025-12-14T08:36:24.6244051",
+    "lastModifiedAt" : "2025-12-14T08:37:18.6074346"
   } ]
 }

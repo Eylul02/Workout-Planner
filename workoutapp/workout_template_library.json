@@ -1,88 +1,19 @@
 [ {
-  "name" : "1234",
-  "description" : "test",
-  "exercises" : [ {
-    "id" : "7f298477-04e7-4912-a92e-5585bc9bf2fe",
-    "exerciseId" : "558f28f7-8801-463d-977c-722f621b2d80",
-    "sets" : 3,
-    "reps" : 10,
-    "weight" : 0.0,
-    "durationSeconds" : 0,
-    "restSeconds" : 0,
-    "notes" : null,
-    "orderIndex" : 0,
-    "completedSets" : [ ]
-  } ],
-  "estimatedDurationMinutes" : 45,
-  "notes" : "",
-  "createdAt" : "2025-11-22T19:30:24.7904211"
-}, {
-  "name" : "TestTemplate",
-  "description" : "test",
-  "exercises" : [ {
-    "id" : "2d703f03-f411-4675-bd20-3adad0c632e6",
-    "exerciseId" : "094436d3-6d7a-448d-bc21-c70152208257",
-    "sets" : 3,
-    "reps" : 10,
-    "weight" : 0.0,
-    "durationSeconds" : 0,
-    "restSeconds" : 0,
-    "notes" : null,
-    "orderIndex" : 0,
-    "completedSets" : [ ]
-  }, {
-    "id" : "29ba4ddd-e83e-4262-91fa-529d87037fb6",
-    "exerciseId" : "f2d305a3-48dc-43ff-8573-4a6f19ba9045",
-    "sets" : 3,
-    "reps" : 10,
-    "weight" : 0.0,
-    "durationSeconds" : 0,
-    "restSeconds" : 0,
-    "notes" : null,
-    "orderIndex" : 1,
-    "completedSets" : [ ]
-  } ],
-  "estimatedDurationMinutes" : 45,
-  "notes" : "",
-  "createdAt" : "2025-11-15T15:36:02.419619379"
-}, {
-  "name" : "Sprint 2 test",
+  "name" : "test",
   "description" : "",
   "exercises" : [ {
-    "id" : "8d72a179-94ef-4594-b05b-6daceb9844c2",
-    "exerciseId" : "094436d3-6d7a-448d-bc21-c70152208257",
-    "sets" : 3,
-    "reps" : 8,
+    "id" : "604e7d5b-a22e-4bd2-9a3a-cb13ad0821fe",
+    "exerciseId" : "8d2ec262-cfda-4ecf-b4f8-09d69d5bfe52",
+    "sets" : 5,
+    "reps" : 12,
     "weight" : 0.0,
     "durationSeconds" : 0,
     "restSeconds" : 0,
     "notes" : null,
     "orderIndex" : 0,
     "completedSets" : [ ]
-  }, {
-    "id" : "73840189-509f-4aee-96cb-d446ede43d52",
-    "exerciseId" : "d51e8e73-0262-439c-a882-f4af59d84dec",
-    "sets" : 3,
-    "reps" : 10,
-    "weight" : 0.0,
-    "durationSeconds" : 0,
-    "restSeconds" : 0,
-    "notes" : null,
-    "orderIndex" : 1,
-    "completedSets" : [ ]
-  }, {
-    "id" : "9fe65c84-39b5-4fdb-b2d7-362125b069a0",
-    "exerciseId" : "9a68b4fe-a45c-4038-b734-4ce12e21c0dd",
-    "sets" : 3,
-    "reps" : 10,
-    "weight" : 0.0,
-    "durationSeconds" : 0,
-    "restSeconds" : 0,
-    "notes" : null,
-    "orderIndex" : 2,
-    "completedSets" : [ ]
   } ],
-  "estimatedDurationMinutes" : 45,
+  "estimatedDurationMinutes" : 60,
   "notes" : "",
-  "createdAt" : "2025-11-17T17:06:30.3046692"
+  "createdAt" : "2025-12-14T08:35:51.4987139"
 } ]

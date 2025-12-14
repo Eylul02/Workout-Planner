@@ -14,11 +14,19 @@ public class UserStatistics {
     private Map<LocalDate, Integer> workoutsByDate;
     private ExerciseLibrary exerciseLibrary;
 
-    public UserStatistics() {}
+    // AC 3: New field to store Personal Records (Key: Exercise ID)
+    private Map<String, PersonalRecord> personalRecords;
+
+    public UserStatistics() {
+        this.workoutsByCategory = new HashMap<>();
+        this.workoutsByDate = new HashMap<>();
+        this.personalRecords = new HashMap<>(); // Initialize new field
+    }
 
     public UserStatistics(ExerciseLibrary exerciseLibrary, WorkoutCalendar workoutCalendar) {
         this.workoutsByCategory = new HashMap<>();
         this.workoutsByDate = new HashMap<>();
+        this.personalRecords = new HashMap<>(); // Initialize new field
         this.exerciseLibrary = exerciseLibrary;
 
         List<Workout> completed = workoutCalendar.getCompletedWorkouts();
@@ -33,15 +41,24 @@ public class UserStatistics {
 
         totalWorkoutsCompleted++;
         lastWorkoutDate = workout.getScheduledDate();
+        LocalDate completionDate = workout.getCompletedAt() != null ? workout.getCompletedAt().toLocalDate() : workout.getScheduledDate();
         totalMinutesExercised += workout.getEstimatedDurationMinutes();
         workoutsByDate.merge(workout.getScheduledDate(), 1, Integer::sum);
 
         for (WorkoutExercise we : workout.getExercises()) {
             boolean exerciseWasPerformed = false;
+            String exerciseId = we.getExerciseId();
+            Exercise exercise = exerciseLibrary.getExerciseById(exerciseId);
+
+            // AC 3, 6: Variable to track max weight lifted in this exercise during this workout
+            double maxWeightInWorkout = 0.0;
 
             if (we.getCompletedSets() != null) {
                 for (SetCompletion set : we.getCompletedSets()) {
                     totalWeightLifted += set.getWeightUsed() * set.getRepsCompleted();
+
+                    // AC 3, 6: Track max weight for PR check
+                    maxWeightInWorkout = Math.max(maxWeightInWorkout, set.getWeightUsed());
                     exerciseWasPerformed = true;
                 }
             }
@@ -50,7 +67,18 @@ public class UserStatistics {
                 totalExercisesCompleted++;
             }
 
-            Exercise exercise = exerciseLibrary.getExerciseById(we.getExerciseId());
+            // AC 3 & 6: Update Personal Records Logic
+            if (exercise != null && maxWeightInWorkout > 0) {
+                PersonalRecord currentPR = personalRecords.getOrDefault(exerciseId,
+                        new PersonalRecord(exerciseId, exercise.getName(), 0.0, null));
+
+                if (maxWeightInWorkout > currentPR.getMaxWeight()) {
+                    currentPR.setMaxWeight(maxWeightInWorkout);
+                    currentPR.setDateAchieved(completionDate);
+                    personalRecords.put(exerciseId, currentPR);
+                }
+            }
+
             if (exercise != null) {
                 ExerciseCategory category = exercise.getCategory();
                 workoutsByCategory.merge(category, 1, Integer::sum);
@@ -67,6 +95,7 @@ public class UserStatistics {
         this.lastWorkoutDate = null;
         this.workoutsByCategory = new HashMap<>();
         this.workoutsByDate = new HashMap<>();
+        this.personalRecords = new HashMap<>(); // AC 3: Reset and recalculate PRs
         this.exerciseLibrary = exerciseLibrary;
 
         List<Workout> completed = workoutCalendar.getCompletedWorkouts();
@@ -94,4 +123,14 @@ public class UserStatistics {
     public LocalDate getLastWorkoutDate() { return lastWorkoutDate; }
     public Map<ExerciseCategory, Integer> getWorkoutsByCategory() { return workoutsByCategory; }
     public Map<LocalDate, Integer> getWorkoutsByDate() { return workoutsByDate; }
+
+    // AC 3: New Getter
+    public Map<String, PersonalRecord> getPersonalRecords() {
+        return personalRecords;
+    }
+
+    // AC 3: New Setter (for persistence loading)
+    public void setPersonalRecords(Map<String, PersonalRecord> personalRecords) {
+        this.personalRecords = personalRecords;
+    }
 }

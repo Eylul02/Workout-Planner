@@ -51,19 +51,6 @@
   "vibrationEnabled" : true,
   "favoriteExerciseIds" : [ ]
 }, {
-  "id" : "7c035736-e47d-453d-9e7c-974b9f3f8169",
-  "username" : "Eylul",
-  "password" : "1234",
-  "dateOfBirth" : [ 2002, 9, 5 ],
-  "weight" : 60.0,
-  "height" : 170.0,
-  "fitnessGoals" : [ ],
-  "notificationsEnabled" : true,
-  "notificationReminderMinutes" : 45,
-  "notificationSoundEnabled" : true,
-  "vibrationEnabled" : true,
-  "favoriteExerciseIds" : [ "081829e6-3742-4083-a9b8-0dabed54d931", "618b2505-b49d-48db-84ad-497c8c0110ee" ]
-}, {
   "id" : "bf5c1293-bb9c-4757-ab82-0500be30b9d1",
   "username" : "Admin",
   "password" : "Admin",
@@ -73,6 +60,19 @@
   "fitnessGoals" : [ ],
   "notificationsEnabled" : true,
   "notificationReminderMinutes" : 30,
+  "notificationSoundEnabled" : true,
+  "vibrationEnabled" : true,
+  "favoriteExerciseIds" : [ "081829e6-3742-4083-a9b8-0dabed54d931", "618b2505-b49d-48db-84ad-497c8c0110ee" ]
+}, {
+  "id" : "7c035736-e47d-453d-9e7c-974b9f3f8169",
+  "username" : "Eylul",
+  "password" : "1234",
+  "dateOfBirth" : [ 2002, 9, 5 ],
+  "weight" : 60.0,
+  "height" : 170.0,
+  "fitnessGoals" : [ ],
+  "notificationsEnabled" : true,
+  "notificationReminderMinutes" : 45,
   "notificationSoundEnabled" : true,
   "vibrationEnabled" : true,
   "favoriteExerciseIds" : [ "081829e6-3742-4083-a9b8-0dabed54d931", "618b2505-b49d-48db-84ad-497c8c0110ee" ]
