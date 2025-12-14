@@ -115,7 +115,10 @@ public class Workout {
     public int getEstimatedDurationMinutes() { return estimatedDurationMinutes; }
     public void setEstimatedDurationMinutes(int minutes) { this.estimatedDurationMinutes = minutes; }
     public String getNotes() { return notes; }
-    public void setNotes(String notes) { this.notes = notes; }
+    public void setNotes(String notes) {
+        this.notes = notes;
+        this.lastModifiedAt = LocalDateTime.now(); // AC 7: Update on setting notes
+    }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public LocalDateTime getLastModifiedAt() { return lastModifiedAt; } // AC 7 Getter
     public void setLastModifiedAt(LocalDateTime lastModifiedAt) { this.lastModifiedAt = lastModifiedAt; } // AC 7 Setter

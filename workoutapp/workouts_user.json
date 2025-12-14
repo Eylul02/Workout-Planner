@@ -526,114 +526,39 @@
     "createdAt" : "2025-12-01T22:12:41.3617152",
     "lastModifiedAt" : "2025-12-11T01:45:21.8099094"
   } ],
-  "2025-12-10" : [ {
-    "id" : "58842396-c4ef-4ce0-b98d-ac9a64e645a7",
-    "name" : "Lower Body - Week 2",
-    "description" : "Increase the weight or reps on the exercises to challenge your muscles.",
-    "exercises" : [ {
-      "id" : "022bb8a3-20e1-431f-ae4f-766db0b7d6e2",
-      "exerciseId" : "618b2505-b49d-48db-84ad-497c8c0110ee",
-      "sets" : 3,
-      "reps" : 10,
-      "weight" : 0.0,
-      "durationSeconds" : 0,
-      "restSeconds" : 60,
-      "notes" : "Maintain good form.",
-      "orderIndex" : 0,
-      "completedSets" : [ ]
-    }, {
-      "id" : "d2ba544e-f9ec-4ee9-b490-bb914e7f1828",
-      "exerciseId" : "d019aac9-f1fd-4cc3-81d3-eeec186f8088",
-      "sets" : 3,
-      "reps" : 12,
-      "weight" : 0.0,
-      "durationSeconds" : 0,
-      "restSeconds" : 60,
-      "notes" : "Maintain straight back.",
-      "orderIndex" : 1,
-      "completedSets" : [ ]
-    }, {
-      "id" : "21ef0323-214f-4f99-bea6-57163723b2aa",
-      "exerciseId" : "1314d0ef-d1c6-4af0-9ab5-e430ef1f4caf",
-      "sets" : 3,
-      "reps" : 12,
-      "weight" : 0.0,
-      "durationSeconds" : 0,
-      "restSeconds" : 60,
-      "notes" : "Controlled movement.",
-      "orderIndex" : 2,
-      "completedSets" : [ ]
-    }, {
-      "id" : "493c19bc-4d9e-4e15-8901-3cd54b7bd958",
-      "exerciseId" : "7a7e4a1c-2e5a-4965-b318-4914803af3f2",
-      "sets" : 3,
-      "reps" : 25,
-      "weight" : 0.0,
-      "durationSeconds" : 0,
-      "restSeconds" : 45,
-      "notes" : "Squeeze calf muscles.",
-      "orderIndex" : 3,
-      "completedSets" : [ ]
-    }, {
-      "id" : "d476432a-f637-4955-912a-47213657c244",
-      "exerciseId" : "acf92616-0714-4f64-8a1c-c7f367bf09bc",
-      "sets" : 3,
-      "reps" : 20,
-      "weight" : 0.0,
-      "durationSeconds" : 0,
-      "restSeconds" : 45,
-      "notes" : "Engage core and focus on proper form.",
-      "orderIndex" : 4,
-      "completedSets" : [ ]
-    } ],
-    "scheduledDate" : "2025-12-10",
-    "scheduledTime" : null,
-    "status" : "SCHEDULED",
-    "completedAt" : null,
-    "cancelledAt" : null,
-    "cancellationReason" : null,
-    "estimatedDurationMinutes" : 45,
-    "notes" : "Focus on proper form before adding weight. Listen to your body and adjust accordingly.",
-    "createdAt" : "2025-12-01T22:12:41.3627151",
-    "lastModifiedAt" : "2025-12-11T01:45:21.811911"
-  } ],
   "2025-12-12" : [ {
     "id" : "7d31baf0-a449-460c-9c6a-5e19486c0446",
     "name" : "Full Body - Week 2",
     "description" : "Increase the reps or sets, or choose a more challenging variation of each exercise.",
     "exercises" : [ {
-      "id" : "b9a7eb68-851d-4e07-a360-302f4f5b5678",
-      "exerciseId" : "6318ef36-cb9d-45a5-933e-74c16ff308a1",
+      "id" : "c29057ff-8618-48d2-a103-638955e7376f",
+      "exerciseId" : "b68e85d8-5572-4cbd-a719-1e3a68a6a506",
       "sets" : 3,
-      "reps" : 12,
+      "reps" : 0,
       "weight" : 0.0,
-      "durationSeconds" : 0,
-      "restSeconds" : 60,
-      "notes" : "Keep body in a straight line.",
+      "durationSeconds" : 45,
+      "restSeconds" : 45,
+      "notes" : "Maintain a straight line from head to heels.",
       "orderIndex" : 0,
-      "completedSets" : [ ]
-    }, {
-      "id" : "1f0b0848-0ccc-47a1-adc0-a3f9a8b67ddb",
-      "exerciseId" : "bc5c94b2-19eb-49ed-a4b0-9129e3fffa4c",
-      "sets" : 3,
-      "reps" : 15,
-      "weight" : 0.0,
-      "durationSeconds" : 0,
-      "restSeconds" : 60,
-      "notes" : "Keep back straight.",
-      "orderIndex" : 1,
-      "completedSets" : [ ]
-    }, {
-      "id" : "f37a5d3e-7ddd-41c5-aee2-5b2f35410ba3",
-      "exerciseId" : "b1d6631b-cce8-4b2e-8315-9671768e7f29",
-      "sets" : 3,
-      "reps" : 12,
-      "weight" : 0.0,
-      "durationSeconds" : 0,
-      "restSeconds" : 60,
-      "notes" : "Engage core and keep back straight.",
-      "orderIndex" : 2,
-      "completedSets" : [ ]
+      "completedSets" : [ {
+        "setNumber" : 1,
+        "repsCompleted" : 0,
+        "weightUsed" : 0.0,
+        "durationSeconds" : 45,
+        "completedAt" : "2025-12-14T04:25:12.202914"
+      }, {
+        "setNumber" : 2,
+        "repsCompleted" : 0,
+        "weightUsed" : 0.0,
+        "durationSeconds" : 45,
+        "completedAt" : "2025-12-14T04:25:12.202914"
+      }, {
+        "setNumber" : 3,
+        "repsCompleted" : 0,
+        "weightUsed" : 0.0,
+        "durationSeconds" : 45,
+        "completedAt" : "2025-12-14T04:25:12.202914"
+      } ]
     }, {
       "id" : "eac3d3af-17a2-401f-9e42-c9e7f6afc8f8",
       "exerciseId" : "437d1ea7-b9e5-474f-a536-76c7905613f9",
@@ -643,30 +568,124 @@
       "durationSeconds" : 0,
       "restSeconds" : 45,
       "notes" : "Keep back straight and push through heels.",
-      "orderIndex" : 3,
-      "completedSets" : [ ]
+      "orderIndex" : 1,
+      "completedSets" : [ {
+        "setNumber" : 1,
+        "repsCompleted" : 20,
+        "weightUsed" : 0.0,
+        "durationSeconds" : 0,
+        "completedAt" : "2025-12-14T04:25:12.202914"
+      }, {
+        "setNumber" : 2,
+        "repsCompleted" : 20,
+        "weightUsed" : 0.0,
+        "durationSeconds" : 0,
+        "completedAt" : "2025-12-14T04:25:12.202914"
+      }, {
+        "setNumber" : 3,
+        "repsCompleted" : 20,
+        "weightUsed" : 0.0,
+        "durationSeconds" : 0,
+        "completedAt" : "2025-12-14T04:25:12.202914"
+      } ]
     }, {
-      "id" : "c29057ff-8618-48d2-a103-638955e7376f",
-      "exerciseId" : "b68e85d8-5572-4cbd-a719-1e3a68a6a506",
+      "id" : "b9a7eb68-851d-4e07-a360-302f4f5b5678",
+      "exerciseId" : "6318ef36-cb9d-45a5-933e-74c16ff308a1",
       "sets" : 3,
-      "reps" : 0,
+      "reps" : 12,
       "weight" : 0.0,
-      "durationSeconds" : 45,
-      "restSeconds" : 45,
-      "notes" : "Maintain a straight line from head to heels.",
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Keep body in a straight line.",
+      "orderIndex" : 2,
+      "completedSets" : [ {
+        "setNumber" : 1,
+        "repsCompleted" : 12,
+        "weightUsed" : 0.0,
+        "durationSeconds" : 0,
+        "completedAt" : "2025-12-14T04:25:12.202914"
+      }, {
+        "setNumber" : 2,
+        "repsCompleted" : 12,
+        "weightUsed" : 0.0,
+        "durationSeconds" : 0,
+        "completedAt" : "2025-12-14T04:25:12.202914"
+      }, {
+        "setNumber" : 3,
+        "repsCompleted" : 12,
+        "weightUsed" : 0.0,
+        "durationSeconds" : 0,
+        "completedAt" : "2025-12-14T04:25:12.202914"
+      } ]
+    }, {
+      "id" : "f37a5d3e-7ddd-41c5-aee2-5b2f35410ba3",
+      "exerciseId" : "b1d6631b-cce8-4b2e-8315-9671768e7f29",
+      "sets" : 3,
+      "reps" : 12,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Engage core and keep back straight.",
+      "orderIndex" : 3,
+      "completedSets" : [ {
+        "setNumber" : 1,
+        "repsCompleted" : 12,
+        "weightUsed" : 0.0,
+        "durationSeconds" : 0,
+        "completedAt" : "2025-12-14T04:25:12.202914"
+      }, {
+        "setNumber" : 2,
+        "repsCompleted" : 12,
+        "weightUsed" : 0.0,
+        "durationSeconds" : 0,
+        "completedAt" : "2025-12-14T04:25:12.202914"
+      }, {
+        "setNumber" : 3,
+        "repsCompleted" : 12,
+        "weightUsed" : 0.0,
+        "durationSeconds" : 0,
+        "completedAt" : "2025-12-14T04:25:12.202914"
+      } ]
+    }, {
+      "id" : "1f0b0848-0ccc-47a1-adc0-a3f9a8b67ddb",
+      "exerciseId" : "bc5c94b2-19eb-49ed-a4b0-9129e3fffa4c",
+      "sets" : 3,
+      "reps" : 15,
+      "weight" : 0.0,
+      "durationSeconds" : 0,
+      "restSeconds" : 60,
+      "notes" : "Keep back straight.",
       "orderIndex" : 4,
-      "completedSets" : [ ]
+      "completedSets" : [ {
+        "setNumber" : 1,
+        "repsCompleted" : 15,
+        "weightUsed" : 0.0,
+        "durationSeconds" : 0,
+        "completedAt" : "2025-12-14T04:25:12.202914"
+      }, {
+        "setNumber" : 2,
+        "repsCompleted" : 15,
+        "weightUsed" : 0.0,
+        "durationSeconds" : 0,
+        "completedAt" : "2025-12-14T04:25:12.202914"
+      }, {
+        "setNumber" : 3,
+        "repsCompleted" : 15,
+        "weightUsed" : 0.0,
+        "durationSeconds" : 0,
+        "completedAt" : "2025-12-14T04:25:12.202914"
+      } ]
     } ],
     "scheduledDate" : "2025-12-12",
     "scheduledTime" : null,
-    "status" : "SCHEDULED",
-    "completedAt" : null,
+    "status" : "COMPLETED",
+    "completedAt" : "2025-12-14T04:21:07.2277778",
     "cancelledAt" : null,
     "cancellationReason" : null,
     "estimatedDurationMinutes" : 45,
-    "notes" : "Listen to your body and ensure you are recovering properly between sets. Stay hydrated.",
+    "notes" : "teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste teste ",
     "createdAt" : "2025-12-01T22:12:41.3627151",
-    "lastModifiedAt" : "2025-12-11T01:45:21.8129109"
+    "lastModifiedAt" : "2025-12-14T04:25:12.202914"
   } ],
   "2025-12-15" : [ {
     "id" : "682e69f5-ce2c-4aa6-8b88-911f90592736",

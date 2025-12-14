@@ -265,6 +265,16 @@ public class WorkoutCalendarPanel {
                 infoBox.getChildren().add(reasonLabel);
             }
 
+            // AC 3: Display notes snippet in history
+            if (w.getNotes() != null && !w.getNotes().isEmpty()) {
+                String cleanNotes = w.getNotes().replace("\n", " ");
+                if (cleanNotes.length() > 50) cleanNotes = cleanNotes.substring(0, 47) + "...";
+                Label notesLabel = new Label("Notes: " + cleanNotes);
+                notesLabel.setTextFill(Color.DARKGRAY);
+                notesLabel.setFont(Font.font("System", 10));
+                infoBox.getChildren().add(notesLabel);
+            }
+
             row.getChildren().addAll(statusLabel, infoBox);
             historyContainer.getChildren().add(row);
         }
@@ -367,6 +377,11 @@ public class WorkoutCalendarPanel {
         // AC 7: Display modified timestamp
         if (workout.getLastModifiedAt() != null) {
             content.append("Last Modified: ").append(workout.getLastModifiedAt().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"))).append("\n");
+        }
+
+        // AC 3: Notes in workout details view
+        if (workout.getNotes() != null && !workout.getNotes().isEmpty()) {
+            content.append("\nNotes:\n").append(workout.getNotes()).append("\n");
         }
 
         content.append("\nExercises:\n");
@@ -547,10 +562,41 @@ public class WorkoutCalendarPanel {
             content.getChildren().addAll(exLabel, setsBox);
         }
 
+        // AC 1: Add Notes to Completed Workout
+        Label notesLabel = new Label("Notes (Optional):"); // AC 6: Optional
+        notesLabel.setFont(Font.font("System", FontWeight.BOLD, 14));
+
+        TextArea notesArea = new TextArea();
+        notesArea.setPromptText("Add notes about your workout..."); // AC 1: Placeholder
+        notesArea.setWrapText(true);
+        notesArea.setPrefRowCount(3);
+
+        Label charCountLabel = new Label("0/1000"); // AC 4: Character limit display
+        charCountLabel.setTextFill(Color.GRAY);
+        charCountLabel.setFont(Font.font("System", 10));
+        HBox charCountBox = new HBox(charCountLabel);
+        charCountBox.setAlignment(Pos.CENTER_RIGHT);
+
+        // AC 4: Enforce character limit
+        notesArea.textProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal.length() > 1000) {
+                notesArea.setText(oldVal);
+            } else {
+                charCountLabel.setText(newVal.length() + "/1000");
+                if (newVal.length() > 900) {
+                    charCountLabel.setTextFill(Color.RED); // AC 4: Warn user
+                } else {
+                    charCountLabel.setTextFill(Color.GRAY);
+                }
+            }
+        });
+
+        content.getChildren().addAll(new Separator(), notesLabel, notesArea, charCountBox);
+
         ScrollPane scrollPane = new ScrollPane(content);
         scrollPane.setFitToWidth(true);
         scrollPane.setPrefWidth(450);
-        scrollPane.setPrefHeight(400);
+        scrollPane.setPrefHeight(450);
 
         dialog.getDialogPane().setContent(scrollPane);
         dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
@@ -570,8 +616,11 @@ public class WorkoutCalendarPanel {
                         setNumber++;
                     }
                 }
+                workout.setNotes(notesArea.getText()); // Save notes
                 workout.markAsComplete();
                 workoutCalendarController.notifyUpdate();
+                // AC 5: Confirmation message for log action
+                showAutoDismissingConfirmation("Success", "Workout logged with notes.");
             }
             return buttonType;
         });
@@ -706,6 +755,41 @@ public class WorkoutCalendarPanel {
 
         content.getChildren().add(addExerciseButton);
 
+        // AC 2: Edit Existing Notes
+        Label notesLabel = new Label("Notes:");
+        notesLabel.setFont(Font.font("System", FontWeight.BOLD, 14));
+
+        TextArea notesArea = new TextArea();
+        notesArea.setPromptText("Add notes about your workout...");
+        notesArea.setWrapText(true);
+        notesArea.setPrefRowCount(3);
+        // Pre-fill existing notes
+        if (workout.getNotes() != null) {
+            notesArea.setText(workout.getNotes());
+        }
+
+        Label charCountLabel = new Label((workout.getNotes() == null ? 0 : workout.getNotes().length()) + "/1000");
+        charCountLabel.setTextFill(Color.GRAY);
+        charCountLabel.setFont(Font.font("System", 10));
+        HBox charCountBox = new HBox(charCountLabel);
+        charCountBox.setAlignment(Pos.CENTER_RIGHT);
+
+        // AC 4: Enforce character limit
+        notesArea.textProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal.length() > 1000) {
+                notesArea.setText(oldVal);
+            } else {
+                charCountLabel.setText(newVal.length() + "/1000");
+                if (newVal.length() > 900) {
+                    charCountLabel.setTextFill(Color.RED);
+                } else {
+                    charCountLabel.setTextFill(Color.GRAY);
+                }
+            }
+        });
+
+        content.getChildren().addAll(new Separator(), notesLabel, notesArea, charCountBox);
+
         ScrollPane scrollPane = new ScrollPane(content);
         scrollPane.setFitToWidth(true);
         scrollPane.setPrefWidth(500);
@@ -751,12 +835,13 @@ public class WorkoutCalendarPanel {
 
                 // Final update on the workout object
                 workout.setExercises(updatedExercises);
+                workout.setNotes(notesArea.getText()); // AC 2: Save updated notes
 
                 // AC 4, 6: Persist changes and update statistics
                 workoutCalendarController.updateWorkout(workout);
 
-                // AC 8: Confirmation using auto-dismissing helper
-                showAutoDismissingConfirmation("Success", "Workout updated successfully.");
+                // AC 5: Confirmation message for edit action
+                showAutoDismissingConfirmation("Success", "Notes saved successfully");
             }
             return buttonType;
         });

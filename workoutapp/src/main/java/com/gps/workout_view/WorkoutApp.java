@@ -98,7 +98,7 @@ public class WorkoutApp extends Application {
         }
 
         if (currentUser != null) {
-            primaryStage.setTitle("Workout Application - " + currentUser.getUsername());
+            primaryStage.setTitle("FitTrack - " + currentUser.getUsername());
         }
     }
 
@@ -109,7 +109,7 @@ public class WorkoutApp extends Application {
         menu.setMaxWidth(200);
         menu.setStyle("-fx-background-color: " + MENU_BG + ";");
 
-        Label appTitle = new Label("WORKOUT");
+        Label appTitle = new Label("FitTrack");
         appTitle.setFont(Font.font("System", FontWeight.BOLD, 20));
         appTitle.setTextFill(Color.WHITE);
         appTitle.setPadding(new Insets(20));
