@@ -18,12 +18,18 @@ public class User {
     private double weight;
     private double height;
     private List<String> fitnessGoals;
+
     // --- US10 ADDITIONS ---
     private boolean notificationsEnabled; // Criteria 1 & 5
     private int notificationReminderMinutes; // Criteria 2 & 6
     private boolean notificationSoundEnabled; // Criteria 5 & 6
     private boolean vibrationEnabled;         // Criteria 5 & 6
     // ----------------------
+
+    // --- NEW PREFERENCES ---
+    private String theme;           // Ex: "Light", "Dark"
+    private String measurementUnit; // Ex: "Metric", "Imperial"
+    // -----------------------
 
     // AC 6: Field to store IDs of favorite exercises for persistence
     private Set<String> favoriteExerciseIds = new HashSet<>();
@@ -38,6 +44,10 @@ public class User {
         this.notificationReminderMinutes = 30;
         this.notificationSoundEnabled = true;
         this.vibrationEnabled = true;
+
+        // Default Preferences
+        this.theme = "Light";
+        this.measurementUnit = "Metric";
     }
 
     /**
@@ -51,11 +61,16 @@ public class User {
         this.weight = weight;
         this.height = height;
         this.fitnessGoals = fitnessGoals != null ? new ArrayList<>(fitnessGoals) : new ArrayList<>();
+
         // Initialize new fields
         this.notificationsEnabled = true;
         this.notificationReminderMinutes = 30;
         this.notificationSoundEnabled = true;
         this.vibrationEnabled = true;
+
+        // Default Preferences
+        this.theme = "Light";
+        this.measurementUnit = "Metric";
     }
 
     // --- Getters and Setters ---
@@ -111,6 +126,23 @@ public class User {
     public void setVibrationEnabled(boolean vibrationEnabled) { this.vibrationEnabled = vibrationEnabled; }
     // ----------------------------------------
 
+    // --- NEW PREFERENCES GETTERS/SETTERS ---
+    public String getTheme() {
+        return theme == null ? "Light" : theme;
+    }
+
+    public void setTheme(String theme) {
+        this.theme = theme;
+    }
+
+    public String getMeasurementUnit() {
+        return measurementUnit == null ? "Metric" : measurementUnit;
+    }
+
+    public void setMeasurementUnit(String measurementUnit) {
+        this.measurementUnit = measurementUnit;
+    }
+    // ---------------------------------------
 
     // --- Utility Methods ---
 

@@ -12,11 +12,10 @@ import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
-// --- IMPORTS EM FALTA ADICIONADOS AQUI ---
+// Imports necessários para os diálogos
 import javafx.stage.Stage;
 import javafx.scene.Scene;
 import javafx.stage.Modality;
-// -----------------------------------------
 import java.io.IOException;
 import java.util.Optional;
 
@@ -25,7 +24,7 @@ import java.util.Optional;
  */
 public class SettingsPanel extends VBox {
 
-    // Color scheme - Same as ExerciseLibraryPanel
+    // Color scheme
     private static final String PRIMARY_COLOR = "#FFFFFF";
     private static final String SECONDARY_COLOR = "#2196F3";
     private static final String ACCENT_COLOR = "#1976D2";
@@ -40,7 +39,6 @@ public class SettingsPanel extends VBox {
     private final UserStatisticsController statisticsController;
     private final Runnable onLogout;
 
-    // MODIFIED CONSTRUCTOR: Accepts all necessary controllers and logout callback
     public SettingsPanel(User currentUser,
                          LoginController loginController,
                          WorkoutCalendarController calendarController,
@@ -58,7 +56,7 @@ public class SettingsPanel extends VBox {
         this.setSpacing(0);
         this.setStyle("-fx-background-color: " + PRIMARY_COLOR + ";");
 
-        // Header (following ExerciseLibraryPanel pattern)
+        // Header
         VBox header = createHeader();
 
         // Content area with scroll for mobile
@@ -69,7 +67,7 @@ public class SettingsPanel extends VBox {
     }
 
     /**
-     * Header - Same pattern as ExerciseLibraryPanel
+     * Header
      */
     private VBox createHeader() {
         VBox header = new VBox();
@@ -92,21 +90,20 @@ public class SettingsPanel extends VBox {
     }
 
     /**
-     * Content Area - Mobile scrollable content
+     * Content Area
      */
     private ScrollPane createContentArea() {
         VBox contentContainer = new VBox(15);
         contentContainer.setPadding(new Insets(20));
         contentContainer.setStyle("-fx-background-color: " + PRIMARY_COLOR + ";");
 
-        // Settings sections - Profile first, then other settings
+        // Settings sections
         VBox profileSection = createSettingsSection(
                 "Profile",
                 "Edit your personal information and profile",
                 createProfileSettingsContent()
         );
 
-        // US10: Notification Settings
         VBox notificationSection = createSettingsSection(
                 "Notifications",
                 "Workout reminders and alerts",
@@ -196,20 +193,20 @@ public class SettingsPanel extends VBox {
     }
 
     /**
-     * Profile Settings - User profile editing (ATUALIZADO)
+     * Profile Settings
      */
     private VBox createProfileSettingsContent() {
         VBox content = new VBox(10);
         content.setPadding(new Insets(10, 0, 0, 0));
 
-        // Username (Apenas leitura)
+        // Username
         HBox usernameBox = createSettingRow("Username", currentUser.getUsername(), false);
 
-        // Peso (Weight) - Com dados reais
+        // Peso (Weight)
         HBox weightBox = createSettingRow("Weight", String.format("%.1f kg", currentUser.getWeight()), true);
         weightBox.setOnMouseClicked(e -> showEditProfileDialog());
 
-        // Altura (Height) - Com dados reais
+        // Altura (Height)
         HBox heightBox = createSettingRow("Height", String.format("%.1f cm", currentUser.getHeight()), true);
         heightBox.setOnMouseClicked(e -> showEditProfileDialog());
 
@@ -228,18 +225,15 @@ public class SettingsPanel extends VBox {
     }
 
     private void refreshUI() {
-        // O índice 1 corresponde ao ScrollPane adicionado no construtor (0 é o header)
         if (this.getChildren().size() > 1) {
             ScrollPane newContent = createContentArea();
             this.getChildren().set(1, newContent);
-            // Re-aplicar Vgrow para garantir que ocupa o espaço todo
             VBox.setVgrow(newContent, Priority.ALWAYS);
         }
     }
 
     /**
-     * Mostra o diálogo para editar o perfil (Peso e Altura).
-     * Inclui a lógica de persistência (US16).
+     * ATUALIZADO: Diálogo para editar Perfil (Username, Peso e Altura)
      */
     private void showEditProfileDialog() {
         Stage dialog = new Stage();
@@ -251,9 +245,16 @@ public class SettingsPanel extends VBox {
         dialogContent.setStyle("-fx-background-color: white;");
         dialogContent.setPrefWidth(350);
 
-        Label titleLabel = new Label("Update Body Metrics");
+        Label titleLabel = new Label("Update Profile");
         titleLabel.setFont(Font.font("System", FontWeight.BOLD, 18));
         titleLabel.setTextFill(Color.web(TEXT_COLOR));
+
+        // --- NOVO: Campo Username ---
+        Label usernameLabel = new Label("Username");
+        usernameLabel.setFont(Font.font("System", FontWeight.BOLD, 12));
+        TextField usernameField = new TextField(currentUser.getUsername());
+        usernameField.setStyle("-fx-border-color: " + SECONDARY_COLOR + "; -fx-border-radius: 3;");
+        // ----------------------------
 
         // Campo Peso
         Label weightLabel = new Label("Weight (kg)");
@@ -282,11 +283,20 @@ public class SettingsPanel extends VBox {
         Button saveButton = new Button("Save Changes");
         saveButton.setStyle("-fx-background-color: " + SECONDARY_COLOR + "; -fx-text-fill: white; -fx-cursor: hand;");
 
-        // Lógica de Salvar (Passo 3 integrado aqui)
+        // Lógica de Salvar
         saveButton.setOnAction(e -> {
             try {
+                // Ler valores
+                String newUsername = usernameField.getText().trim();
                 double newWeight = Double.parseDouble(weightField.getText().replace(",", "."));
                 double newHeight = Double.parseDouble(heightField.getText().replace(",", "."));
+
+                // Validações
+                if (newUsername.isEmpty()) {
+                    errorLabel.setText("Username cannot be empty.");
+                    errorLabel.setVisible(true);
+                    return;
+                }
 
                 if (newWeight <= 0 || newHeight <= 0) {
                     errorLabel.setText("Values must be positive.");
@@ -295,6 +305,7 @@ public class SettingsPanel extends VBox {
                 }
 
                 // 1. Atualizar o objeto em memória
+                currentUser.setUsername(newUsername); // Atualiza Username
                 currentUser.setWeight(newWeight);
                 currentUser.setHeight(newHeight);
 
@@ -305,7 +316,7 @@ public class SettingsPanel extends VBox {
                 refreshUI();
                 dialog.close();
 
-                System.out.println("Profile updated: " + newWeight + "kg, " + newHeight + "cm");
+                System.out.println("Profile updated: " + newUsername + ", " + newWeight + "kg, " + newHeight + "cm");
 
             } catch (NumberFormatException ex) {
                 errorLabel.setText("Invalid number format.");
@@ -320,6 +331,7 @@ public class SettingsPanel extends VBox {
 
         dialogContent.getChildren().addAll(
                 titleLabel,
+                usernameLabel, usernameField, // Adicionado ao layout
                 weightLabel, weightField,
                 heightLabel, heightField,
                 errorLabel,
@@ -385,22 +397,44 @@ public class SettingsPanel extends VBox {
     }
 
     /**
-     * Appearance Settings
+     * Appearance Settings - Persistent
      */
     private VBox createAppearanceSettingsContent() {
         VBox content = new VBox(10);
         content.setPadding(new Insets(10, 0, 0, 0));
 
-        HBox themeBox = createSettingRow("Theme", "Light", true);
+        // 1. Theme Setting
+        HBox themeBox = createCyclableSettingRow(
+                "Theme",
+                currentUser.getTheme(),
+                (currentVal) -> {
+                    String newVal = currentVal.equals("Light") ? "Dark" : "Light";
+                    currentUser.setTheme(newVal);
+                    saveUser("Theme updated to " + newVal);
+                    return newVal;
+                }
+        );
+
         HBox languageBox = createSettingRow("Language", "English", true);
-        HBox unitsBox = createSettingRow("Measurement Units", "Metric", true);
+
+        // 2. Measurement Unit Setting
+        HBox unitsBox = createCyclableSettingRow(
+                "Measurement Units",
+                currentUser.getMeasurementUnit(),
+                (currentVal) -> {
+                    String newVal = currentVal.equals("Metric") ? "Imperial" : "Metric";
+                    currentUser.setMeasurementUnit(newVal);
+                    saveUser("Units updated to " + newVal);
+                    return newVal;
+                }
+        );
 
         content.getChildren().addAll(themeBox, languageBox, unitsBox);
         return content;
     }
 
     /**
-     * Data Settings - Includes Reset and Delete Account options
+     * Data Settings
      */
     private VBox createDataSettingsContent() {
         VBox content = new VBox(10);
@@ -417,8 +451,6 @@ public class SettingsPanel extends VBox {
         // Delete Account button
         HBox deleteBox = createActionSetting("Delete Account", "Delete", e -> handleDeleteAccount());
 
-        // Style delete button to be red
-        // FIX: The button is at index 1 in the HBox (Index 0 is the label)
         Button deleteBtn = (Button) deleteBox.getChildren().get(1);
 
         deleteBtn.setStyle("-fx-background-color: " + DELETE_COLOR + "; -fx-text-fill: white; -fx-padding: 5 12; -fx-background-radius: 15; -fx-cursor: hand;");
@@ -528,6 +560,46 @@ public class SettingsPanel extends VBox {
         return row;
     }
 
+    private HBox createCyclableSettingRow(String label, String initialValue, java.util.function.Function<String, String> onCycle) {
+        HBox row = new HBox();
+        row.setAlignment(Pos.CENTER_LEFT);
+        row.setPadding(new Insets(8, 0, 8, 0));
+
+        Label nameLabel = new Label(label);
+        nameLabel.setFont(Font.font("System", FontWeight.BOLD, 14));
+        nameLabel.setTextFill(Color.web(TEXT_COLOR));
+        nameLabel.setPrefWidth(180);
+
+        Label valueLabel = new Label(initialValue);
+        valueLabel.setFont(Font.font("System", 13));
+        valueLabel.setTextFill(Color.web("#666"));
+
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+
+        Label arrowLabel = new Label("›");
+        arrowLabel.setFont(Font.font("System", FontWeight.BOLD, 16));
+        arrowLabel.setTextFill(Color.web("#999"));
+
+        row.getChildren().addAll(nameLabel, spacer, valueLabel, arrowLabel);
+
+        row.setStyle("-fx-cursor: hand;");
+
+        row.setOnMouseClicked(e -> {
+            String newValue = onCycle.apply(valueLabel.getText());
+            valueLabel.setText(newValue);
+        });
+
+        row.setOnMouseEntered(e ->
+                row.setStyle("-fx-background-color: " + LIGHT_GRAY + "; -fx-cursor: hand; -fx-background-radius: 5;")
+        );
+        row.setOnMouseExited(e ->
+                row.setStyle("-fx-background-color: transparent; -fx-cursor: hand;")
+        );
+
+        return row;
+    }
+
     private HBox createEditableSettingRow(String label, String displayValue, String initialValue, String unit, java.util.function.Consumer<String> onSave) {
         HBox row = new HBox();
         row.setAlignment(Pos.CENTER_LEFT);
@@ -614,9 +686,6 @@ public class SettingsPanel extends VBox {
         return row;
     }
 
-    /**
-     * Action Setting - Button style
-     */
     private HBox createActionSetting(String label, String actionText, javafx.event.EventHandler<javafx.scene.input.MouseEvent> action) {
         HBox row = new HBox();
         row.setAlignment(Pos.CENTER_LEFT);
@@ -641,7 +710,6 @@ public class SettingsPanel extends VBox {
             actionBtn.setOnMouseClicked(action);
         }
 
-        // Default Hover effects
         actionBtn.setOnMouseEntered(e ->
                 actionBtn.setStyle(
                         "-fx-background-color: " + SECONDARY_COLOR + ";" +
