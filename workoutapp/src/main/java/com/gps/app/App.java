@@ -1,78 +1,97 @@
 package com.gps.app;
 
 import com.gps.workout_controller.ExerciseLibraryController;
+import com.gps.workout_controller.WorkoutCalendarController;
+import com.gps.workout_controller.TrainingPlanController;
+import com.gps.workout_controller.UserStatisticsController;
+import com.gps.workout_controller.WorkoutTemplateLibraryController;
+import com.gps.workout_controller.GoalController;
+import com.gps.workout_controller.LoginController;
+import com.gps.workout_controller.NotificationService;
+import com.gps.workout_view.ExerciseLibraryPanel;
+import com.gps.workout_view.GoalPanel;
+import com.gps.workout_view.HomePanel;
+import com.gps.workout_view.LoginPanel;
+import com.gps.workout_view.SettingsPanel;
+import com.gps.workout_view.TrainingPlanPanel;
+import com.gps.workout_view.UserStatisticsPanel;
 import com.gps.workout_view.WorkoutApp;
-import javafx.application.Application;
+import com.gps.workout_view.WorkoutCalendarPanel;
+import com.gps.workout_view.WorkoutTemplateLibraryPanel;
 
-/**
- * Main application entry point
- * Initializes all controllers and launches the JavaFX application
- */
+import javafx.application.Application;
+import com.gps.workout_data.AITrainingPlan;
+import com.gps.workout_data.ExerciseLibrary;
+import com.gps.workout_data.UserStatistics;
+import com.gps.workout_data.WorkoutCalendar;
+import com.gps.workout_data.GoalLibrary;
+
+import java.util.Locale;
+
 public class App {
-    
-    // Controllers - initialized once and shared across the application
+
     private static ExerciseLibraryController exerciseLibraryController;
-    // Add more controllers as needed:
-    // private static WorkoutController workoutController;
-    // private static TrainingPlanController trainingPlanController;
-    // private static ProgressController progressController;
-    
+    private static WorkoutCalendarController workoutCalendarController;
+    private static TrainingPlanController trainingPlanController;
+    private static UserStatisticsController userStatisticsController;
+    private static WorkoutTemplateLibraryController workoutTemplateLibraryController;
+    private static GoalController goalController;
+    private static LoginController loginController;
+    private static NotificationService notificationService;
+
     public static void main(String[] args) {
-        // Initialize all controllers before launching UI
+        Locale.setDefault(Locale.ENGLISH);
         initializeControllers();
-        
-        // Launch JavaFX application
         Application.launch(WorkoutApp.class, args);
     }
-    
-    /**
-     * Initialize all controllers
-     * This is the single source of truth for controller instances
-     */
+
     private static void initializeControllers() {
         System.out.println("Initializing controllers...");
-        
-        // Initialize Exercise Library Controller
-        exerciseLibraryController = new ExerciseLibraryController();
-        
-        // Initialize other controllers as you add them:
-        // workoutController = new WorkoutController(exerciseLibraryController);
-        // trainingPlanController = new TrainingPlanController(exerciseLibraryController);
-        // progressController = new ProgressController();
-        
+
+        WorkoutCalendar workoutCalendar = new WorkoutCalendar("user");
+        ExerciseLibrary exerciseLibrary = new ExerciseLibrary();
+        UserStatistics userStatistics = new UserStatistics(exerciseLibrary, workoutCalendar);
+        GoalLibrary goalLibrary = new GoalLibrary("user");
+
+        AITrainingPlan aiTrainingPlan = new AITrainingPlan(exerciseLibrary);
+
+        loginController = new LoginController();
+
+        exerciseLibraryController = new ExerciseLibraryController(exerciseLibrary);
+
+        userStatisticsController = new UserStatisticsController(userStatistics, exerciseLibrary, workoutCalendar);
+
+        workoutCalendarController = new WorkoutCalendarController(workoutCalendar);
+
+        trainingPlanController = new TrainingPlanController(workoutCalendarController, aiTrainingPlan);
+
+        workoutTemplateLibraryController = new WorkoutTemplateLibraryController(exerciseLibraryController);
+
+        goalController = new GoalController(
+                goalLibrary,
+                userStatisticsController,
+                workoutCalendarController,
+                exerciseLibraryController
+        );
+
+        workoutCalendarController.setGoalController(goalController);
+
+        notificationService = new NotificationService(workoutCalendar);
+
         System.out.println("Controllers initialized successfully.");
     }
-    
-    // Getter methods for controllers - accessed by WorkoutApp
-    
-    public static ExerciseLibraryController getExerciseLibraryController() {
-        if (exerciseLibraryController == null) {
-            throw new IllegalStateException("Controllers not initialized. Call initializeControllers() first.");
-        }
-        return exerciseLibraryController;
+
+    // Getters
+    public static ExerciseLibraryController getExerciseLibraryController() { return exerciseLibraryController; }
+    public static WorkoutCalendarController getWorkoutCalendarController() { return workoutCalendarController; }
+    public static TrainingPlanController getTrainingPlanController() { return trainingPlanController; }
+    public static UserStatisticsController getUserStatisticsController() { return userStatisticsController; }
+    public static WorkoutTemplateLibraryController getWorkoutTemplateLibraryController() { return workoutTemplateLibraryController; }
+    public static GoalController getGoalController() { return goalController; }
+    public static LoginController getLoginController() { return loginController; }
+    public static NotificationService getNotificationService() { return notificationService; }
+
+    public static ExerciseLibraryPanel createExerciseLibraryPanel() {
+        return new ExerciseLibraryPanel(exerciseLibraryController, workoutCalendarController);
     }
-    
-    // Add getters for other controllers as you create them:
-    /*
-    public static WorkoutController getWorkoutController() {
-        if (workoutController == null) {
-            throw new IllegalStateException("Controllers not initialized.");
-        }
-        return workoutController;
-    }
-    
-    public static TrainingPlanController getTrainingPlanController() {
-        if (trainingPlanController == null) {
-            throw new IllegalStateException("Controllers not initialized.");
-        }
-        return trainingPlanController;
-    }
-    
-    public static ProgressController getProgressController() {
-        if (progressController == null) {
-            throw new IllegalStateException("Controllers not initialized.");
-        }
-        return progressController;
-    }
-    */
 }

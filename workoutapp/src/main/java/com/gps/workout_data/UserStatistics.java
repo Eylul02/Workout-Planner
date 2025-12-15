@@ -15,8 +15,7 @@ public class UserStatistics {
     private ExerciseLibrary exerciseLibrary;
 
     public UserStatistics() {}
- 
-    // Recalculates all the statistics at initialization
+
     public UserStatistics(ExerciseLibrary exerciseLibrary, WorkoutCalendar workoutCalendar) {
         this.workoutsByCategory = new HashMap<>();
         this.workoutsByDate = new HashMap<>();
@@ -25,28 +24,32 @@ public class UserStatistics {
         List<Workout> completed = workoutCalendar.getCompletedWorkouts();
         List<Workout> cancelled = workoutCalendar.getCancelledWorkouts();
 
-        completed.stream()
-          .forEach(w -> recordCompletedWorkout(w));
-
-        cancelled.stream()
-          .forEach(w -> recordCancelledWorkout());
+        completed.stream().forEach(this::recordCompletedWorkout);
+        cancelled.stream().forEach(w -> recordCancelledWorkout());
     }
-    
+
     public void recordCompletedWorkout(Workout workout) {
+        if (workout.getStatus() != WorkoutStatus.COMPLETED) return;
+
         totalWorkoutsCompleted++;
         lastWorkoutDate = workout.getScheduledDate();
-        
-        // Increase workout by date counter
+        totalMinutesExercised += workout.getEstimatedDurationMinutes();
         workoutsByDate.merge(workout.getScheduledDate(), 1, Integer::sum);
-        
-        // For each exercise prescription
+
         for (WorkoutExercise we : workout.getExercises()) {
-            // Count up completed sets
-            totalExercisesCompleted += we.getSets();
-            // Count up total weight lifted (what if bodyweight??? this metric makes no sense)
-            totalWeightLifted += we.getWeight() * we.getSets() * we.getReps();
-            
-            // Increase workout by category
+            boolean exerciseWasPerformed = false;
+
+            if (we.getCompletedSets() != null) {
+                for (SetCompletion set : we.getCompletedSets()) {
+                    totalWeightLifted += set.getWeightUsed() * set.getRepsCompleted();
+                    exerciseWasPerformed = true;
+                }
+            }
+
+            if (exerciseWasPerformed) {
+                totalExercisesCompleted++;
+            }
+
             Exercise exercise = exerciseLibrary.getExerciseById(we.getExerciseId());
             if (exercise != null) {
                 ExerciseCategory category = exercise.getCategory();
@@ -54,17 +57,34 @@ public class UserStatistics {
             }
         }
     }
-    
+
+    public void recalculate(ExerciseLibrary exerciseLibrary, WorkoutCalendar workoutCalendar) {
+        this.totalWorkoutsCompleted = 0;
+        this.totalWorkoutsCancelled = 0;
+        this.totalExercisesCompleted = 0;
+        this.totalWeightLifted = 0.0;
+        this.totalMinutesExercised = 0;
+        this.lastWorkoutDate = null;
+        this.workoutsByCategory = new HashMap<>();
+        this.workoutsByDate = new HashMap<>();
+        this.exerciseLibrary = exerciseLibrary;
+
+        List<Workout> completed = workoutCalendar.getCompletedWorkouts();
+        List<Workout> cancelled = workoutCalendar.getCancelledWorkouts();
+
+        completed.stream().forEach(this::recordCompletedWorkout);
+        cancelled.stream().forEach(w -> recordCancelledWorkout());
+    }
+
     public void recordCancelledWorkout() {
         totalWorkoutsCancelled++;
     }
-    
+
     public double getCompletionRate() {
         int total = totalWorkoutsCompleted + totalWorkoutsCancelled;
         return total == 0 ? 0 : (double) totalWorkoutsCompleted / total * 100;
     }
-    
-    // Getters
+
     public int getTotalWorkoutsCompleted() { return totalWorkoutsCompleted; }
     public int getTotalWorkoutsCancelled() { return totalWorkoutsCancelled; }
     public int getTotalExercisesCompleted() { return totalExercisesCompleted; }

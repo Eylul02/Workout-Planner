@@ -8,21 +8,21 @@ import com.google.genai.types.GenerateContentResponse;
 import java.time.LocalDate;
 import java.time.DayOfWeek;
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class AITrainingPlan {
     // Default Gemini model
-    static final String geminiModel = "gemini-2.5-flash";
-
+    static final String geminiModel = "gemini-2.0-flash";
     private final Client client;
     private final ObjectMapper objectMapper;
     private final ExerciseLibrary exerciseLibrary;
     private final String modelName;
 
-    public AITrainingPlan(String apiKey, ExerciseLibrary exerciseLibrary) {
-        this(apiKey, exerciseLibrary, geminiModel);
+    public AITrainingPlan(ExerciseLibrary exerciseLibrary) {
+        this(exerciseLibrary, geminiModel);
     }
 
-    public AITrainingPlan(String apiKey, ExerciseLibrary exerciseLibrary, String modelName) {
+    public AITrainingPlan(ExerciseLibrary exerciseLibrary, String modelName) {
         // Validate that GOOGLE_API_KEY is set in environment
         String envApiKey = System.getenv("GOOGLE_API_KEY");
         if (envApiKey == null || envApiKey.isEmpty()) {
@@ -72,7 +72,10 @@ public class AITrainingPlan {
             
             // Clean up the response (remove markdown code blocks if present)
             textValue = textValue.replaceAll("```json\\s*", "").replaceAll("```\\s*$", "").trim();
-            
+
+            System.out.println("===========json Response===========");
+            System.out.println(textValue);
+            System.out.println("===========json Response END===========");
             return textValue;
             
         } catch (Exception e) {
@@ -84,6 +87,9 @@ public class AITrainingPlan {
      */
     private String buildPrompt(WorkoutParameters params) {
         StringBuilder prompt = new StringBuilder();
+        String validCategories = Arrays.stream(ExerciseCategory.values())
+                .map(Enum::name)
+                .collect(Collectors.joining("\", \""));
         prompt.append("You are a professional fitness trainer and program designer. Generate a comprehensive ")
               .append(params.getPlanDurationWeeks()).append("-week training plan with the following specifications:\n\n");
         
@@ -132,7 +138,8 @@ public class AITrainingPlan {
         prompt.append("        {\n");
         prompt.append("          \"exerciseName\": \"Name of exercise\",\n");
         prompt.append("          \"exerciseDescription\": \"Brief description or form cues\",\n");
-        prompt.append("          \"exerciseCategory\": \"STRENGTH or CARDIO or FLEXIBILITY or PLYOMETRIC or OLYMPIC_LIFTING\",\n");
+        prompt.append("          \"exerciseCategory\": \"(CRITICAL: MUST be ONE of: [\"").append(validCategories).append("\"])\",\n");
+//        prompt.append("          \"exerciseCategory\": \"STRENGTH or CARDIO or FLEXIBILITY or PLYOMETRIC or OLYMPIC_LIFTING\",\n");
         prompt.append("          \"targetMuscles\": [\"CHEST\", \"TRICEPS\", \"BICEPS\", \"BACK\", \"CALVES\", \"SHOULDERS\", \"GLUTES\", \"QUADS\", \"CORE\", \"FULL_BODY\"],\n");
         prompt.append("          \"equipment\": \"Equipment needed\",\n");
         prompt.append("          \"sets\": 3,\n");
@@ -206,7 +213,7 @@ public class AITrainingPlan {
      * Calculates the scheduled date for a workout based on week number and day of week
      */
     private LocalDate calculateScheduledDate(LocalDate startDate, int weekNumber, String dayOfWeekStr) {
-        DayOfWeek targetDay = DayOfWeek.valueOf(dayOfWeekStr.toUpperCase());
+        DayOfWeek targetDay = DayOfWeek.valueOf(dayOfWeekStr.trim().toUpperCase());
         
         // Start of the target week (week 1 = first week, week 2 = second week, etc.)
         LocalDate weekStart = startDate.plusWeeks(weekNumber - 1);
@@ -231,7 +238,7 @@ public class AITrainingPlan {
         
         // Check if exercise already exists in library by name
         Exercise exercise = exerciseLibrary.getExerciseByName(exerciseName);
-        
+
         if (exercise == null) {
             // Exercise doesn't exist, create new one
             exercise = new Exercise(exerciseName, exerciseDescription, category);

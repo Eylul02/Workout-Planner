@@ -14,10 +14,11 @@ public class ExerciseLibrary {
         this.filePath = "exercise_library.json";
         loadFromFile();
     }
-    
-    public ExerciseLibrary(String customFilePath) {
+
+    public ExerciseLibrary(String userId) {
         this.exercises = new HashMap<>();
-        this.filePath = customFilePath;
+        // Generates a unique file for this user: exercises_user123.json
+        this.filePath = "exercises_" + userId + ".json";
         loadFromFile();
     }
     

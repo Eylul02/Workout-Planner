@@ -25,30 +25,36 @@ public class WorkoutExercise {
         this.reps = reps;
         this.completedSets = new ArrayList<>();
     }
-    
+
     public void recordSetCompletion(int setNumber, int repsCompleted) {
         SetCompletion completion = new SetCompletion(setNumber, repsCompleted);
         completedSets.add(completion);
     }
-    
+
     public void recordSetCompletion(int setNumber, int repsCompleted, double weightUsed) {
         SetCompletion completion = new SetCompletion(setNumber, repsCompleted, weightUsed);
         completedSets.add(completion);
     }
-   
+
+    // New method to record completion with durationSeconds (AC 2)
+    public void recordSetCompletion(int setNumber, int repsCompleted, double weightUsed, int durationSeconds) {
+        SetCompletion completion = new SetCompletion(setNumber, repsCompleted, weightUsed, durationSeconds);
+        completedSets.add(completion);
+    }
+
     @JsonIgnore
     public boolean isFullyCompleted() {
-        return completedSets.size() == sets && 
-               completedSets.stream().allMatch(s -> s.getRepsCompleted() >= reps);
+        return completedSets.size() == sets &&
+                completedSets.stream().allMatch(s -> s.getRepsCompleted() >= reps);
     }
- 
+
     @JsonIgnore
     public int getTotalRepsCompleted() {
         return completedSets.stream()
                 .mapToInt(SetCompletion::getRepsCompleted)
                 .sum();
     }
-    
+
     // Getters and setters
     public String getId() { return id; }
     public String getExerciseId() { return exerciseId; }
