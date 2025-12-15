@@ -13,14 +13,12 @@ sonarcloud-check:
       - .sonar/cache
   script:
     - echo "Running SonarCloud analysis.."
-    - mvn verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=<testegps_gps-2526-assignment>
+    - mvn verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=testegps_gps-2526-assignment
   only:
     - merge_requests
-    - master
-    - develop
-  stage:
-    -build
-    -test
+    - main
+    - dev
+  stage: test
 
 build:
   # Build job: Compiles, packages, and deploys the Java application using Maven
