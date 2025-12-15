@@ -35,6 +35,7 @@ build:
   only:
     - QA
     - main
+    - dev
 
 unit-test-job:
   # Unit Test Job: Executes unit tests and generates JUnit reports
