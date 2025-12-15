@@ -1,17 +1,73 @@
-# GitLab CI/CD Pipeline Configuration
-# This file defines the continuous integration and deployment pipeline for a Java Maven project.
-# It includes building the application, running tests, and performing code quality checks.
-# The pipeline is triggered on commits to the QA and main branches.
+## GitLab CI/CD Pipeline Configuration
+## This file defines the continuous integration and deployment pipeline for a Java Maven project.
+## It includes building the application, running tests, and performing code quality checks.
+## The pipeline is triggered on commits to the QA and main branches.
+#
+#
+#sonarcloud-check:
+#  # SonarCloud Check: Performs static code analysis for quality and security
+#  image: maven:3.9.11
+#  cache:
+#    key: "${CI_JOB_NAME}"
+#    paths:
+#      - .sonar/cache
+#  script:
+#    - echo "Running SonarCloud analysis.."
+#    - mvn verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=testegps_gps-2526-assignment
+#  only:
+#    - merge_requests
+#    - main
+#    - dev
+#  stage: test
+#
+#build:
+#  # Build job: Compiles, packages, and deploys the Java application using Maven
+#  stage: build
+#  image: maven:3.9.11
+#  script:
+#    - export NEW_VERSION=${CI_COMMIT_SHA:0:8}-${CI_COMMIT_REF_NAME}
+#    - mvn versions:set -DnewVersion=1-$NEW_VERSION
+#    - mkdir -p teste
+#    - mvn clean package deploy -s ci_settings.xml
+#  artifacts:
+#    paths:
+#      - target/*.jar
+#  only:
+#    - QA
+#    - main
+#    - dev
+#
+#unit-test-job:
+#  # Unit Test Job: Executes unit tests and generates JUnit reports
+#  image: maven:3.9.11
+#  stage: test
+#  script:
+#    - echo "Running unit tests..."
+#    - mvn test
+#  artifacts:
+#    when: always
+#    reports:
+#      junit: target/surefire-reports/*.xml
+#
+## Global variables for the pipeline
+#variables:
+#  SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"
+#  GIT_DEPTH: "0"
+#
 
+# GitLab CI/CD Pipeline Configuration
+stages:          # <--- Adicionado para garantir a ordem correta
+  - test
+  - build
 
 sonarcloud-check:
-  # SonarCloud Check: Performs static code analysis for quality and security
   image: maven:3.9.11
   cache:
     key: "${CI_JOB_NAME}"
     paths:
       - .sonar/cache
   script:
+    - cd workoutapp  # <--- MUDANÇA: Entra na pasta do projeto
     - echo "Running SonarCloud analysis.."
     - mvn verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=testegps_gps-2526-assignment
   only:
@@ -20,37 +76,31 @@ sonarcloud-check:
     - dev
   stage: test
 
-build:
-  # Build job: Compiles, packages, and deploys the Java application using Maven
-  stage: build
-  image: maven:3.9.11
-  script:
-    - export NEW_VERSION=${CI_COMMIT_SHA:0:8}-${CI_COMMIT_REF_NAME}
-    - mvn versions:set -DnewVersion=1-$NEW_VERSION
-    - mkdir -p teste
-    - mvn clean package deploy -s ci_settings.xml
-  artifacts:
-    paths:
-      - target/*.jar
-  only:
-    - QA
-    - main
-    - dev
-
 unit-test-job:
-  # Unit Test Job: Executes unit tests and generates JUnit reports
   image: maven:3.9.11
   stage: test
   script:
+    - cd workoutapp  # <--- MUDANÇA: Entra na pasta do projeto
     - echo "Running unit tests..."
     - mvn test
   artifacts:
     when: always
     reports:
-      junit: target/surefire-reports/*.xml
+      junit: workoutapp/target/surefire-reports/*.xml # <--- MUDANÇA: Caminho ajustado
 
-# Global variables for the pipeline
-variables:
-  SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"
-  GIT_DEPTH: "0"
-
+build:
+  stage: build
+  image: maven:3.9.11
+  script:
+    - cd workoutapp  # <--- MUDANÇA: Entra na pasta do projeto
+    - export NEW_VERSION=${CI_COMMIT_SHA:0:8}-${CI_COMMIT_REF_NAME}
+    - mvn versions:set -DnewVersion=1-$NEW_VERSION
+    - mkdir -p teste
+    - mvn clean package deploy -s ci_settings.xml # O ci_settings.xml deve estar dentro de workoutapp/
+  artifacts:
+    paths:
+      - workoutapp/target/*.jar # <--- MUDANÇA: Caminho ajustado para salvar o JAR
+  only:
+    - QA
+    - main
+    - dev
