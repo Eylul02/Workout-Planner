@@ -334,7 +334,7 @@ The project will be considered a success if:
 - Story Points: 
 - Analysis: 
 
-### Sprint 3
+### Sprint 4
 
 ##### Sprint Plan
 
